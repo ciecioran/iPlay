@@ -8,7 +8,9 @@ import json, re, sys, urllib.parse
 import dane
 
 NOISE = re.compile(r'developed|published|scored|composed|engine|awards?\b|winner|games (?:for|with|using)|only games|articles|wikipedia|cancelled|'
-                   r'esports|soundtrack|\b(?:19|20)\d\d video games|video games by|pages|short description|music by|downloadable|expansion', re.I)
+                   r'esports|soundtrack|\b(?:19|20)\d\d video games|video games by|pages|short description|music by|downloadable|expansion|covid|pandemic|controvers|witness protection|planet interactive|strategy first|ninja theory|'
+                   r'corporate warfare|magic pockets|windows platform|java platform|live arcade|arcade archives|analysis & development|na platform|fantasy sports|'
+                   r'mutant ninja|underwater civili|race-related', re.I)
 
 
 def cats(lang, titles):

@@ -4,7 +4,7 @@
 "cyberpunk": "\\b(?:cyberpunk|dystopi|hacking|hacker|transhuman|androids|biopunk|nanotech|watch dogs|ghostrunner)",
 "kosmos": "\\b(?:outer space|space opera|in space|spacecraft|space station|extraterrestrial|alien|star wars|mass effect|planet\\b|mars\\b|moon\\b|solar system|astronaut|space westerns)",
 "horror": "\\b(?:horror|about ghosts|ghost stor|haunted|lovecraft|cthulhu|psychological thriller|slasher|vampir|\\bcults?\\b|occult|silent hill|resident evil)",
-"zombie": "\\b(?:zombie|apocalyp|fallout|nuclear war|pandemic|infected|mutant|radioactive|metro (2033|last|exodus)|wasteland|postapo)",
+"zombie": "\\b(?:zombie|apocalyp|fallout|nuclear war|infected|mutant|radioactive|metro (2033|last|exodus)|wasteland|postapo)",
 "fantasy": "\\b(?:fantasy|magic\\b|wizard|witch|dragon|sorcery|harry potter|hogwarts|wiedzmin|demon|elves|mythology|fairy|gothic\\b|fantas)",
 "wojna": "\\b(?:world war|war video|war games|nazi|military|call of duty|battlefield|cold war|medal of honor|wolfenstein|warfare|wojn|commando)",
 "superbohater": "\\b(?:superhero|batman|spider man|marvel|dc comics|gotham|wolverine|arkham)",
