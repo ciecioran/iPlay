@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Pobiera do dlc.json listę dodatków do każdej gry (Wikidata: „dodatek do”, Steam: DLC gry).
+
+dlc.json: {id gry: {"t": data pobrania, "l": [{"i": id, "n": nazwa, "r": rok, "k": 1 gdy drobiazg}]}}
+Raz zapisane dodatki nie znikają, więc zaznaczenia w rozszerzenia.json zawsze mają do czego wskazywać.
+"""
+import json, os, re, sys, time, urllib.parse
+from datetime import date
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dane
+from dane import get, norm, load
+
+MINOR = re.compile(r'sound\s*track|\bost\b|art\s?book|wallpaper|\bskins?\b|costume|outfit|cosmetic|avatar|season pass|expansion pass|year \d pass|\bpass\b|pre-?order|'
+                   r'bonus|texture|language|voice|weapon|vehicle|emote|\bpoints?\b|coins?\b|credits|currency|deluxe|ultimate|upgrade|'
+                   r'digital (?:comic|book|extras|goodies)|\bpacks?\b|\bset\b|bundle|supporter|starter|booster|unlock|editor|\bsdk\b|\bdemo\b|dedicated server|making of|guide', re.I)
+MAJOR = re.compile(r'expansion pack|stuff pack|map pack|mission pack|level pack|campaign|episode|chapter|story|expansion$', re.I)
+
+
+def gid(title, i):
+    """Wspólny identyfikator gry: różne wydania tej samej gry (np. Fallout 4 i Fallout 4 GOTY) mają jedną listę dodatków."""
+    if i.get('w'):
+        return re.sub(r'\s+', '_', urllib.parse.unquote(i['w'].rsplit('/wiki/', 1)[1]))
+    return 's%s' % i['steam'] if i.get('steam') else norm(title).replace(' ', '-')
+
+
+def clean(name, game):
+    n = re.sub(r'[™®©]', '', name).strip()
+    for g in sorted({game, re.sub(r"^(Marvel's|Tom Clancy's|Sid Meier's) ", '', game)}, key=len, reverse=True):
+        m = re.match(r'\s*'.join(map(re.escape, re.sub(r'[™®©]', '', g).split())) + r'(?:\s*[-–—:]+\s*|\s+(?=[A-Z(]))', n, re.I)
+        if m and len(n) - m.end() > 2:
+            n = n[m.end():]
+            break
+    return n.strip(' -–—:') or name
+
+
+def save(d):
+    with open(dane.P('dlc.json'), 'w', encoding='utf-8') as f:
+        f.write('{\n' + ',\n'.join('%s: %s' % (json.dumps(k, ensure_ascii=False), json.dumps(d[k], ensure_ascii=False)) for k in sorted(d)) + '\n}\n')
+
+
+def qids(urls):
+    out = {}
+    for lang in ('en', 'pl'):
+        ts = {urllib.parse.unquote(u.rsplit('/wiki/', 1)[1]).replace('_', ' '): u for u in urls if '//%s.' % lang in u}
+        L = list(ts)
+        for i in range(0, len(L), 50):
+            q = get('https://%s.wikipedia.org/w/api.php' % lang, dict(action='query', format='json', formatversion=2, redirects=1, prop='pageprops',
+                                                                    ppprop='wikibase_item', titles='|'.join(L[i:i + 50])))['query']
+            back = {}
+            for x in q.get('normalized', []) + q.get('redirects', []):
+                back[x['to']] = back.get(x['from'], x['from'])
+            for p in q.get('pages', []):
+                t = p['title'] if p['title'] in ts else back.get(p['title'])
+                if t in ts and p.get('pageprops'):
+                    out[ts[t]] = p['pageprops']['wikibase_item']
+    return out
+
+
+def wikidata(ids):
+    out = {}
+    for i in range(0, len(ids), 80):
+        q = '''SELECT ?g ?d (SAMPLE(?en) AS ?e) (SAMPLE(?pl) AS ?p) (SAMPLE(?mu) AS ?m) (MIN(YEAR(?t)) AS ?r) WHERE {
+          VALUES ?g { %s } ?d wdt:P8646 ?g .
+          OPTIONAL { ?d rdfs:label ?en FILTER(LANG(?en)="en") } OPTIONAL { ?d rdfs:label ?pl FILTER(LANG(?pl)="pl") }
+          OPTIONAL { ?d rdfs:label ?mu FILTER(LANG(?mu)="mul") } OPTIONAL { ?d wdt:P577 ?t } } GROUP BY ?g ?d''' % ' '.join('wd:' + x for x in ids[i:i + 80])
+        for b in get('https://query.wikidata.org/sparql', dict(query=q, format='json'))['results']['bindings']:
+            v = lambda k: b.get(k, {}).get('value')
+            name = v('e') or v('m') or v('p')
+            if name:
+                out.setdefault(v('g').rsplit('/', 1)[1], []).append((v('d').rsplit('/', 1)[1], name, int(v('r')) if v('r') else None))
+        time.sleep(1)
+    return out
+
+
+def steam(appid):
+    r = get('https://store.steampowered.com/api/dlcforapp/', dict(appid=appid, l='english', cc='US'))
+    out = []
+    for x in (r or {}).get('dlc') or []:
+        rd = x.get('release_date') or {}
+        y = None
+        if isinstance(rd, dict):
+            s = rd.get('steam') or rd.get('date')
+            if isinstance(s, (int, float)) and s > 0:
+                y = time.gmtime(s).tm_year
+            else:
+                m = re.search(r'(?:19|20)\d\d', str(s or ''))
+                y = int(m.group(0)) if m else None
+        if x.get('name'):
+            out.append(('s%s' % x['id'], x['name'], y))
+    time.sleep(1.3)
+    return out
+
+
+def update(titles=None, days=25):
+    info, d = load('info.json', {}), load('dlc.json', {})
+    games = {}
+    for r in load('gry.json'):
+        i = info.get(norm(r['t']), {})
+        if (titles is None or r['t'] in titles) and (i.get('w') or i.get('steam')):
+            games.setdefault(gid(r['t'], i), dict(name=i.get('n') or r['t'], w=i.get('w'), steam=i.get('steam')))
+            games[gid(r['t'], i)]['steam'] = games[gid(r['t'], i)]['steam'] or i.get('steam')
+    todo = {k: g for k, g in games.items() if k not in d or not d[k].get('t') or (date.today() - date.fromisoformat(d[k]['t'])).days >= days}
+    q = qids([g['w'] for g in todo.values() if g['w']])
+    wd = wikidata(sorted(set(q.values()))) if q else {}
+    for n, (k, g) in enumerate(todo.items(), 1):
+        found = wd.get(q.get(g['w']), [])
+        ok = True
+        if g['steam']:
+            try:
+                found = found + steam(g['steam'])
+            except Exception as e:
+                print('  steam', k, e)
+                ok = False
+        L = d.get(k, {}).get('l', [])
+        for i, name, y in found:
+            c = clean(name, g['name'])
+            old = next((x for x in L if x['i'] == i or norm(x['n']) == norm(c)), None)
+            if old:
+                if y and not old.get('r'):
+                    old['r'] = y
+                continue
+            x = {'i': i, 'n': c}
+            if y:
+                x['r'] = y
+            if MINOR.search(c) and not MAJOR.search(c):
+                x['k'] = 1
+            L.append(x)
+        L.sort(key=lambda x: (x.get('k', 0), x.get('r', 9999), x['n']))
+        d[k] = {'l': L}
+        if ok:
+            d[k]['t'] = date.today().isoformat()
+        print('%-45s %3d dodatków, %3d drobiazgów  %s' % (k[:45], sum(not x.get('k') for x in L), sum(bool(x.get('k')) for x in L),
+                                                        ', '.join(x['n'] for x in L if not x.get('k'))[:110]), flush=True)
+        if n % 25 == 0:
+            save(d)
+    save(d)
+    print('\ngier: %d, z dodatkami: %d' % (len(games), sum(bool(d.get(k, {}).get('l')) for k in games)))
+
+
+if __name__ == '__main__':
+    update()

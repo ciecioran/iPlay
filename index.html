@@ -52,13 +52,13 @@ h1{font:700 clamp(44px,7vw,68px)/.95 var(--px);margin:0}
 select,.f input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;max-width:100%}
 h2{font:700 32px/1.1 var(--px);margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}h2:first-child{margin-top:0}h2 small{font:400 16px Rubik,sans-serif;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
-.g{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
-.cv{position:relative;display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 78%,#1b1230);color:#fff}
+.g{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}.g>*{width:100%}
+.cv{position:relative;display:block;flex:none;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 78%,#1b1230);color:#fff}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .cv .nt{position:absolute;inset:0;padding:14px;font:700 20px/1.1 var(--px);overflow-wrap:break-word;display:flex;align-items:flex-end}
 .g:hover .cv{outline:3px solid var(--c);outline-offset:2px}
 .mc{position:absolute;right:6px;top:6px;background:#1b1230;color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:2px 7px}
-.tt{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px}
+.tt{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}
 .pl .sq{margin-top:5px}.pl{display:flex;gap:6px;line-height:1.35;font-size:14px;color:var(--mute);margin-top:3px}
 .rows{columns:3 300px;column-gap:28px}
 .r{break-inside:avoid;display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
@@ -88,8 +88,14 @@ h4{margin:0 0 4px;font-size:16px}
 .scr{overflow-x:auto;margin-top:34px}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500;font-size:14px}td button{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .fact{margin:0 0 30px;padding:0;list-style:none;display:grid;gap:8px;max-width:70ch}.fact b{font-weight:600}
 main>.band,main>div>.band{padding-top:28px}#v_gry>.band{padding-bottom:20px}
+.fam .new{border-style:dashed;border-color:var(--hot);color:var(--hot)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;padding:0 0 6px}.dv{display:flex;flex-wrap:wrap;gap:8px}.f .dv label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-weight:400;cursor:pointer}.dv label:has(:checked){background:var(--card);border-color:var(--hot)}.f .dv input,.dl input{width:20px;min-height:20px;height:20px;accent-color:var(--hot);flex:none;margin:0}
+.exl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}.xg{background:var(--card);border-radius:12px;padding:14px 16px}.xh{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}.xh .cv{border-radius:5px}.xh .nt{display:none}.xh strong{display:block;font-weight:600;line-height:1.25}.xh small{color:var(--mute);font-size:14px}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line)}.dl label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 0;line-height:1.3;cursor:pointer}.dl em{font-style:normal;color:var(--mute);font-size:14px}.dl select{min-height:38px;font-size:16px;padding:0 6px;max-width:130px}
+.xm{border:0;background:none;color:var(--mute);min-height:44px;padding:0 14px 0 0;text-decoration:underline;text-underline-offset:3px;font-size:15px}.xo{display:flex;gap:8px;margin-top:4px}.xo input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.sv{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;background:#3b2c63;border-top:3px solid var(--hot);padding:12px 16px}
 footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:500}
-@media(max-width:640px){table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:11px 9px;font-size:16px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:14px;padding:8px}.two{grid-template-columns:1fr}.two .cv{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
+@media(max-width:640px){.fam{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}.fam button{flex:none}table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:11px 9px;font-size:16px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:14px;padding:8px}.two{grid-template-columns:1fr}.two .cv{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,46 +104,54 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
   <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
   <p class="sub" id="sub">Wczytuję listę…</p>
-  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a></nav>
 </div></header>
 <main>
 <div id="v_gry"><div class="band"><div class="wrap">  <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Tytuł, studio albo gatunek" aria-label="Szukaj gry"><button id="clr" aria-label="Wyczyść" hidden>×</button></div>
-  <div class="fam" id="fam" role="group" aria-label="Rodzina sprzętu"></div>
+  <div class="fam" id="fam" role="group" aria-label="Sprzęt"></div>
   <div class="chart" id="chart"></div>
   <div class="bar" style="margin-top:28px"><span class="cnt" id="cnt" aria-live="polite"></span>
     <button class="btn line" id="rst" hidden>Wyczyść filtry</button>
-    <select id="yy" aria-label="Rok"></select><select id="pp" aria-label="Sprzęt"></select>
+    <select id="yy" aria-label="Rok"></select>
     <select id="ss" aria-label="Kolejność"><option value="new">Od najnowszych</option><option value="old">Od najstarszych</option><option value="az">Alfabetycznie</option><option value="rep">Najczęściej grane</option><option value="mc">Metacritic: najwyższe</option></select>
     <div class="seg" id="vv" role="group" aria-label="Widok"><button data-v="g">Okładki</button><button data-v="l">Lista</button></div></div>
   <div id="out"></div>
 </div></div></div>
 <div id="v_osiagniecia" class="band" hidden><div class="wrap" id="o_a"></div></div>
+<div id="v_rozszerzenia" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">Rozszerzenia <small id="xc"></small></h2><select id="xs" aria-label="Które gry"><option value="d">Gry z dodatkami</option><option value="z">Tylko z zagranymi dodatkami</option><option value="b">Gry bez znalezionych dodatków</option></select></div>
+  <div class="search" style="margin-bottom:22px"><input id="xq" type="search" autocomplete="off" placeholder="Szukaj gry albo dodatku" aria-label="Szukaj gry albo dodatku"></div><div class="exl" id="o_x"></div></div></div>
 <div id="v_rankingi" class="band" hidden><div class="wrap rk" id="o_r"></div></div>
 <div id="v_raporty" class="band" hidden><div class="wrap" id="o_p"></div></div>
 </main>
-<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
+<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic oraz listy dodatków pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button data-x aria-label="Zamknij">×</button></div><div class="db" id="dd"></div></dialog>
 <dialog id="ed"><div class="dh"><h3 id="et"></h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="ef">
   <label class="w">Tytuł<input id="f_t" required maxlength="200" list="tl" autocomplete="off"></label><datalist id="tl"></datalist>
-  <label>Sprzęt<input id="f_p" required maxlength="40" list="plist" autocomplete="off"></label><datalist id="plist"></datalist>
-  <label>Kiedy grane<select id="f_y"></select></label>
+  <fieldset class="w"><legend>Sprzęt</legend><div class="dv" id="f_p"></div></fieldset>
+  <label class="w">Kiedy grane<select id="f_y"></select></label>
   <label class="w">Link do Wikipedii (opcjonalnie)<input id="f_w" type="url" pattern="https?://(en|pl)\.(m\.)?wikipedia\.org/wiki/.+" title="Link do artykułu w polskiej albo angielskiej Wikipedii" placeholder="Gdy okładka lub studio są od innej gry"></label>
   <p class="w">Otworzy się GitHub z gotowym zgłoszeniem. Zatwierdź je, a lista zaktualizuje się po około minucie.</p>
   <button class="btn hot w">Zapisz przez GitHuba</button></form></dialog>
+<dialog id="ud"><div class="dh"><h3>Dodaj urządzenie</h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="uf">
+  <label class="w">Nazwa<input id="u_n" required maxlength="40" autocomplete="off" placeholder="np. Steam Deck"></label>
+  <label>Skrót (opcjonalnie)<input id="u_k" maxlength="20" autocomplete="off" placeholder="np. SD"></label>
+  <label>Kolor na wykresie<select id="u_f"><option value="Inne">Inne (różowy)</option><option value="PC">PC (żółty)</option><option value="Xbox">Xbox (zielony)</option><option value="PlayStation">PlayStation (niebieski)</option></select></label>
+  <p class="w">Otworzy się GitHub z gotowym zgłoszeniem. Po zatwierdzeniu urządzenie pojawi się w filtrach i przy dodawaniu gry.</p>
+  <button class="btn hot w">Zapisz przez GitHuba</button></form></dialog>
+<div class="sv" id="sv" hidden><span id="svt"></span><button class="btn line" id="svx">Cofnij</button><button class="btn hot" id="svb">Zapisz przez GitHuba</button></div>
 <div class="tip" id="tip" hidden></div>
 <script>
 {
 const REPO='ciecioran/iPlay';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const FAM={pc:'PC',xb:'Xbox',ps:'PlayStation',in:'Inne'};
-const NAMES={X360:'Xbox 360',XOne:'Xbox One',XSX:'Xbox Series X',XSS:'Xbox Series S',Xbox:'Xbox',PS4:'PlayStation 4',PS5:'PlayStation 5',AND:'Android',WEB:'Przeglądarka',PGS:'Pegasus','GB-E':'Game Boy (emulator)'};
+let NAMES={},DEV=[];const FAM={pc:'PC',xb:'Xbox',ps:'PlayStation',in:'Inne'};
 const parts=p=>p.split('/').map(x=>x.trim()).filter(Boolean);
-const famOf=p=>/^(retro )?pc\b/i.test(p)?'pc':/^x/i.test(p)?'xb':/^ps\d/i.test(p)?'ps':'in';
+const famOf=p=>DEV.find(d=>d.k===p)?.f||(/^(retro )?pc\b/i.test(p)?'pc':/^x/i.test(p)?'xb':/^ps\d/i.test(p)?'ps':'in');
 const pname=p=>parts(p).map(x=>NAMES[x]||x).join(' / ');
 const ykey=y=>y==='<2009'?0:y==='2009-2014'?1:+y,ylab=y=>y==='<2009'?'przed 2009':y.replace('-','–');
 const pl=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c,gier=n=>`${n} ${pl(n,'gra','gry','gier')}`,poz=n=>`${n} ${pl(n,'pozycja','pozycje','pozycji')}`;
-let D=[],I={},P=[],fam='',yr='',plat='',view='g';
+let D=[],I={},P=[],yr='',plat=new Set,view='g';
 try{view=localStorage.getItem('iplay-widok')||'g'}catch(e){}
 
 // Metacritic: ocena dla sprzętu, na którym grał, a gdy jej nie ma, pierwsza podana
@@ -147,22 +161,25 @@ const mcOf=r=>{const m=r.i.mc;if(!m||!m.length)return null;for(const p of parts(
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 const hitW=(r,w)=>r.key.includes(' '+w)||(w.length>2&&r.key.includes(w))||(w.length>3&&!/^\d+$/.test(w)&&r.tok.some(t=>lev(w,t,w.length>6?2:1)<=(w.length>6?2:1)));
 const words=()=>norm($('q').value).split(' ').filter(Boolean);
-const ok=(r,w,noY)=>(!fam||parts(r.p).some(p=>famOf(p)===fam))&&(!plat||parts(r.p).includes(plat))&&(noY||!yr||r.y===yr)&&(!serie||SER.find(x=>x[0]===serie)[1].test(r.t))&&w.every(x=>hitW(r,x));
+const ok=(r,w,noY)=>(!plat.size||parts(r.p).some(p=>plat.has(p)))&&(noY||!yr||r.y===yr)&&(!serie||SER.find(x=>x[0]===serie)[1].test(r.t))&&w.every(x=>hitW(r,x));
 
-function init(d,info){
+function init(d,info,dev,dlc,done){
+  DEV=dev;NAMES=Object.fromEntries(dev.map(x=>[x.k,x.n]));for(const p of new Set(d.flatMap(r=>parts(r.p))))if(!NAMES[p])DEV.push({k:p,n:p,f:famOf(p)});
   I=info;D=d.map((r,n)=>{const k=norm(r.t),i=info[k]||{};const key=' '+norm([r.t,i.n,i.dev,i.g].join(' '))+' ';return{...r,n,k,i,f:famOf(parts(r.p)[0]||''),key,tok:key.trim().split(' ')}});
   const by={};D.forEach(r=>(by[r.k]??=[]).push(r));Object.values(by).forEach(a=>a.sort((x,y)=>ykey(x.y)-ykey(y.y)||x.n-y.n));D.forEach(r=>r.all=by[r.k]);
   const mx=Math.max(new Date().getFullYear(),...D.map(r=>ykey(r.y)));
   P=['<2009','2009-2014'];for(let y=2015;y<=mx;y++)P.push(String(y));
   const u=Object.values(by),top=u.reduce((a,b)=>b.length>a.length?b:a,[]);
   $('sub').textContent=`${poz(D.length)}, ${pl(u.length,'jeden tytuł',u.length+' różne tytuły',u.length+' różnych tytułów')}.`+(top.length>1?` Najczęściej: ${top[0].t} (${top.length} razy).`:'');
-  const c={};D.forEach(r=>parts(r.p).forEach(p=>c[p]=(c[p]||0)+1));const ps=Object.keys(c).sort((a,b)=>c[b]-c[a]);
-  $('pp').innerHTML='<option value="">Każdy sprzęt</option>'+ps.map(p=>`<option value="${esc(p)}">${esc(pname(p))} (${c[p]})</option>`).join('');
+  DEV.forEach(x=>x.c=D.filter(r=>parts(r.p).includes(x.k)).length);DEV.sort((a,b)=>b.c-a.c);
+  $('fam').innerHTML=`<button data-f="">Wszystko<small>${D.length}</small></button>`+DEV.map(x=>`<button data-f="${esc(x.k)}"><span class="sq ${x.f}"></span>${esc(x.n)}<small>${x.c}</small></button>`).join('')+'<button class="new" data-new>+ Dodaj urządzenie</button>';
+  $('f_p').innerHTML=DEV.map((x,i)=>`<label><input type="checkbox" id="fp${i}" value="${esc(x.k)}"><span class="sq ${x.f}"></span>${esc(x.n)}</label>`).join('');
+  exInit(dlc,done);
   $('yy').innerHTML='<option value="">Wszystkie lata</option>'+[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
   $('f_y').innerHTML=[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
-  $('tl').innerHTML=u.map(a=>`<option value="${esc(a[0].t)}">`).join('');$('plist').innerHTML=[...new Set(D.map(r=>r.p))].map(p=>`<option value="${esc(p)}">${esc(pname(p))}</option>`).join('');
+  $('tl').innerHTML=u.map(a=>`<option value="${esc(a[0].t)}">`).join('');
   const n=D.length;$('lv').textContent=Math.floor(n/10);$('xt').textContent=`${n*10} XP, do następnego poziomu ${100-n%10*10}`;$('xp').innerHTML=Array.from({length:10},(_,i)=>`<i${i<n%10?' class="f"':''}></i>`).join('');
-  chart();draw();ach();rank();rep(P.at(-1));route();
+  chart();draw();ach();rank();rep(P.at(-1));ex();route();
 }
 function chart(){
   const ord=['pc','xb','ps','in'];
@@ -182,8 +199,8 @@ const item=(r,g,m)=>{const pt=m?g.map(x=>`${esc(ylab(x.y))} ${esc(x.p)}`):[esc(p
 const box=h=>`<div class="${view==='g'?'grid':'rows'}">${h}</div>`;
 function draw(){
   const w=words(),so=$('ss').value,L=D.filter(r=>ok(r,w)),vis=new Set(D.filter(r=>ok(r,w,true)).map(r=>r.n));
-  $('clr').hidden=!$('q').value;$('rst').hidden=!(fam||yr||plat||serie||$('q').value);$('yy').value=yr;$('pp').value=plat;
-  $('fam').innerHTML=[['','Wszystko',D.length],...Object.entries(FAM).map(([k,v])=>[k,v,D.filter(r=>parts(r.p).some(p=>famOf(p)===k)).length])].map(([k,v,n])=>`<button data-f="${k}" aria-pressed="${fam===k}">${k?`<span class="sq ${k}"></span>`:''}${v}<small>${n}</small></button>`).join('');
+  $('clr').hidden=!$('q').value;$('rst').hidden=!(yr||plat.size||serie||$('q').value);$('yy').value=yr;
+  document.querySelectorAll('#fam [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?plat.has(b.dataset.f):!plat.size));
   document.querySelectorAll('.bl i').forEach(e=>e.classList.toggle('off',!vis.has(+e.dataset.n)));
   document.querySelectorAll('.col').forEach(e=>{e.classList.toggle('on',e.dataset.y===yr);e.querySelector('.yr').setAttribute('aria-pressed',e.dataset.y===yr)});
   document.querySelectorAll('#vv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
@@ -262,11 +279,49 @@ function rep(y){
   <div class="scr"><table><thead><tr><th>Rok</th><th>Gry</th><th>PC</th><th>Xbox</th><th>PS</th><th>Inne</th><th>Śr. MC</th></tr></thead><tbody>${[...P].reverse().map(x=>{const G=D.filter(r=>r.y===x),f=k=>G.filter(r=>r.f===k).length||'–';return`<tr><td><button data-ry="${esc(x)}">${esc(ylab(x))}</button></td><td>${G.length}</td><td>${f('pc')}</td><td>${f('xb')}</td><td>${f('ps')}</td><td>${f('in')}</td><td>${avg(G)||'–'}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 let serie='';
-function show(o){fam=o.f||'';yr=o.y||'';plat=o.p||'';serie=o.s||'';$('q').value=o.q||'';draw();location.hash='gry';scrollTo(0,0)}
+function show(o){yr=o.y||'';plat=new Set(o.p?[o.p]:[]);serie=o.s||'';$('q').value=o.q||'';draw();location.hash='gry';scrollTo(0,0)}
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('#o_r button,#o_p button');if(!b)return;const s=b.dataset;if(s.n)card(D[s.n]);else if(s.s)show({s:s.s});else if(s.p)show({p:s.p});else if(s.go)show({q:s.go});else if(s.y)show({y:s.y});else if(s.ry){rep(s.ry);$('o_p').scrollIntoView()}});
 $('o_p').addEventListener('change',e=>{if(e.target.id==='ry'){rep(e.target.value);$('ry').focus()}});
-function route(){const h=['gry','osiagniecia','rankingi','raporty'].find(x=>'#'+x===location.hash)||'gry';for(const a of $('tabs').children){const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v_'+a.hash.slice(1)).hidden=!on}if(h==='gry'&&P.length)size()}
+function route(){const h=['gry','osiagniecia','rozszerzenia','rankingi','raporty'].find(x=>'#'+x===location.hash)||'gry';for(const a of $('tabs').children){const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v_'+a.hash.slice(1)).hidden=!on}if(h==='gry'&&P.length)size()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+// ---- rozszerzenia: zaznaczenia zbierają się lokalnie i idą jednym zgłoszeniem ----
+let X=[],DONE={},PEN={},XN={},xlim=60;const xopen=new Set;
+const gidOf=r=>r.i.w?decodeURIComponent(r.i.w.split('/wiki/').pop()).replace(/\s+/g,'_'):r.i.steam?'s'+r.i.steam:r.k.replace(/ /g,'-');
+const same=(a,b)=>(a||'')===(b||'');
+function exInit(dlc,done){DONE=done;try{PEN=JSON.parse(localStorage.getItem('iplay-dlc')||'{}')}catch(e){PEN={}}
+  const m={};D.forEach(r=>{const g=gidOf(r);(m[g]??={g,r:[],l:(dlc[g]||{}).l||[]}).r.push(r)});
+  X=Object.values(m).map(x=>{const r=x.r.find(r=>r.i.c)||x.r[0];return{...x,m:r,t:x.r.length>1&&new Set(x.r.map(y=>y.k)).size>1&&r.i.n||r.t}}).sort((a,b)=>a.t.localeCompare(b.t,'pl',{numeric:true}));
+  X.forEach(x=>x.l.forEach(d=>XN[d.i]=d.n));
+  // zmiany już zapisane na stronie znikają z poczekalni
+  for(const[i,p]of Object.entries(PEN)){const g=p.g&&X.find(x=>x.g===p.g),own=g&&g.l.find(d=>norm(d.n)===norm(p.n));if(p.g?own&&DONE[own.i]&&same(DONE[own.i].y,p.y):p.on?DONE[i]&&same(DONE[i].y,p.y):!DONE[i])delete PEN[i]}
+  keep()}
+const keep=()=>{try{localStorage.setItem('iplay-dlc',JSON.stringify(PEN))}catch(e){}};
+const st=i=>PEN[i]?(PEN[i].on?PEN[i]:null):DONE[i]||null;
+const dl=x=>[...x.l,...Object.entries(PEN).filter(p=>p[1].g===x.g).map(([i,p])=>({i,n:p.n}))];
+function xcard(x){const L=dl(x),big=L.filter(d=>!d.k||st(d.i)),small=L.filter(d=>d.k&&!st(d.i)),op=xopen.has(x.g),n=L.filter(d=>st(d.i)).length;
+  const row=d=>{const s=st(d.i);return`<div class="dl"><label><input type="checkbox" data-dlc="${esc(d.i)}" ${s?'checked':''}><span>${esc(d.n)}${d.r?` <em>${esc(d.r)}</em>`:''}</span></label>${s?`<select data-when="${esc(d.i)}" aria-label="Kiedy grane: ${esc(d.n)}"><option value="">Kiedy?</option>${[...P].reverse().map(y=>`<option value="${esc(y)}" ${s.y===y?'selected':''}>${esc(ylab(y))}</option>`).join('')}</select>`:''}</div>`};
+  return`<div class="xh">${cv(x.m,1)}<div><strong>${esc(x.t)}</strong><small>${L.length?`${n} z ${L.length} ${pl(L.length,'dodatku','dodatków','dodatków')}`:'brak znalezionych dodatków'}</small></div></div>${big.map(row).join('')}${op?small.map(row).join(''):''}
+  <div>${small.length?`<button class="xm" data-more>${op?'Ukryj drobiazgi':`Skórki, pakiety, ścieżki dźwiękowe (${small.length})`}</button>`:''}<button class="xm" data-own>Dopisz brakujący</button></div>`}
+function ex(){const w=norm($('xq').value).split(' ').filter(Boolean),f=$('xs').value;
+  const L=X.filter(x=>{const l=dl(x),k=' '+norm([x.t,...x.r.map(r=>r.t),...l.map(d=>d.n)].join(' '));return(f==='b'?!l.length:f==='z'?l.some(d=>st(d.i)):l.length)&&w.every(q=>k.includes(' '+q))});
+  const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;
+  $('o_x').innerHTML=L.length?L.slice(0,xlim).map(x=>`<section class="xg" data-g="${esc(x.g)}">${xcard(x)}</section>`).join('')+(L.length>xlim?`<button class="btn line" data-next>Pokaż kolejne gry (${L.length-xlim})</button>`:''):`<p class="empty">${all.length||f==='b'?'Nic nie pasuje.':'Lista dodatków jeszcze się pobiera. Zajrzyj tu za chwilę.'}</p>`;pend()}
+function pend(){const n=Object.keys(PEN).length;$('sv').hidden=!n;$('svt').textContent=`${n} ${pl(n,'niezapisana zmiana','niezapisane zmiany','niezapisanych zmian')} w rozszerzeniach`;document.body.style.paddingBottom=n?'90px':''}
+function put(i,on,y){const old=PEN[i],d=DONE[i];if(old&&old.g){if(on)old.y=y;else delete PEN[i]}else if(on?d&&same(d.y,y):!d)delete PEN[i];else PEN[i]=on?{on:1,y:y||''}:{on:0};keep()}
+const redraw=(s,q)=>{const x=X.find(x=>x.g===s.dataset.g);s.innerHTML=xcard(x);const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;pend();if(q)s.querySelector(q)?.focus()};
+$('o_x').addEventListener('change',e=>{const t=e.target,s=t.closest('.xg');if(t.dataset.dlc)put(t.dataset.dlc,t.checked,'');else if(t.dataset.when)put(t.dataset.when,true,t.value);else return;const a=t.dataset.dlc?'dlc':'when';redraw(s,`[data-${a}="${CSS.escape(t.dataset[a])}"]`)});
+$('o_x').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('next'in b.dataset){xlim+=60;return ex()}const s=b.closest('.xg'),g=s.dataset.g;
+  if('more'in b.dataset){xopen.has(g)?xopen.delete(g):xopen.add(g);redraw(s,'[data-more]')}
+  else if('own'in b.dataset){b.parentElement.insertAdjacentHTML('afterend','<form class="xo"><input maxlength="120" required aria-label="Nazwa dodatku" placeholder="Nazwa dodatku"><button class="btn">Dopisz</button></form>');b.hidden=true;s.querySelector('.xo input').focus()}});
+$('o_x').addEventListener('submit',e=>{e.preventDefault();const s=e.target.closest('.xg'),n=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!n)return;const x=X.find(x=>x.g===s.dataset.g),old=dl(x).find(d=>norm(d.n)===norm(n));if(old)put(old.i,true,'');else{PEN['nowy-'+Date.now()]={on:1,y:'',g:x.g,n};keep()}redraw(s,'[data-own]')});
+let xt;$('xq').addEventListener('input',()=>{clearTimeout(xt);xt=setTimeout(()=>{xlim=60;ex()},120)});$('xs').onchange=()=>{xlim=60;ex()};
+$('svx').onclick=()=>{PEN={};keep();ex()};
+$('svb').onclick=()=>{const L=Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim());
+  // adres zgłoszenia ma limit długości, więc duże zmiany idą w częściach
+  let b=[],len=0;for(const l of L){len+=encodeURIComponent(l+'\n').length;if(len>5500)break;b.push(l)}
+  issue(`rozszerzenia (${b.length})`,{Akcja:'rozszerzenia',Zmiany:b.join('\n')});
+  $('svt').textContent=b.length<L.length?`Otwarto zgłoszenie z ${b.length} z ${L.length} zmian. Zatwierdź je, odśwież stronę po minucie i zapisz resztę.`:'Zatwierdź zgłoszenie na GitHubie. Po odświeżeniu strony ten pasek zniknie.'};
 
 const web=u=>/^https:\/\//.test(u||'')?u:'';
 function card(r){const i=r.i,row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
@@ -278,10 +333,13 @@ function card(r){const i=r.i,row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
   if(!$('dlg').open)$('dlg').showModal();
 }
 let cur=null;
-function form(r,again){cur=again?null:r;$('et').textContent=cur?'Zmień pozycję':'Dodaj grę';$('f_t').value=r?r.t:'';$('f_p').value=cur?r.p:'';$('f_y').value=cur?r.y:String(new Date().getFullYear());$('f_w').value='';$('dlg').close();$('ed').showModal();(again?$('f_p'):$('f_t')).focus()}
+function form(r,again){cur=again?null:r;$('et').textContent=cur?'Zmień pozycję':'Dodaj grę';$('f_t').value=r?r.t:'';for(const c of $('f_p').querySelectorAll('input')){c.checked=!!cur&&parts(r.p).includes(c.value);c.setCustomValidity('')}$('f_y').value=cur?r.y:String(new Date().getFullYear());$('f_w').value='';$('dlg').close();$('ed').showModal();(again?$('f_p').querySelector('input'):$('f_t')).focus()}
 function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener')}
-$('ef').addEventListener('submit',e=>{e.preventDefault();const t=$('f_t').value.trim(),p=$('f_p').value.trim();if(!t||!p)return;
+$('ef').addEventListener('submit',e=>{e.preventDefault();const t=$('f_t').value.trim(),cs=[...$('f_p').querySelectorAll('input:checked')].map(c=>c.value),p=(cur&&parts(cur.p).filter(x=>cs.includes(x)).concat(cs.filter(x=>!parts(cur.p).includes(x)))||cs).join('/');if(!t)return;if(!p){const c=$('f_p').querySelector('input');c.setCustomValidity('Zaznacz co najmniej jeden sprzęt');c.reportValidity();return}
   issue(`${cur?'zmień':'dodaj'} ${t}`,{Akcja:cur?'zmień':'dodaj',ID:cur?cur.id:'','Tytuł':t,'Sprzęt':p,Rok:$('f_y').value,'Link do Wikipedii':$('f_w').value.trim()});$('ed').close()});
+$('f_p').addEventListener('change',()=>$('f_p').querySelector('input').setCustomValidity(''));
+$('uf').addEventListener('submit',e=>{e.preventDefault();const n=$('u_n').value.trim(),k=$('u_k').value.trim()||n;if(!n)return;if(DEV.some(x=>norm(x.k)===norm(k)||norm(x.n)===norm(n))){$('u_n').setCustomValidity('To urządzenie już jest na liście');$('u_n').reportValidity();return}issue('urządzenie '+n,{Akcja:'urządzenie',Nazwa:n,'Skrót':k.replace(/\//g,'-').slice(0,20),Rodzina:$('u_f').value});$('ud').close()});
+$('uf').addEventListener('input',()=>$('u_n').setCustomValidity(''));
 $('add').onclick=()=>form();
 $('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(s.e)form(D[s.e]);else if(s.a)form(D[s.a],1);else if(s.d){const r=D[s.d];issue('usuń '+r.t,{Akcja:'usuń',ID:r.id,'Tytuł':r.t,'Sprzęt':r.p,Rok:r.y})}});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
@@ -290,13 +348,13 @@ $('out').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const r=D[e.t
 $('chart').addEventListener('click',e=>{const b=e.target.closest('i');if(b&&matchMedia('(hover:hover)').matches){$('tip').hidden=true;return card(D[b.dataset.n])}const c=e.target.closest('.col');if(c){yr=yr===c.dataset.y?'':c.dataset.y;draw()}});
 $('chart').addEventListener('pointermove',e=>{const b=e.target.closest('i'),t=$('tip');if(!b||e.pointerType==='touch'){t.hidden=true;return}const r=D[b.dataset.n];t.textContent=`${r.t} (${pname(r.p)}, ${ylab(r.y)})`;t.hidden=false;t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+18+'px'});
 $('chart').addEventListener('pointerleave',()=>$('tip').hidden=true);
-$('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fam=b.dataset.f;plat='';draw();$('fam').querySelector(`[data-f="${fam}"]`).focus()}});
+$('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('new'in b.dataset){$('uf').reset();return $('ud').showModal()}const f=b.dataset.f;if(!f)plat.clear();else plat.has(f)?plat.delete(f):plat.add(f);draw()});
 $('q').addEventListener('input',draw);$('clr').onclick=()=>{$('q').value='';draw();$('q').focus()};
-$('yy').onchange=e=>{yr=e.target.value;draw()};$('pp').onchange=e=>{plat=e.target.value;fam='';draw()};$('ss').onchange=draw;
-$('rst').onclick=()=>{fam=yr=plat=serie='';$('q').value='';draw()};
+$('yy').onchange=e=>{yr=e.target.value;draw()};$('ss').onchange=draw;
+$('rst').onclick=()=>{yr=serie='';plat.clear();$('q').value='';draw()};
 $('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
 const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-Promise.all([J('gry.json'),J('info.json').catch(()=>({}))]).then(([d,i])=>init(d,i)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
+Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),J('rozszerzenia.json').catch(()=>({}))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
 }
 </script>
 </body>

@@ -5,7 +5,9 @@ on:
     types: [opened, edited, reopened]
   push:
     branches: [main]
-    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py']
+    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py', '.github/scripts/dodatki.py']
+  schedule:
+    - cron: '23 4 2 * *'   # raz w miesiącu: nowe dodatki do gier
   workflow_dispatch:
 
 permissions:
@@ -42,12 +44,15 @@ jobs:
       - name: Dane o grach
         if: github.event_name != 'issues'
         run: python3 .github/scripts/dane.py ${{ github.event_name == 'workflow_dispatch' && '--braki' || '' }}
+      - name: Dodatki do gier
+        if: github.event_name != 'issues'
+        run: python3 .github/scripts/dodatki.py
       - name: Excel i zapis
         run: |
           python3 .github/scripts/excel.py
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A gry.json info.json nazwy.json gry.xlsx o
+          git add -A gry.json info.json nazwy.json gry.xlsx o sprzety.json dlc.json rozszerzenia.json
           git diff --cached --quiet && exit 0
           git commit -qm "${{ github.event_name == 'issues' && format('Zmiana na liście (#{0})', github.event.issue.number) || 'Dane o grach' }}"
           git pull --rebase --quiet

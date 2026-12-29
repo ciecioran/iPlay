@@ -1,0 +1,18 @@
+[
+{"k": "PC", "n": "PC", "f": "pc"},
+{"k": "Retro PC", "n": "Retro PC", "f": "pc"},
+{"k": "PC (Luna)", "n": "PC (Amazon Luna)", "f": "pc"},
+{"k": "Xbox", "n": "Xbox", "f": "xb"},
+{"k": "X360", "n": "Xbox 360", "f": "xb"},
+{"k": "XOne", "n": "Xbox One", "f": "xb"},
+{"k": "XSS", "n": "Xbox Series S", "f": "xb"},
+{"k": "XSX", "n": "Xbox Series X", "f": "xb"},
+{"k": "PS4", "n": "PlayStation 4", "f": "ps"},
+{"k": "PS5", "n": "PlayStation 5", "f": "ps"},
+{"k": "ARA", "n": "Asus ROG Ally", "f": "in"},
+{"k": "Playdate", "n": "Playdate", "f": "in"},
+{"k": "GB-E", "n": "Game Boy (emulator)", "f": "in"},
+{"k": "PGS", "n": "Pegasus", "f": "in"},
+{"k": "AND", "n": "Android", "f": "in"},
+{"k": "WEB", "n": "Przeglądarka", "f": "in"}
+]

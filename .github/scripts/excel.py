@@ -2,7 +2,7 @@
 """Tworzy gry.xlsx: arkusz „Lata” w układzie oryginalnego Excela i arkusz „Lista” z danymi o grach."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dane
+import dane, dodatki
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter as L
@@ -35,9 +35,22 @@ for r in sorted(d, key=lambda r: -key(r['y'])):
               ', '.join(('%s: %s' % tuple(x)) if x[0] else str(x[1]) for x in i.get('mc', [])) or None, i.get('w')])
     c = l.cell(l.max_row, 1, r['t'])
     c.data_type = 's'
+e = wb.create_sheet('Rozszerzenia')
+e.append(['Gra', 'Rozszerzenie', 'Kiedy grane'])
+done, dlc, seen = dane.load('rozszerzenia.json', {}), dane.load('dlc.json', {}), set()
+for r in sorted(d, key=lambda r: dane.norm(r['t'])):
+    g = dodatki.gid(r['t'], info.get(dane.norm(r['t']), {}))
+    for x in ([] if g in seen else dlc.get(g, {}).get('l', [])):
+        if x['i'] in done:
+            e.append([r['t'], x['n'], done[x['i']].get('y')])
+            for c in e[e.max_row][:2]:
+                c.data_type = 's'
+    seen.add(g)
+for i, w in enumerate([44, 50, 12], 1):
+    e.column_dimensions[L(i)].width = w
 for i, w in enumerate([44, 10, 12, 30, 34, 13, 30, 50], 1):
     l.column_dimensions[L(i)].width = w
-for s in (ws, l):
+for s in (ws, l, e):
     for c in s[1]:
         c.font, c.fill = F, H
     s.freeze_panes = 'A2'
