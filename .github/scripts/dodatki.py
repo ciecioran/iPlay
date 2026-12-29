@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dane
 from dane import get, norm, load
 
-MINOR = re.compile(r'sound\s*track|\bost\b|art\s?book|wallpaper|\bskins?\b|costume|outfit|cosmetic|avatar|season pass|expansion pass|year \d pass|\bpass\b|pre-?order|'
+MINOR = re.compile(r'^new quest|\bredmod\b|\bmidi\b|sound\s*track|\bost\b|art\s?book|wallpaper|\bskins?\b|costume|outfit|cosmetic|avatar|season pass|expansion pass|year \d pass|\bpass\b|pre-?order|'
                    r'bonus|texture|language|voice|weapon|vehicle|emote|\bpoints?\b|coins?\b|credits|currency|deluxe|ultimate|upgrade|'
                    r'digital (?:comic|book|extras|goodies)|\bpacks?\b|\bset\b|bundle|supporter|starter|booster|unlock|editor|\bsdk\b|\bdemo\b|dedicated server|making of|guide', re.I)
 MAJOR = re.compile(r'expansion pack|stuff pack|map pack|mission pack|level pack|campaign|episode|chapter|story|expansion$', re.I)
@@ -26,10 +26,12 @@ def gid(title, i):
 def clean(name, game):
     n = re.sub(r'[™®©]', '', name).strip()
     for g in sorted({game, re.sub(r"^(Marvel's|Tom Clancy's|Sid Meier's) ", '', game)}, key=len, reverse=True):
-        m = re.match(r'\s*'.join(map(re.escape, re.sub(r'[™®©]', '', g).split())) + r'(?:\s*[-–—:]+\s*|\s+(?=[A-Z(]))', n, re.I)
+        # interpunkcja w nazwie gry bywa różna: Watch_Dogs / Watch Dogs, Fallout New Vegas / Fallout: New Vegas
+        m = re.match(r'[\W_]*'.join(map(re.escape, re.findall(r"[^\W_]+", g))) + r'[®™Ⓡ]?(?: Remastered)?(?:\s*[-–—:]+\s*|\s+(?=[A-Z(]))', n, re.I)
         if m and len(n) - m.end() > 2:
             n = n[m.end():]
             break
+    n = re.sub(r'^Remastered\s*[-–—:]\s*|\s+DLC$', '', n)
     return n.strip(' -–—:') or name
 
 
@@ -91,6 +93,28 @@ def steam(appid):
     return out
 
 
+def tidy(L, game):
+    """Te same dodatki pod różnie zapisaną nazwą łączy w jeden (zaznaczone zostają)."""
+    ticked, out = load('rozszerzenia.json', {}), []
+    for x in L:
+        x = dict(x, n=clean(x['n'], game))
+        if x.get('r', 2000) < 1980:      # data z 1973 to błąd w Steamie
+            x.pop('r')
+        x.pop('k', None)
+        if MINOR.search(x['n']) and not MAJOR.search(x['n']):
+            x['k'] = 1
+        o = next((o for o in out if norm(o['n']) == norm(x['n'])), None)
+        if not o:
+            out.append(x)
+        elif x['i'] in ticked and o['i'] not in ticked:
+            out[out.index(o)] = dict(o, **x)
+        elif x['i'] in ticked:
+            out.append(x)
+        elif x.get('r') and not o.get('r'):
+            o['r'] = x['r']
+    return out
+
+
 def update(titles=None, days=25):
     info, d = load('info.json', {}), load('dlc.json', {})
     games = {}
@@ -111,7 +135,7 @@ def update(titles=None, days=25):
             except Exception as e:
                 print('  steam', k, e)
                 ok = False
-        L = d.get(k, {}).get('l', [])
+        L = tidy(d.get(k, {}).get('l', []), g['name'])
         for i, name, y in found:
             c = clean(name, g['name'])
             old = next((x for x in L if x['i'] == i or norm(x['n']) == norm(c)), None)
