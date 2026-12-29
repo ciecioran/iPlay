@@ -101,6 +101,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .tp button{border:0;background:none;min-width:44px;min-height:44px;font-size:20px;border-radius:8px;padding:0}.tp button:hover{background:#3b2c63}.tp button:disabled{opacity:.25}.tp .hd{cursor:grab;touch-action:none;color:var(--mute)}.tp .ac{display:flex}
 .g.ad .cv::after{content:"+";position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:8px;background:var(--hot);color:#1b1230;font:800 26px/34px Rubik,sans-serif;text-align:center}
 .ys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}.ys button{position:relative;display:block;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--card);text-align:left;color:#fff}.ys canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.ys button>span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;background:linear-gradient(#0000,#0d0719e6 45%)}.ys b{display:block;font:400 58px/.85 var(--px)}.ys em{font-style:normal;font-size:15px;line-height:1.35;display:block;margin-top:6px}.ys button:hover{outline:3px solid var(--hot);outline-offset:3px}.ys button:disabled{cursor:default;outline:0}.ys button:disabled canvas{filter:grayscale(1) brightness(.5)}
+#out section+section{margin-top:48px}#v_osiagniecia .ach+h2{margin-top:44px}
+.steps{margin:0;padding-left:22px;line-height:1.5}.steps li{margin-bottom:8px}.steps a{color:var(--hot)}.lnk{border:0;background:none;padding:12px 0;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-left:18px}
 .hint{margin:14px 0 0;color:var(--mute);font-size:14px}#dd .xg{margin-top:18px;padding:12px 14px 4px}
 .lead{color:var(--mute);margin:-4px 0 22px;max-width:65ch}
 footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:500}
@@ -113,7 +115,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
   <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
   <p class="sub" id="sub">Wczytuję listę…</p>
-  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#top">TOP</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#osiagniecia">Osiągnięcia</a><a href="#top">TOP</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
 </div></header>
 <main>
 <div id="v_gry"><div class="band"><div class="wrap">  <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Tytuł, studio albo gatunek" aria-label="Szukaj gry"><button id="clr" aria-label="Wyczyść" hidden>×</button></div>
@@ -135,7 +137,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
 <div id="v_rankingi" class="band" hidden><div class="wrap rk" id="o_r"></div></div>
 <div id="v_raporty" class="band" hidden><div class="wrap" id="o_p"></div></div>
 </main>
-<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic oraz listy dodatków i motywy gier pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
+<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><button class="lnk" id="kb">Zapis bez potwierdzania</button><p>Okładki, studia i oceny Metacritic oraz listy dodatków i motywy gier pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button data-x aria-label="Zamknij">×</button></div><div class="db" id="dd"></div></dialog>
 <dialog id="ed"><div class="dh"><h3 id="et"></h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="ef">
   <label class="w">Tytuł<input id="f_t" required maxlength="200" list="tl" autocomplete="off"></label><datalist id="tl"></datalist>
@@ -150,6 +152,12 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <label>Kolor na wykresie<select id="u_f"><option value="Inne">Inne (różowy)</option><option value="PC">PC (żółty)</option><option value="Xbox">Xbox (zielony)</option><option value="PlayStation">PlayStation (niebieski)</option></select></label>
   <p class="w">Otworzy się GitHub z gotowym zgłoszeniem. Po zatwierdzeniu urządzenie pojawi się w filtrach i przy dodawaniu gry.</p>
   <button class="btn hot w">Zapisz przez GitHuba</button></form></dialog>
+<dialog id="kd"><div class="dh"><h3>Zapis bez potwierdzania</h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="kf">
+  <p class="w" id="ks"></p>
+  <ol class="steps w"><li><a href="https://github.com/settings/personal-access-tokens/new?name=iPlay&amp;description=Zapis+zmian+ze+strony+iPlay&amp;expires_in=365&amp;issues=write" target="_blank" rel="noopener">Utwórz klucz na GitHubie</a>.</li><li>W „Repository access” wybierz „Only select repositories” i tylko <b>iPlay</b>.</li><li>W „Permissions” ma być jedno uprawnienie: <b>Issues, Read and write</b>.</li><li>Skopiuj klucz i wklej go tutaj.</li></ol>
+  <label class="w">Klucz<input id="k_t" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <p class="w">Klucz zostaje tylko w tej przeglądarce i pozwala jedynie dodawać zgłoszenia w iPlay. Nie wpisuj go na cudzym komputerze.</p>
+  <button class="btn hot w">Włącz</button><button type="button" class="btn line w" id="kx" hidden>Wyłącz i usuń klucz</button></form></dialog>
 <div class="sv" id="sv" hidden><span id="svt"></span><button class="btn line" id="svx">Odrzuć</button><button class="btn hot" id="svb">Zapisz przez GitHuba</button></div>
 <div class="tip" id="tip" hidden></div>
 <script src="rok.js"></script>
@@ -396,9 +404,9 @@ let xt;$('xq').addEventListener('input',()=>{clearTimeout(xt);xt=setTimeout(()=>
 $('svx').onclick=e=>{if(e.target.textContent==='Odrzuć'){e.target.textContent='Na pewno odrzucić?';return}PEN={};PO={};PT={};keep();ex();draw();ach();rank();rep($('ry').value);topDraw();years()};
 $('svb').onclick=()=>{const L=Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim()).concat(Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()));
   // adres zgłoszenia ma limit długości, więc duże zmiany idą w częściach
-  let b=[],len=0;for(const l of L){len+=encodeURIComponent(l+'\n').length;if(len>5500)break;b.push(l)}
+  let b=[],len=0;for(const l of L){len+=encodeURIComponent(l+'\n').length;if(len>(KEY?50000:5500))break;b.push(l)}
   issue(`zmiany (${b.length})`,{Akcja:'zapis',Zmiany:b.join('\n')});
-  $('svt').textContent=b.length<L.length?`Otwarto zgłoszenie z ${b.length} z ${L.length} zmian. Zatwierdź je, odśwież stronę po minucie i zapisz resztę.`:'Zatwierdź zgłoszenie na GitHubie. Po odświeżeniu strony ten pasek zniknie.'};
+  if(!KEY)$('svt').textContent=b.length<L.length?`Otwarto zgłoszenie z ${b.length} z ${L.length} zmian. Zatwierdź je, odśwież stronę po minucie i zapisz resztę.`:'Zatwierdź zgłoszenie na GitHubie. Po odświeżeniu strony ten pasek zniknie.'};
 
 // ---- TOP: kolejność ustalana ręcznie, osobno wszech czasów i dla każdego roku ----
 let ty='all';const topOf=y=>(PT[y]||TOPS[y]||[]).filter(k=>BY[k]),recOf=(k,y)=>BY[k].find(r=>r.y===y)||BY[k].find(img)||BY[k].at(-1);
@@ -448,7 +456,7 @@ function card(r){const i=r.i,row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
   <dl>${i.n&&norm(i.n)!==r.k?row('Rozpoznana jako',i.n):''}${row('Studio',i.dev)}${row('Gatunek',i.g)}${row('Premiera',i.r)}${row('Klimat',mots(r).slice(0,3).map(m=>MN[m]).join(', '))}</dl>
   <h4>${r.all.length>1?`Grane ${r.all.length} razy`:'Grane'}</h4>${r.all.map(x=>`<div class="play"><span class="sq ${x.f}"></span><span>${esc(ylab(x.y))}, ${esc(pname(x.p))}</span><button data-e="${x.n}">Zmień</button><button data-d="${x.n}">Usuń</button></div>`).join('')}
   ${xOf(r)?`<section class="xg" data-b data-g="${esc(xOf(r).g)}">${xcard(xOf(r),1)}</section>`:''}
-  <div class="lk"><button class="btn" data-a="${r.n}">Zagrałem ponownie</button><button class="btn line" data-nx>Następna bez oceny</button>${web(i.w)?`<a class="btn line" href="${esc(i.w)}" target="_blank" rel="noopener">Wikipedia</a>`:''}${i.steam?`<a class="btn line" href="https://store.steampowered.com/app/${encodeURIComponent(i.steam)}/" target="_blank" rel="noopener">Steam</a>`:''}</div><p class="hint">Oceny i dodatki zapiszesz przyciskiem „Zapisz przez GitHuba” na dole strony.</p></div></div>`;
+  <div class="lk"><button class="btn" data-a="${r.n}">Zagrałem ponownie</button><button class="btn line" data-nx>Następna bez oceny</button>${web(i.w)?`<a class="btn line" href="${esc(i.w)}" target="_blank" rel="noopener">Wikipedia</a>`:''}${i.steam?`<a class="btn line" href="https://store.steampowered.com/app/${encodeURIComponent(i.steam)}/" target="_blank" rel="noopener">Steam</a>`:''}</div><p class="hint">Oceny i dodatki zapiszesz przyciskiem „Zapisz” na dole strony.</p></div></div>`;
   if(!$('dlg').open)$('dlg').showModal();shown=r;
 }
 let shown=null;
@@ -456,7 +464,20 @@ function rate(r,v){v=my(r)===v?0:v;(NOTE[r.k]||0)===v?delete PO[r.k]:PO[r.k]=v;k
 function nextUn(r){const L=[...D].sort((a,b)=>ykey(b.y)-ykey(a.y)||a.n-b.n).filter((x,i,a)=>a.findIndex(y=>y.k===x.k)===i),i=L.findIndex(x=>x.k===r.k),n=[...L.slice(i+1),...L.slice(0,i)].find(x=>!my(x));if(n){card(n);$('dlg').scrollTop=0}else{$('dlg').close()}}
 let cur=null;
 function form(r,again){cur=again?null:r;$('et').textContent=cur?'Zmień pozycję':'Dodaj grę';$('f_t').value=r?r.t:'';for(const c of $('f_p').querySelectorAll('input')){c.checked=!!cur&&parts(r.p).includes(c.value);c.setCustomValidity('')}$('f_y').value=cur?r.y:String(new Date().getFullYear());$('f_w').value='';$('dlg').close();$('ed').showModal();(again?$('f_p').querySelector('input'):$('f_t')).focus()}
-function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener')}
+// Zapis: z kluczem właściciela od razu, bez klucza przez formularz GitHuba. Automat i tak przyjmuje tylko zgłoszenia właściciela.
+let KEY='';try{KEY=localStorage.getItem('iplay-klucz')||''}catch(e){}
+let sayT;const say=(m,ms=9000)=>{$('sv').hidden=false;$('svt').textContent=m;$('svb').hidden=$('svx').hidden=true;clearTimeout(sayT);sayT=setTimeout(()=>{$('svb').hidden=$('svx').hidden=false;pend()},ms)};
+const setKey=k=>{KEY=k;try{k?localStorage.setItem('iplay-klucz',k):localStorage.removeItem('iplay-klucz')}catch(e){}labels()};
+const labels=()=>{const s=KEY?'Zapisz':'Zapisz przez GitHuba';$('svb').textContent=s;$('ef').querySelector('.hot').textContent=s;$('uf').querySelector('.hot').textContent=s;for(const f of['ef','uf'])$(f).querySelector('p').hidden=!!KEY;$('ks').textContent=KEY?'Włączone w tej przeglądarce. Zmiany zapisują się od razu.':'Teraz każdą zmianę zatwierdzasz na GitHubie. Z własnym kluczem strona zapisze ją sama.';$('kx').hidden=!KEY};
+async function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');
+  if(!KEY)return void window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener');
+  say('Zapisuję…',30000);let r;try{r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:'Bearer '+KEY,Accept:'application/vnd.github+json'},body:JSON.stringify({title:'iPlay: '+title,body:b})})}catch(e){return say('Brak połączenia z GitHubem. Zmiana nie została zapisana.')}
+  if(r.ok)return say('Wysłane. Po odświeżeniu strony za około 2 minuty wszystko będzie na miejscu.');
+  if(r.status===401){setKey('');return say('Klucz wygasł albo jest błędny, więc go usunąłem. Zmiana nie została zapisana.')}
+  say(r.status===403||r.status===404?'Klucz nie ma dostępu do iPlay z uprawnieniem Issues: Read and write. Zmiana nie została zapisana.':`GitHub odpowiedział błędem ${r.status}. Zmiana nie została zapisana.`)}
+$('kb').onclick=()=>{labels();$('k_t').value='';$('kd').showModal()};$('kx').onclick=()=>{setKey('');$('kd').close()};
+$('kf').addEventListener('submit',e=>{e.preventDefault();const k=$('k_t').value.trim();if(!/^(github_pat_|ghp_)\w+$/.test(k)){$('k_t').setCustomValidity('To nie wygląda na klucz GitHuba');$('k_t').reportValidity();return}setKey(k);$('k_t').value='';$('kd').close();say('Włączone. Zmiany będą się zapisywać bez potwierdzania.',5000)});
+$('k_t').addEventListener('input',()=>$('k_t').setCustomValidity(''));labels();
 $('ef').addEventListener('submit',e=>{e.preventDefault();const t=$('f_t').value.trim(),cs=[...$('f_p').querySelectorAll('input:checked')].map(c=>c.value),p=(cur&&parts(cur.p).filter(x=>cs.includes(x)).concat(cs.filter(x=>!parts(cur.p).includes(x)))||cs).join('/');if(!t)return;if(!p){const c=$('f_p').querySelector('input');c.setCustomValidity('Zaznacz co najmniej jeden sprzęt');c.reportValidity();return}
   issue(`${cur?'zmień':'dodaj'} ${t}`,{Akcja:cur?'zmień':'dodaj',ID:cur?cur.id:'','Tytuł':t,'Sprzęt':p,Rok:$('f_y').value,'Link do Wikipedii':$('f_w').value.trim()});$('ed').close()});
 $('f_p').addEventListener('change',()=>$('f_p').querySelector('input').setCustomValidity(''));
