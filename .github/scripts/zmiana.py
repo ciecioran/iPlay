@@ -62,7 +62,7 @@ def device(f):
 
 def addons(body):
     """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
-    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|tytuł|..." (kolejność TOP). Tytuły w ocenach i TOP w postaci dane.norm()."""
+    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). Tytuły w ocenach i TOP w postaci dane.norm()."""
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
     marks = lists = 0
     dlc, done = dane.load('dlc.json', {}), dane.load('rozszerzenia.json', {})
@@ -81,7 +81,12 @@ def addons(body):
             continue
         o = re.match(r't (all|%s)(?: (.*))?$' % YEAR, l.strip())
         if o:
-            v = [k for k in dict.fromkeys(dane.norm(x) for x in (o.group(2) or '').split('|')) if k in known][:100]
+            v, seen = [], set()
+            for x in (o.group(2) or '').split('|'):      # "=tytuł": ex aequo z poprzednim
+                k = dane.norm(x)
+                if k in known and k not in seen and len(v) < 100:
+                    seen.add(k)
+                    v.append(('=' if x.strip().startswith('=') and v else '') + k)
             tops.pop(o.group(1), None)
             if v:
                 tops[o.group(1)] = v
@@ -125,7 +130,7 @@ def renamed(old, new, d):
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
     if a in notes:
         notes.setdefault(b, notes.pop(a))
-    tops = {y: list(dict.fromkeys(b if k == a else k for k in v)) for y, v in tops.items()}
+    tops = {y: [b if k == a else '=' + b if k == '=' + a else k for k in v if a in (k, k[1:]) or b not in (k, k[1:])] for y, v in tops.items()}
     dump('oceny.json', notes)
     dump('top.json', tops)
 

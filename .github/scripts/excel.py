@@ -52,8 +52,11 @@ q = wb.create_sheet('TOP')
 q.append(['Lista', 'Miejsce', 'Tytuł'])
 name = {dane.norm(r['t']): r['t'] for r in d}
 for y in sorted(tops, key=lambda y: 9999 if y == 'all' else key(y), reverse=True):
-    for n, k in enumerate((k for k in tops[y] if k in name), 1):
-        q.append(['Wszech czasów' if y == 'all' else y, n, name[k]])
+    place = 0
+    for n, s in enumerate((s for s in tops[y] if s.lstrip('=') in name), 1):
+        k = s.lstrip('=')
+        place = place if s[0] == '=' and place else n
+        q.append(['Wszech czasów' if y == 'all' else y, place, name[k]])
         q.cell(q.max_row, 3).data_type = 's'
 for i, w in enumerate([18, 10, 50], 1):
     q.column_dimensions[L(i)].width = w
