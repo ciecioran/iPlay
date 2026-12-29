@@ -50,28 +50,73 @@ def get(url, params=None, raw=False):
             time.sleep(3 * (i + 1))
 
 
-BOX = {'en': r'\{\{\s*Infobox video game\s*(?:\||\n|<)', 'pl': r'\{\{\s*(?:Gra komputerowa|Gra wideo)[^|\n]*infobox'}
+BOX = {'en': r'\{\{\s*Infobox video game\s*(?:\||\n|<)', 'pl': r'\{\{\s*Gra\b[^|\n}]*infobox'}
+SERIES = r'\{\{\s*Infobox video game series|\{\{\s*Seria gier[^|\n}]*infobox'
 BARE = r'\s*\((?:[^)]*(?:video game|gra komputerowa|gra)[^)]*)\)\s*$'
 
 
 def pages(lang, **q):
-    r = get('https://%s.wikipedia.org/w/api.php' % lang, dict(
-        action='query', format='json', formatversion=2, redirects=1, prop='pageprops|pageimages|revisions',
-        ppprop='wikibase_item', piprop='thumbnail', pithumbsize=330, pilicense='any', rvprop='content', rvslots='main', **q))
-    q = r.get('query', {})
-    red = {}
-    for x in q.get('redirects', []):
-        red.setdefault(x['to'], []).append(x['from'])
+    """Artykuły o grach dla podanych tytułów albo wyszukiwania (z obsługą odpowiedzi w częściach)."""
+    base = dict(action='query', format='json', formatversion=2, redirects=1, prop='pageprops|pageimages|revisions',
+                ppprop='wikibase_item', piprop='thumbnail', pithumbsize=330, pilimit=50, pilicense='any', rvprop='content', rvslots='main', **q)
+    red, P_, cont = {}, {}, {}
+    while True:
+        r = get('https://%s.wikipedia.org/w/api.php' % lang, dict(base, **cont))
+        x = r.get('query', {})
+        for y in x.get('normalized', []) + x.get('redirects', []):
+            red[y['from']] = y['to']
+        for p in x.get('pages', []):
+            for k, v in p.items():
+                P_.setdefault(p['title'], {})[k] = v
+        cont = r.get('continue')
+        if not cont:
+            break
+    names = {}
+    for f in red:
+        t, n = f, 0
+        while t in red and n < 5:
+            t, n = red[t], n + 1
+        names.setdefault(t, []).append(f)
     out = []
-    for p in q.get('pages', []):
+    for p in P_.values():
         if p.get('missing') or not p.get('revisions'):
             continue
         txt = p['revisions'][0]['slots']['main'].get('content', '')
-        if re.search(BOX[lang], txt, re.I):
-            out.append(dict(lang=lang, title=p['title'], names=[p['title']] + red.get(p['title'], []), txt=txt,
-                            qid=p.get('pageprops', {}).get('wikibase_item'), img=p.get('thumbnail', {}).get('source'),
-                            i=p.get('index', 0)))
+        ser = bool(re.search(SERIES, txt, re.I))
+        if ser or re.search(BOX[lang], txt, re.I):
+            out.append(dict(lang=lang, title=p['title'], names=[p['title']] + names.get(p['title'], []), txt=txt, series=ser and not re.search(BOX[lang], txt, re.I),
+                            qid=p.get('pageprops', {}).get('wikibase_item'), img=p.get('thumbnail', {}).get('source'), i=p.get('index', 0)))
     return sorted(out, key=lambda p: p['i'])
+
+
+EXACT = {}
+SUF = {'en': ' (video game)', 'pl': ' (gra komputerowa)'}
+
+
+def tries(q, lang):
+    return [q] if q.endswith(')') else [q, q + SUF[lang]]
+
+
+def prefetch(qs):
+    """Dokładne tytuły artykułów pobierane po 20 naraz."""
+    for lang in ('en', 'pl'):
+        ts = list(dict.fromkeys(t for q in qs for t in tries(q, lang) if (lang, t) not in EXACT and not (lang == 'pl' and any(EXACT.get(('en', x)) for x in tries(q, 'en')))))
+        for i in range(0, len(ts), 20):
+            part = ts[i:i + 20]
+            by = {n: p for p in pages(lang, titles='|'.join(part)) for n in p['names']}
+            for t in part:
+                EXACT[(lang, t)] = by.get(t)
+    ids = [p['qid'] for p in EXACT.values() if p and p['qid'] and p['qid'] not in ENT]
+    entities(list(dict.fromkeys(ids)))
+
+
+ENT = {}
+
+
+def entities(ids):
+    for i in range(0, len(ids), 25):
+        ENT.update(get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', ids='|'.join(ids[i:i + 25]), props='claims'))['entities'])
+    labels(list(dict.fromkeys(v['id'] for q in ids for p, n in (('P178', 3), ('P136', 4)) for v in claims(ENT[q], p)[:n] if isinstance(v, dict) and 'id' in v)))
 
 
 def score(q, names):
@@ -85,18 +130,21 @@ def score(q, names):
     return best
 
 
-def wiki(q):
+def wiki(q, mapped=False):
     """Najpierw dokładny tytuł artykułu, potem wyszukiwarka z kontrolą podobieństwa nazwy."""
-    for lang, suf in (('en', ' (video game)'), ('pl', ' (gra komputerowa)')):
-        for t in ([q] if q.endswith(')') else [q, q + suf]):
-            r = pages(lang, titles=t)
-            # przekierowanie do artykułu o czymś innym (np. cała seria) odpada przez brak infoboksu gry
-            if r:
-                return r[0]
+    prefetch([q])
+    for lang in ('en', 'pl'):
+        hits = [EXACT.get((lang, t)) for t in tries(q, lang)]
+        for p in hits:
+            if p and not p['series']:
+                return p
         r = pages(lang, generator='search', gsrsearch=re.sub(BARE, '', q) + (' video game' if lang == 'en' else ' gra'), gsrlimit=5)
-        r = [p for p in r if score(q, p['names']) >= .86]
+        r = [p for p in r if not p['series'] and score(q, p['names']) >= .86]
         if r:
             return max(r, key=lambda p: score(q, p['names']))
+        # artykuł o całej serii tylko wtedy, gdy wskazuje go nazwy.json
+        if mapped and any(hits):
+            return next(p for p in hits if p)
     return None
 
 
@@ -111,8 +159,8 @@ LABELS = {}
 
 def labels(ids):
     miss = [i for i in ids if i not in LABELS]
-    if miss:
-        r = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', ids='|'.join(miss[:50]),
+    for n in range(0, len(miss), 50):
+        r = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', ids='|'.join(miss[n:n + 50]),
                                                            props='labels', languages='pl|en|mul'))
         for i, e in r.get('entities', {}).items():
             l = e.get('labels', {})
@@ -121,7 +169,9 @@ def labels(ids):
 
 
 def wikidata(qid):
-    e = get('https://www.wikidata.org/w/api.php', dict(action='wbgetentities', format='json', ids=qid, props='claims'))['entities'][qid]
+    if qid not in ENT:
+        entities([qid])
+    e = ENT[qid]
     ids = lambda p: [v['id'] for v in claims(e, p) if isinstance(v, dict) and 'id' in v]
     dev, gen = ids('P178')[:3], ids('P136')[:4]
     labels(list(dict.fromkeys(dev + gen)))
@@ -143,20 +193,24 @@ def wikidata(qid):
 
 def metacritic(txt):
     """Pole MC z szablonu recenzji, np. "PC: 89/100<br />PS4: 87/100" -> [["PC", 89], ["PS4", 87]]."""
-    m = re.search(r'\|\s*MC\s*=(.*?)(?=\n\s*\|\s*[\w ]+=|\n\s*\}\})', txt, re.S)
+    m = re.findall(r'\|\s*MC(?:_(\w+))?\s*=(.*?)(?=\n\s*\|\s*[\w ]+=|\n\s*\}\})', txt, re.S)
     if not m:
         return []
-    t = re.sub(r'<ref[^>/]*/>|<ref.*?</ref>|<!--.*?-->', '', m.group(1), flags=re.S)
+    t = '\n'.join((a + ': ' if a else '') + b for a, b in m)
+    t = re.sub(r'<ref[^>/]*/>|<ref.*?</ref>|<!--.*?-->', '', t, flags=re.S)
+    t = re.sub(r'\b(?:ubl|unbulleted list|plainlist|collapsible list|title\s*=[^|]*|expand\s*=[^|]*|nobold|small|nowrap)\b', ' ', t, flags=re.I)
     t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
     t = re.sub(r'\{\{\s*(?:abbr|tooltip)\s*\|([^|}]*)[^}]*\}\}', r'\1', t, flags=re.I)
     out, last = [], 0
     for x in re.finditer(r'\b(\d{1,3})\s*(?:/|out of )\s*100|\b(\d{2})\s*%', t):
-        lab = re.sub(r"<[^>]*>|[{}*|']|\([^)]*\)", ' ', t[last:x.start()])
+        lab = re.sub(r"<[^>]*>|[{}*|'()]", ' ', t[last:x.start()])
         lab = re.sub(r'\s+', ' ', lab).strip(' :;,–-\n')[-28:].strip()
         last = x.end()
         v = int(x.group(1) or x.group(2))
         if 0 < v <= 100:
             out.append([lab, v])
+    if len(out) > 1 and not any(x[0] for x in out):   # oceny bez sprzętu: jedna wystarczy
+        out = out[:1]
     return out[:8]
 
 
@@ -211,9 +265,9 @@ def cover(key, urls):
     return None
 
 
-def fetch(title, q):
+def fetch(title, q, mapped=False):
     out, imgs = {}, []
-    w = wiki(q)
+    w = wiki(q, mapped)
     if w:
         out['w'] = 'https://%s.wikipedia.org/wiki/%s' % (w['lang'], urllib.parse.quote(w['title'].replace(' ', '_')))
         out['n'] = re.sub(BARE, '', w['title'])
@@ -234,24 +288,39 @@ def fetch(title, q):
             imgs += s.get('img', [])
         except Exception as e:
             print('  steam:', e)
-    if any(imgs):
-        c = cover(norm(title), imgs)
-        if c:
-            out['c'] = c
+    if any(imgs):   # strona pokazuje obrazek z sieci, dopóki okladki() nie zapisze go w repozytorium
+        out['im'] = [u for u in imgs if u]
     return out
+
+
+def covers(keys=None, minutes=20):
+    info, end = load('info.json', {}), time.time() + minutes * 60
+    todo = [k for k in info if info[k].get('im') and (keys is None or k in keys)]
+    for k in todo:
+        if time.time() > end:
+            break
+        c = cover(k, info[k]['im'])
+        if c:
+            info[k]['c'] = c
+            info[k].pop('im')
+        time.sleep(.5)
+    save_info(info)
+    print('okładki: zapisane %d z %d' % (sum(1 for k in todo if info[k].get('c')), len(todo)))
 
 
 def update(titles, force=False):
     from datetime import date
     info, names = load('info.json', {}), load('nazwy.json', {})
     n = 0
+    if len(titles) > 1:
+        prefetch([names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t)) or 'Pong' for t in titles if norm(t) not in info])
     for t in titles:
         k = norm(t)
         if not force and k in info:
             continue
         q = names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t))
         try:
-            r = fetch(t, q) if q else {}
+            r = fetch(t, q, t in names) if q else {}
         except Exception as e:
             print('BŁĄD', t, repr(e))
             continue
@@ -260,22 +329,24 @@ def update(titles, force=False):
         info[k] = r
         n += 1
         print('%-48s -> %-40s %s | %s | mc %s | %s' % (t[:48], r.get('n', '—')[:40], r.get('r', ''), r.get('dev', '')[:30],
-                                                       r.get('mc', '')[:2] if r.get('mc') else '-', 'okładka' if r.get('c') else 'BEZ OKŁADKI'), flush=True)
+                                                       r.get('mc', '')[:2] if r.get('mc') else '-', 'okładka' if r.get('im') else 'BEZ OKŁADKI'), flush=True)
         if n % 25 == 0:
             save_info(info)
     save_info(info)
     return info
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--okladki' in sys.argv:
+    covers()
+elif __name__ == '__main__':
     ts = list(dict.fromkeys(r['t'] for r in load('gry.json')))
     if '--braki' in sys.argv:      # jeszcze raz spróbuj gier bez danych
         i = load('info.json', {})
         for t in ts:
-            if not i.get(norm(t), {}).get('c'):
+            if not (i.get(norm(t), {}).get('c') or i.get(norm(t), {}).get('im')):
                 i.pop(norm(t), None)
         save_info(i)
     i = update(ts)
     v = [i.get(norm(t), {}) for t in ts]
     print('\n%d tytułów: okładki %d, studio %d, Metacritic %d, nic %d' % (
-        len(ts), sum('c' in x for x in v), sum('dev' in x for x in v), sum('mc' in x for x in v), sum('n' not in x for x in v)))
+        len(ts), sum('c' in x or 'im' in x for x in v), sum('dev' in x for x in v), sum('mc' in x for x in v), sum('n' not in x for x in v)))

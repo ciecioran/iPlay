@@ -192,7 +192,8 @@ function size(){const c=$('chart'),w=c.clientWidth,n=P.length,ph=w<760,g=ph?1:6,
   c.querySelectorAll('.col').forEach(x=>{const y=x.dataset.y;x.querySelector('[data-l]').textContent=ph?(y==='<2009'?'<09':y==='2009-2014'?"–14":y.slice(2)):(cw>70?ylab(y).replace('przed ','< '):y==='2009-2014'?'–2014':y)})}
 new ResizeObserver(()=>P.length&&size()).observe($('chart'));
 
-const cv=(r,big)=>`<span class="cv ${r.f} ${r.i.c?'':'no'}">${r.i.c?`<img src="${esc(r.i.c)}" alt="" loading="lazy">`:`<span class="nt">${esc(r.t)}</span>`}${!big&&mcOf(r)?`<span class="mc" title="Metacritic">${mcOf(r)}</span>`:''}</span>`;
+const img=r=>r.i.c||(/^https:\/\//.test(r.i.im?.[0]||'')?r.i.im[0]:'');
+const cv=(r,big)=>`<span class="cv ${r.f} ${img(r)?'':'no'}">${img(r)?`<img src="${esc(img(r))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="nt">${esc(r.t)}</span>`}${!big&&mcOf(r)?`<span class="mc" title="Metacritic">${mcOf(r)}</span>`:''}</span>`;
 const item=(r,g,m)=>{const pt=m?g.map(x=>`${esc(ylab(x.y))} ${esc(x.p)}`):[esc(pname(r.p))];const s=m&&g.length>3?`${g.length} razy, ostatnio ${esc(ylab(g.at(-1).y))}`:pt.join(', ');
   return view==='g'?`<button class="g ${r.f}" data-n="${r.n}">${cv(r)}<span class="tt">${esc(r.t)}</span><span class="pl"><span class="sq ${r.f}"></span>${s}</span></button>`
   :`<button class="r" data-n="${r.n}"><span class="sq ${r.f}"></span><span>${esc(r.t)}</span><em>${m?s:esc(r.p)}${mcOf(r)?` · MC ${mcOf(r)}`:''}</em></button>`};
@@ -291,7 +292,7 @@ const gidOf=r=>r.i.w?decodeURIComponent(r.i.w.split('/wiki/').pop()).replace(/\s
 const same=(a,b)=>(a||'')===(b||'');
 function exInit(dlc,done){DONE=done;try{PEN=JSON.parse(localStorage.getItem('iplay-dlc')||'{}')}catch(e){PEN={}}
   const m={};D.forEach(r=>{const g=gidOf(r);(m[g]??={g,r:[],l:(dlc[g]||{}).l||[]}).r.push(r)});
-  X=Object.values(m).map(x=>{const r=x.r.find(r=>r.i.c)||x.r[0];return{...x,m:r,t:x.r.length>1&&new Set(x.r.map(y=>y.k)).size>1&&r.i.n||r.t}}).sort((a,b)=>a.t.localeCompare(b.t,'pl',{numeric:true}));
+  X=Object.values(m).map(x=>{const r=x.r.find(img)||x.r[0];return{...x,m:r,t:x.r.length>1&&new Set(x.r.map(y=>y.k)).size>1&&r.i.n||r.t}}).sort((a,b)=>a.t.localeCompare(b.t,'pl',{numeric:true}));
   X.forEach(x=>x.l.forEach(d=>XN[d.i]=d.n));
   // zmiany już zapisane na stronie znikają z poczekalni
   for(const[i,p]of Object.entries(PEN)){const g=p.g&&X.find(x=>x.g===p.g),own=g&&g.l.find(d=>norm(d.n)===norm(p.n));if(p.g?own&&DONE[own.i]&&same(DONE[own.i].y,p.y):p.on?DONE[i]&&same(DONE[i].y,p.y):!DONE[i])delete PEN[i]}

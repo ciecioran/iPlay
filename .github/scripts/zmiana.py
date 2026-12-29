@@ -124,10 +124,12 @@ def change(f, body=None):
         with open(dane.P('nazwy.json'), 'w', encoding='utf-8') as fh:
             json.dump(names, fh, ensure_ascii=False, indent=1)
     try:
-        i = dane.update([t], force=bool(m)).get(dane.norm(t), {})
+        dane.update([t], force=bool(m))
+        dane.covers([dane.norm(t)], 1)
+        i = dane.load('info.json', {}).get(dane.norm(t), {})
         mc = ', '.join(('%s: %s' % tuple(x)) if x[0] else str(x[1]) for x in i.get('mc', []))
         msg += '\n\nRozpoznana gra: %s · studio: %s · Metacritic: %s · okładka: %s' % (
-            i.get('n', 'brak'), i.get('dev', 'brak'), mc or 'brak', 'tak' if i.get('c') else 'brak')
+            i.get('n', 'brak'), i.get('dev', 'brak'), mc or 'brak', 'tak' if i.get('c') or i.get('im') else 'brak')
     except Exception as e:
         print('dane:', e)
     try:
