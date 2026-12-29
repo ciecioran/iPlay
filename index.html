@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>iPlay</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1230;--card:#2a1e48;--ink:#f6f2ff;--mute:#b9aed3;--line:#43346b;--band:#1b1230;--pc:#c98500;--xb:#199e70;--ps:#3987e5;--in:#d55181;--hot:#ffd23f;--px:"Pixelify Sans",Rubik,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-bottom:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+h1{font:700 clamp(44px,7vw,68px)/.95 var(--px);margin:0}
+.sub{margin:0 0 20px;color:#cfc7e2}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:20px 0 10px}
+.lvl b{grid-row:1/3;font:800 36px/1 Rubik,sans-serif;background:var(--hot);color:#1b1230;padding:10px 14px;min-width:72px;text-align:center;border-radius:6px;box-shadow:inset -4px -4px #d9a400,inset 4px 4px #fff0a8}
+.lvl p{margin:0;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.lvl p span{font-weight:400;color:var(--mute)}
+.xp{height:18px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.xp i{background:#3a2c61;border-radius:3px}.xp i.f{background:var(--hot);box-shadow:inset -2px -2px #d9a400,inset 2px 2px #fff0a8}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:3px solid var(--hot)}
+.tabs a{flex:none;min-height:46px;padding:10px 18px;font:700 20px/1.3 var(--px);color:#fff;text-decoration:none;border-radius:8px 8px 0 0;background:var(--card)}.tabs a[aria-current]{background:var(--hot);color:#1b1230}
+.acts{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.hot{background:var(--hot);color:#1b1230;box-shadow:inset -3px -3px #d9a400,inset 3px 3px #fff0a8}.btn.line{background:none;color:var(--ink);border:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;min-height:58px;padding:0 60px 0 20px;border:0;border-radius:12px;background:#fff;color:#1b1230;font-size:clamp(18px,2.4vw,22px);font-weight:500}
+.search input::placeholder{color:#6d6484}
+.search button{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;border-radius:8px;background:#ece8f4;color:#1b1230;font-size:22px}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.fam button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #4a3d70;background:none;color:#fff;display:flex;align-items:center;gap:8px;font-weight:500}
+.fam button[aria-pressed=true]{background:#fff;color:#1b1230;border-color:#fff}.fam small{font-size:14px;opacity:.75}
+.sq{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.pc{--c:var(--pc)}.xb{--c:var(--xb)}.ps{--c:var(--ps)}.in{--c:var(--in)}
+.chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;gap:var(--g)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-radius:8px;cursor:pointer;padding-top:4px}
+.col:hover{background:#2a1e48}.col.on{background:#3b2c63}
+.bl{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:2px;width:calc(var(--k)*(var(--s) + 2px));margin:0 auto}
+.bl i{width:var(--s);height:var(--s);border-radius:2px;background:var(--c);box-shadow:inset 2px 2px #ffffff59,inset -2px -2px #00000040;transition:opacity .15s}
+.bl i.off{opacity:.14}.bl i:hover{outline:2px solid #fff}
+.yr{border:0;background:none;color:#fff;padding:6px 0 8px;font-weight:600;font-size:14px;line-height:1.2;width:100%}
+.yr small{display:block;font-weight:400;font-size:13px;color:#cfc7e2}
+.tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#1b1230;border-radius:8px;padding:6px 10px;font-size:14px;max-width:260px;box-shadow:0 6px 20px #0006}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.bar .cnt{margin-right:auto;font-weight:600}
+select,.f input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;max-width:100%}
+h2{font:700 32px/1.1 var(--px);margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}h2:first-child{margin-top:0}h2 small{font:400 16px Rubik,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
+.g{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.cv{position:relative;display:block;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 78%,#1b1230);color:#fff}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv .nt{position:absolute;inset:0;padding:14px;font:700 20px/1.1 var(--px);overflow-wrap:break-word;display:flex;align-items:flex-end}
+.g:hover .cv{outline:3px solid var(--c);outline-offset:2px}
+.mc{position:absolute;right:6px;top:6px;background:#1b1230;color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:2px 7px}
+.tt{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px}
+.pl .sq{margin-top:5px}.pl{display:flex;gap:6px;line-height:1.35;font-size:14px;color:var(--mute);margin-top:3px}
+.rows{columns:3 300px;column-gap:28px}
+.r{break-inside:avoid;display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.r:hover{background:var(--card)}.r span:nth-child(2){flex:1;font-weight:500;line-height:1.25}.r em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{min-height:42px;border:0;background:none;padding:0 14px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#0d0719cc}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:22px 22px 0}.dh h3{margin:0;font:700 30px/1.1 var(--px)}
+.dh button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:var(--card);font-size:22px}
+.db{padding:18px 22px 24px}.two{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}.two .cv{aspect-ratio:auto;min-height:0;align-self:start}.two .cv img{height:auto}.two .cv.no{aspect-ratio:3/4}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 18px}dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.sc div{background:var(--card);border-radius:10px;padding:8px 14px}.sc b{display:block;font-weight:800;font-size:24px;line-height:1.1}.sc span{font-size:14px;color:var(--mute)}
+h4{margin:0 0 4px;font-size:16px}
+.play{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}.play span:nth-child(2){flex:1}.play button{border:0;background:none;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{display:grid;gap:5px;font-weight:500;font-size:15px}.f .w{grid-column:1/-1}.f input,.f select{width:100%}.f p{margin:0;color:var(--mute);font-size:14px}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:12px;padding:16px;border:0;text-align:left;align-content:start}
+.a svg{grid-row:1/5;width:56px;height:56px}.a strong{font:700 21px/1.15 var(--px)}.a p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}
+.a.lock{background:none;box-shadow:inset 0 0 0 1px var(--line)}.a small{font-size:14px;color:var(--ink)}.a:hover strong{text-decoration:underline}
+.m{height:10px;border-radius:3px;background:#3a2c61;overflow:hidden;margin:4px 0}.m i{display:block;height:100%;background:var(--hot)}
+.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:34px 40px}.rk h2{margin:0 0 10px}
+.b{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px;width:100%;border:0;background:none;padding:7px 0;text-align:left;align-items:baseline;min-height:44px}
+.b>:first-child{font:800 17px/1 Rubik,sans-serif;color:var(--mute)}.b:nth-of-type(1)>:first-child{color:var(--hot)}.b .v{font-weight:600;font-variant-numeric:tabular-nums}.b .m{grid-column:2/4;margin:2px 0 0}.b .m i{background:var(--c,#8d7cc0)}.b:hover .t{text-decoration:underline}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 30px}.kp div{background:var(--card);border-radius:12px;padding:14px 16px}.kp b{display:block;font:800 36px/1.1 Rubik,sans-serif}.kp span{color:var(--mute);font-size:15px;line-height:1.3;display:block}
+.st{display:flex;gap:2px;height:30px;margin:0 0 8px}.st i{background:var(--c);border-radius:3px;box-shadow:inset 2px 2px #ffffff59,inset -2px -2px #00000040}.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 30px}.lg span{display:flex;align-items:center;gap:7px}
+.scr{overflow-x:auto;margin-top:34px}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500;font-size:14px}td button{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.fact{margin:0 0 30px;padding:0;list-style:none;display:grid;gap:8px;max-width:70ch}.fact b{font-weight:600}
+main>.band,main>div>.band{padding-top:28px}#v_gry>.band{padding-bottom:20px}
+footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:500}
+@media(max-width:640px){table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:11px 9px;font-size:16px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:14px;padding:8px}.two{grid-template-columns:1fr}.two .cv{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
+  <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
+  <p class="sub" id="sub">Wczytuję listę…</p>
+  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a></nav>
+</div></header>
+<main>
+<div id="v_gry"><div class="band"><div class="wrap">  <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Tytuł, studio albo gatunek" aria-label="Szukaj gry"><button id="clr" aria-label="Wyczyść" hidden>×</button></div>
+  <div class="fam" id="fam" role="group" aria-label="Rodzina sprzętu"></div>
+  <div class="chart" id="chart"></div>
+  <div class="bar" style="margin-top:28px"><span class="cnt" id="cnt" aria-live="polite"></span>
+    <button class="btn line" id="rst" hidden>Wyczyść filtry</button>
+    <select id="yy" aria-label="Rok"></select><select id="pp" aria-label="Sprzęt"></select>
+    <select id="ss" aria-label="Kolejność"><option value="new">Od najnowszych</option><option value="old">Od najstarszych</option><option value="az">Alfabetycznie</option><option value="rep">Najczęściej grane</option><option value="mc">Metacritic: najwyższe</option></select>
+    <div class="seg" id="vv" role="group" aria-label="Widok"><button data-v="g">Okładki</button><button data-v="l">Lista</button></div></div>
+  <div id="out"></div>
+</div></div></div>
+<div id="v_osiagniecia" class="band" hidden><div class="wrap" id="o_a"></div></div>
+<div id="v_rankingi" class="band" hidden><div class="wrap rk" id="o_r"></div></div>
+<div id="v_raporty" class="band" hidden><div class="wrap" id="o_p"></div></div>
+</main>
+<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button data-x aria-label="Zamknij">×</button></div><div class="db" id="dd"></div></dialog>
+<dialog id="ed"><div class="dh"><h3 id="et"></h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="ef">
+  <label class="w">Tytuł<input id="f_t" required maxlength="200" list="tl" autocomplete="off"></label><datalist id="tl"></datalist>
+  <label>Sprzęt<input id="f_p" required maxlength="40" list="plist" autocomplete="off"></label><datalist id="plist"></datalist>
+  <label>Kiedy grane<select id="f_y"></select></label>
+  <label class="w">Link do Wikipedii (opcjonalnie)<input id="f_w" type="url" pattern="https?://(en|pl)\.(m\.)?wikipedia\.org/wiki/.+" title="Link do artykułu w polskiej albo angielskiej Wikipedii" placeholder="Gdy okładka lub studio są od innej gry"></label>
+  <p class="w">Otworzy się GitHub z gotowym zgłoszeniem. Zatwierdź je, a lista zaktualizuje się po około minucie.</p>
+  <button class="btn hot w">Zapisz przez GitHuba</button></form></dialog>
+<div class="tip" id="tip" hidden></div>
+<script>
+{
+const REPO='ciecioran/iPlay';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const FAM={pc:'PC',xb:'Xbox',ps:'PlayStation',in:'Inne'};
+const NAMES={X360:'Xbox 360',XOne:'Xbox One',XSX:'Xbox Series X',XSS:'Xbox Series S',Xbox:'Xbox',PS4:'PlayStation 4',PS5:'PlayStation 5',AND:'Android',WEB:'Przeglądarka',PGS:'Pegasus','GB-E':'Game Boy (emulator)'};
+const parts=p=>p.split('/').map(x=>x.trim()).filter(Boolean);
+const famOf=p=>/^(retro )?pc\b/i.test(p)?'pc':/^x/i.test(p)?'xb':/^ps\d/i.test(p)?'ps':'in';
+const pname=p=>parts(p).map(x=>NAMES[x]||x).join(' / ');
+const ykey=y=>y==='<2009'?0:y==='2009-2014'?1:+y,ylab=y=>y==='<2009'?'przed 2009':y.replace('-','–');
+const pl=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c,gier=n=>`${n} ${pl(n,'gra','gry','gier')}`,poz=n=>`${n} ${pl(n,'pozycja','pozycje','pozycji')}`;
+let D=[],I={},P=[],fam='',yr='',plat='',view='g';
+try{view=localStorage.getItem('iplay-widok')||'g'}catch(e){}
+
+// Metacritic: ocena dla sprzętu, na którym grał, a gdy jej nie ma, pierwsza podana
+const MCP={PC:/pc|win/i,PS4:/ps ?4|playstation 4/i,PS5:/ps ?5|playstation 5/i,X360:/360/,XOne:/xone|xbox ?one|xbo/i,XSX:/xsx|series/i,XSS:/xsx|series/i,Xbox:/^xbox$/i,'GB-E':/gb/i};
+const mcOf=r=>{const m=r.i.mc;if(!m||!m.length)return null;for(const p of parts(r.p)){const re=MCP[p.replace(/^Retro /,'').replace(/ \(.*/,'')],h=re&&m.find(x=>re.test(x[0]));if(h)return h[1]}return m[0][1]};
+
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const hitW=(r,w)=>r.key.includes(' '+w)||(w.length>2&&r.key.includes(w))||(w.length>3&&!/^\d+$/.test(w)&&r.tok.some(t=>lev(w,t,w.length>6?2:1)<=(w.length>6?2:1)));
+const words=()=>norm($('q').value).split(' ').filter(Boolean);
+const ok=(r,w,noY)=>(!fam||parts(r.p).some(p=>famOf(p)===fam))&&(!plat||parts(r.p).includes(plat))&&(noY||!yr||r.y===yr)&&(!serie||SER.find(x=>x[0]===serie)[1].test(r.t))&&w.every(x=>hitW(r,x));
+
+function init(d,info){
+  I=info;D=d.map((r,n)=>{const k=norm(r.t),i=info[k]||{};const key=' '+norm([r.t,i.n,i.dev,i.g].join(' '))+' ';return{...r,n,k,i,f:famOf(parts(r.p)[0]||''),key,tok:key.trim().split(' ')}});
+  const by={};D.forEach(r=>(by[r.k]??=[]).push(r));Object.values(by).forEach(a=>a.sort((x,y)=>ykey(x.y)-ykey(y.y)||x.n-y.n));D.forEach(r=>r.all=by[r.k]);
+  const mx=Math.max(new Date().getFullYear(),...D.map(r=>ykey(r.y)));
+  P=['<2009','2009-2014'];for(let y=2015;y<=mx;y++)P.push(String(y));
+  const u=Object.values(by),top=u.reduce((a,b)=>b.length>a.length?b:a,[]);
+  $('sub').textContent=`${poz(D.length)}, ${pl(u.length,'jeden tytuł',u.length+' różne tytuły',u.length+' różnych tytułów')}.`+(top.length>1?` Najczęściej: ${top[0].t} (${top.length} razy).`:'');
+  const c={};D.forEach(r=>parts(r.p).forEach(p=>c[p]=(c[p]||0)+1));const ps=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+  $('pp').innerHTML='<option value="">Każdy sprzęt</option>'+ps.map(p=>`<option value="${esc(p)}">${esc(pname(p))} (${c[p]})</option>`).join('');
+  $('yy').innerHTML='<option value="">Wszystkie lata</option>'+[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
+  $('f_y').innerHTML=[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
+  $('tl').innerHTML=u.map(a=>`<option value="${esc(a[0].t)}">`).join('');$('plist').innerHTML=[...new Set(D.map(r=>r.p))].map(p=>`<option value="${esc(p)}">${esc(pname(p))}</option>`).join('');
+  const n=D.length;$('lv').textContent=Math.floor(n/10);$('xt').textContent=`${n*10} XP, do następnego poziomu ${100-n%10*10}`;$('xp').innerHTML=Array.from({length:10},(_,i)=>`<i${i<n%10?' class="f"':''}></i>`).join('');
+  chart();draw();ach();rank();rep(P.at(-1));route();
+}
+function chart(){
+  const ord=['pc','xb','ps','in'];
+  $('chart').innerHTML=P.map(y=>{const g=D.filter(r=>r.y===y).sort((a,b)=>ord.indexOf(a.f)-ord.indexOf(b.f)||a.n-b.n);
+    return`<div class="col" data-y="${esc(y)}"><div class="bl">${g.map(r=>`<i class="${r.f}" data-n="${r.n}"></i>`).join('')}</div><button class="yr" aria-label="${esc(ylab(y))}: ${gier(g.length)}"><span data-l></span><small>${g.length}</small></button></div>`}).join('');
+  size();
+}
+function size(){const c=$('chart'),w=c.clientWidth,n=P.length,ph=w<760,g=ph?1:6,k=ph?3:5;const cw=(w-g*(n-1))/n;
+  c.style.cssText=`--n:${n};--g:${g}px;--k:${k};--s:${Math.max(4,Math.min(13,Math.floor(cw/k)-2))}px`;
+  c.querySelectorAll('.col').forEach(x=>{const y=x.dataset.y;x.querySelector('[data-l]').textContent=ph?(y==='<2009'?'<09':y==='2009-2014'?"–14":y.slice(2)):(cw>70?ylab(y).replace('przed ','< '):y==='2009-2014'?'–2014':y)})}
+new ResizeObserver(()=>P.length&&size()).observe($('chart'));
+
+const cv=(r,big)=>`<span class="cv ${r.f} ${r.i.c?'':'no'}">${r.i.c?`<img src="${esc(r.i.c)}" alt="" loading="lazy">`:`<span class="nt">${esc(r.t)}</span>`}${!big&&mcOf(r)?`<span class="mc" title="Metacritic">${mcOf(r)}</span>`:''}</span>`;
+const item=(r,g,m)=>{const pt=m?g.map(x=>`${esc(ylab(x.y))} ${esc(x.p)}`):[esc(pname(r.p))];const s=m&&g.length>3?`${g.length} razy, ostatnio ${esc(ylab(g.at(-1).y))}`:pt.join(', ');
+  return view==='g'?`<button class="g ${r.f}" data-n="${r.n}">${cv(r)}<span class="tt">${esc(r.t)}</span><span class="pl"><span class="sq ${r.f}"></span>${s}</span></button>`
+  :`<button class="r" data-n="${r.n}"><span class="sq ${r.f}"></span><span>${esc(r.t)}</span><em>${m?s:esc(r.p)}${mcOf(r)?` · MC ${mcOf(r)}`:''}</em></button>`};
+const box=h=>`<div class="${view==='g'?'grid':'rows'}">${h}</div>`;
+function draw(){
+  const w=words(),so=$('ss').value,L=D.filter(r=>ok(r,w)),vis=new Set(D.filter(r=>ok(r,w,true)).map(r=>r.n));
+  $('clr').hidden=!$('q').value;$('rst').hidden=!(fam||yr||plat||serie||$('q').value);$('yy').value=yr;$('pp').value=plat;
+  $('fam').innerHTML=[['','Wszystko',D.length],...Object.entries(FAM).map(([k,v])=>[k,v,D.filter(r=>parts(r.p).some(p=>famOf(p)===k)).length])].map(([k,v,n])=>`<button data-f="${k}" aria-pressed="${fam===k}">${k?`<span class="sq ${k}"></span>`:''}${v}<small>${n}</small></button>`).join('');
+  document.querySelectorAll('.bl i').forEach(e=>e.classList.toggle('off',!vis.has(+e.dataset.n)));
+  document.querySelectorAll('.col').forEach(e=>{e.classList.toggle('on',e.dataset.y===yr);e.querySelector('.yr').setAttribute('aria-pressed',e.dataset.y===yr)});
+  document.querySelectorAll('#vv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  let h='',n=L.length;
+  if(so==='new'||so==='old'){const ys=so==='new'?[...P].reverse():P;
+    h=ys.map(y=>{const g=L.filter(r=>r.y===y);return g.length?`<section><h2 style="font:800 30px/1.1 Rubik,sans-serif">${esc(y==='<2009'?'Przed 2009':ylab(y))} <small>${gier(g.length)}</small></h2>${box(g.map(r=>item(r,[r])).join(''))}</section>`:''}).join('');
+    $('cnt').textContent=n===D.length?poz(n):`${n} z ${D.length} pozycji`;
+  }else{const m={};L.forEach(r=>(m[r.k]??=[]).push(r));let a=Object.values(m);const t=(x,y)=>x[0].t.localeCompare(y[0].t,'pl',{numeric:true});
+    const best=g=>Math.max(...g.map(x=>mcOf(x)||0));
+    a.sort(so==='az'?t:so==='rep'?(x,y)=>y.length-x.length||t(x,y):(x,y)=>best(y)-best(x)||t(x,y));
+    h=box(a.map(g=>item(so==='mc'?g.find(x=>(mcOf(x)||0)===best(g)):g.at(-1),g,1)).join(''));$('cnt').textContent=`${a.length} ${pl(a.length,'tytuł','tytuły','tytułów')}`+(n!==a.length?`, ${poz(n)}`:'')}
+  if(serie)$('cnt').textContent+=`, seria ${serie}`;$('out').innerHTML=n?h:'<p class="empty">Nic nie pasuje. Zmień szukany tekst albo wyczyść filtry.</p>';
+}
+
+// ---- serie, osiągnięcia, rankingi, raporty ----
+const SER=[['Harry Potter',/harry potter|hogwarts/i],['Sherlock Holmes',/sherlock/i],['FIFA i EA Sports FC',/^fifa|sports fc/i],['Civilization',/civilization/i],['Batman',/batman|gotham knights/i],['Fallout',/fallout/i],['Assassin’s Creed',/assassin.s creed/i],['Grand Theft Auto',/grand theft auto|^gta/i],['Call of Duty',/call of duty/i],['Reksio',/reksio/i],['Resident Evil',/resident evil/i],['Wolfenstein',/wolfenstein/i],['Mafia',/^mafia/i],['Wiedźmin',/wiedźmin/i],['Uncharted',/uncharted/i],['Tomb Raider i Lara Croft',/tomb r|lara croft/i],['Blackwell',/blackwell/i],['The Dark Pictures',/dark pictures/i],['Tropico',/tropico/i],['Hitman',/hitman/i],['LEGO',/^lego/i],['Battlefield',/battlefield/i],['Mass Effect',/mass effect/i],['Metro',/^metro\b/i],['Spider-Man',/spider-man/i],['Dishonored',/dishonored/i],['Watch Dogs',/watch.dogs/i],['The Sims',/the sims/i],['Doom',/^doom/i],['Portal',/^portal/i],['Rayman',/rayman/i],['Dying Light',/dying light/i],['Dead Island',/dead island/i],['Skoki narciarskie',/skoki narciarskie|ski jump/i],['Cyberpunk',/cyberpunk/i],['Alan Wake',/alan wake/i],['Star Wars',/star wars/i],['Max Payne',/max payne/i]];
+const ser=n=>{const re=SER.find(x=>x[0]===n)[1];return L=>L.filter(r=>re.test(r.t))};
+const uniq=(L,f)=>new Set(L.map(f)).size;
+const cntBy=(L,f)=>{const m={};L.forEach(r=>[].concat(f(r)).forEach(k=>{if(k)(m[k]??=[]).push(r)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'pl'))};
+const devs=r=>(r.i.dev||'').split(', ').filter(x=>x&&!/^(inc|ltd|llc)\.?$/i.test(x));
+const maxLen=c=>c[0]?c[0][1].length:0,isY=r=>ykey(r.y)>2000;
+const HAND=/^(GB|AND|Playdate|ARA)/;
+// nazwa, opis (n = próg), progi, funkcja -> liczba, obrazek 7x7
+const ACH=[
+['Kolekcjoner',n=>`${n} pozycji na liście`,[100,250,500],L=>L.length,'0111110111111111111111111111011111000111000111110'],
+['Maraton',n=>`${n} gier w jednym roku`,[25,40,60],L=>maxLen(cntBy(L.filter(isY),r=>r.y)),'0011100000100011111111001001101110110000011111111'],
+['Jeszcze jedna tura',n=>`Ta sama gra ${n} razy`,[3,5,10],L=>maxLen(cntBy(L,r=>r.k)),'0111100100001000000100111010001000110001000111100'],
+['Powroty',n=>`${n} tytułów granych więcej niż raz`,[5,15,30],L=>cntBy(L,r=>r.k).filter(x=>x[1].length>1).length,'0011000011110011111110011000001100000111111000000'],
+['Sprzętowiec',n=>`Gry na ${n} różnych sprzętach`,[5,10,15],L=>cntBy(L,r=>parts(r.p)).length,'1111111100000110000011000001111111100111000111110'],
+['Kieszonkowiec',n=>`${gier(n)} na telefonie i konsolach przenośnych`,[5,15,30],L=>L.filter(r=>parts(r.p).some(p=>HAND.test(p))).length,'0111110010001001000100111110010101001110100111110'],
+['Dziecko Pegasusa',n=>`${gier(n)} na Pegasusie`,[1,3,6],L=>L.filter(r=>r.p==='PGS').length,'0000000011111011111111010101111111101111100000000'],
+['Kronikarz',n=>`${n} lat z rzędu z choć jedną grą`,[3,7,12],L=>{const s=new Set(L.map(r=>ykey(r.y)));let b=0,c=0;for(let y=2015;y<=Math.max(...s);y++){c=s.has(y)?c+1:0;b=Math.max(b,c)}return b},'1111111100000110111011000001101110110000011111111'],
+['Czarodziej',n=>`${gier(n)} z Harrym Potterem`,[5,10,15],L=>ser('Harry Potter')(L).length,'0001100001100001110001111000001000001000001000000'],
+['Detektyw',n=>`${gier(n)} z Sherlockiem Holmesem`,[3,6,10],L=>ser('Sherlock Holmes')(L).length,'0111000100010010001001000100011100000001100000011'],
+['Rycerz Gotham',n=>`${gier(n)} ze świata Batmana`,[3,7,12],L=>ser('Batman')(L).length,'0000000101010111111111111111111111110101010001000'],
+['Mieszkaniec Krypty',n=>`${n} razy Fallout`,[3,6,10],L=>ser('Fallout')(L).length,'0011100011111011010111110111111111101111100011100'],
+['Asasyn',n=>`${n} ${n===1?'raz':'razy'} Assassin’s Creed`,[1,3,6],L=>ser('Assassin’s Creed')(L).length,'0001000001110000111000110110011011011000111000001'],
+['Sezon za sezonem',n=>`${n} gier piłkarskich FIFA i FC`,[5,10,15],L=>ser('FIFA i EA Sports FC')(L).length,'0011100011111011010111100011111010101111100011100'],
+['Gangster',n=>`${n} razy GTA lub Mafia`,[3,7,12],L=>ser('Grand Theft Auto')(L).length+ser('Mafia')(L).length,'0011100001110001111101111111000000000111000001000'],
+['Dobry pies',n=>`${n} ${pl(n,'przygoda','przygody','przygód')} Reksia`,[1,3,6],L=>ser('Reksio')(L).length,'1100011111111111011011111111011111000101000011100'],
+['Klockomaniak',n=>`${gier(n)} LEGO`,[2,5,10],L=>ser('LEGO')(L).length,'0110110011011011111111111111111111111111111111111'],
+['Pierwszy dzień',n=>`${n} gier w roku ich premiery`,[10,40,80],L=>L.filter(r=>r.i.r&&+r.y===r.i.r).length,'0001000000100011111110111110001110001101101100011'],
+['Archeolog',n=>`${gier(n)} co najmniej 10 lat po premierze`,[3,10,25],L=>L.filter(r=>r.i.r&&isY(r)&&+r.y-r.i.r>=10).length,'0111110110001111011110001110001110001110000100000'],
+['Koneser',n=>`${poz(n)} z Metacritic 90 lub więcej`,[5,15,30],L=>L.filter(r=>mcOf(r)>=90).length,'1010101111111111111110111110011111000000000111110'],
+['Twardziel',n=>`${poz(n)} z Metacritic poniżej 60`,[1,5,15],L=>L.filter(r=>mcOf(r)&&mcOf(r)<60).length,'0111110111111110010011111111011111001010100101010'],
+['Wierny studiu',n=>`${n} pozycji od jednego studia`,[5,10,20],L=>maxLen(cntBy(L,devs)),'0011100001110001111101111111111011111101111110111']];
+const TIER=['brąz','srebro','złoto'],TC=['#c9824a','#c3c9d6','#ffd23f'];
+const icon=(bits,c)=>`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect width="9" height="9" rx="1" fill="${c||'#3a2c61'}"/>${[...bits].map((b,i)=>b==='1'?`<rect x="${1+i%7}" y="${1+(i/7|0)}" width="1.02" height="1.02" fill="${c?'#1b1230':'#7f70a8'}"/>`:'').join('')}</svg>`;
+function ach(){
+  const A=ACH.map(([n,d,t,f,b])=>{const v=f(D),k=t.filter(x=>v>=x).length;let when='';if(k)for(const y of P)if(f(D.filter(r=>ykey(r.y)<=ykey(y)))>=t[k-1]){when=y;break}return{n,d,t,v,k,b,when,q:k<3?v/t[k]:1}});
+  const got=A.reduce((a,x)=>a+x.k,0);A.sort((a,b)=>(b.k>0)-(a.k>0)||b.k-a.k||b.q-a.q);
+  $('o_a').innerHTML=`<h2>Osiągnięcia <small>zdobyte ${got} z ${A.length*3} trofeów</small></h2><div class="lg">${[2,1,0].map(i=>`<span><span class="sq" style="--c:${TC[i]}"></span>${TIER[i]}: ${A.filter(x=>x.k>i).length}</span>`).join('')}</div>
+  <div class="ach">${A.map(x=>`<div class="a ${x.k?'':'lock'}">${icon(x.b,x.k?TC[x.k-1]:'')}<strong>${x.n}</strong><p>${x.d(x.k<3?x.t[x.k]:x.t[2])}</p>${x.k<3?`<div class="m"><i style="width:${Math.min(100,x.q*100)}%"></i></div>`:''}<small>${x.k<3?`${x.v} z ${x.t[x.k]} na ${TIER[x.k]}`:`Komplet, wynik ${x.v}`}${x.k?`<br>${TIER[x.k-1][0].toUpperCase()+TIER[x.k-1].slice(1)} zdobyte: ${esc(ylab(x.when))}`:''}</small></div>`).join('')}</div>`;
+}
+const bars=(h,rows,mx)=>rows.length?`<section><h2>${h}</h2>${rows.map(([t,v,a,c],i)=>`<button class="b ${c||''}" ${a}><span>${i+1}</span><span class="t">${esc(t)}</span><span class="v">${v}</span><div class="m"><i style="width:${v/(mx||rows[0][1])*100}%"></i></div></button>`).join('')}</section>`:'';
+const go=t=>`data-go="${esc(t)}"`;
+const best=(L,dir)=>{const m={};L.forEach(r=>{const v=mcOf(r);if(v&&(!m[r.k]||v>m[r.k][1]))m[r.k]=[r.t,v,`data-n="${r.n}"`]});return Object.values(m).sort((a,b)=>dir*(b[1]-a[1])||a[0].localeCompare(b[0],'pl')).slice(0,10)};
+function rank(){
+  const top=(f,fn)=>cntBy(D,f).filter(x=>x[1].length>1).slice(0,10).map(fn);
+  $('o_r').innerHTML=bars('Najczęściej grane',top(r=>r.k,([k,g])=>[g.at(-1).t,g.length,`data-n="${g.at(-1).n}"`]))
+  +bars('Serie',SER.map(([n,re])=>[n,D.filter(r=>re.test(r.t)).length,`data-s="${esc(n)}"`]).sort((a,b)=>b[1]-a[1]).slice(0,10))
+  +bars('Sprzęt',cntBy(D,r=>parts(r.p)).slice(0,10).map(([p,g])=>[pname(p),g.length,`data-p="${esc(p)}"`,famOf(p)]))
+  +bars('Studia',top(devs,([k,g])=>[k,g.length,go(k)]))
+  +bars('Najwyższy Metacritic',best(D,1),100)+bars('Najniższy Metacritic',best(D,-1),100)
+  +bars('Gatunki',top(r=>(r.i.g||'').split(', '),([k,g])=>[k,g.length,go(k)]));
+}
+const avg=L=>{const v=L.map(mcOf).filter(Boolean);return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):null};
+function rep(y){
+  const L=D.filter(r=>r.y===y),i=P.indexOf(y),prev=i>0&&/^\d+$/.test(P[i-1])?D.filter(r=>r.y===P[i-1]).length:null,old=new Set(D.filter(r=>ykey(r.y)<ykey(y)).map(r=>r.k)),back=uniq(L.filter(r=>old.has(r.k)),r=>r.k),m=avg(L),one=/^\d+$/.test(y);
+  const prem=L.filter(r=>r.i.r===+y).length,oldest=L.filter(r=>r.i.r).sort((a,b)=>a.i.r-b.i.r)[0],b1=best(L,1)[0],d=cntBy(L,devs)[0],hw=cntBy(L,r=>parts(r.p)),fm=['pc','xb','ps','in'].map(f=>[f,L.filter(r=>r.f===f).length]).filter(x=>x[1]);
+  const fact=(a,b)=>b?`<li>${a}: <b>${esc(b)}</b></li>`:'';
+  $('o_p').innerHTML=`<div class="bar"><h2 style="margin:0 auto 0 0">Raport <span style="font:800 30px/1 Rubik,sans-serif">${esc(ylab(y))}</span></h2><select id="ry" aria-label="Rok raportu">${[...P].reverse().map(x=>`<option value="${esc(x)}"${x===y?' selected':''}>${esc(ylab(x))}</option>`).join('')}</select>${L.length?`<button class="btn line" data-y="${esc(y)}">Pokaż te gry</button>`:''}</div>
+  ${L.length?`<div class="kp"><div><b>${L.length}</b><span>${pl(L.length,'gra','gry','gier')}${prev!==null?`, ${L.length===prev?'tyle samo co':`o ${Math.abs(L.length-prev)} ${L.length>prev?'więcej':'mniej'} niż`} rok wcześniej`:''}</span></div><div><b>${back}</b><span>${pl(back,'powrót do znanej gry','powroty do znanych gier','powrotów do znanych gier')}</span></div>${one&&L.some(r=>r.i.r)?`<div><b>${prem}</b><span>${pl(prem,'premiera','premiery','premier')} tego roku</span></div>`:''}${m?`<div><b>${m}</b><span>średnia Metacritic</span></div>`:''}</div>
+  <div class="st" aria-hidden="true">${fm.map(([f,n])=>`<i class="${f}" style="flex:${n}"></i>`).join('')}</div><div class="lg">${fm.map(([f,n])=>`<span><span class="sq ${f}"></span>${FAM[f]}: ${n}</span>`).join('')}</div>
+  <ul class="fact">${fact('Główny sprzęt',`${pname(hw[0][0])} (${gier(hw[0][1].length)})`)}${b1?fact('Najwyżej oceniana',`${b1[0]} (${b1[1]})`):''}${d&&d[1].length>1?fact('Studio roku',`${d[0]} (${gier(d[1].length)})`):''}${oldest?fact('Najstarsza gra',`${oldest.t} (${oldest.i.r})`):''}</ul>`:'<p class="empty">W tym roku nie ma żadnej gry.</p>'}
+  <div class="scr"><table><thead><tr><th>Rok</th><th>Gry</th><th>PC</th><th>Xbox</th><th>PS</th><th>Inne</th><th>Śr. MC</th></tr></thead><tbody>${[...P].reverse().map(x=>{const G=D.filter(r=>r.y===x),f=k=>G.filter(r=>r.f===k).length||'–';return`<tr><td><button data-ry="${esc(x)}">${esc(ylab(x))}</button></td><td>${G.length}</td><td>${f('pc')}</td><td>${f('xb')}</td><td>${f('ps')}</td><td>${f('in')}</td><td>${avg(G)||'–'}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+let serie='';
+function show(o){fam=o.f||'';yr=o.y||'';plat=o.p||'';serie=o.s||'';$('q').value=o.q||'';draw();location.hash='gry';scrollTo(0,0)}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('#o_r button,#o_p button');if(!b)return;const s=b.dataset;if(s.n)card(D[s.n]);else if(s.s)show({s:s.s});else if(s.p)show({p:s.p});else if(s.go)show({q:s.go});else if(s.y)show({y:s.y});else if(s.ry){rep(s.ry);$('o_p').scrollIntoView()}});
+$('o_p').addEventListener('change',e=>{if(e.target.id==='ry'){rep(e.target.value);$('ry').focus()}});
+function route(){const h=['gry','osiagniecia','rankingi','raporty'].find(x=>'#'+x===location.hash)||'gry';for(const a of $('tabs').children){const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v_'+a.hash.slice(1)).hidden=!on}if(h==='gry'&&P.length)size()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+const web=u=>/^https:\/\//.test(u||'')?u:'';
+function card(r){const i=r.i,row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+  $('dt').textContent=r.t;
+  $('dd').innerHTML=`<div class="two">${cv(r,1)}<div>${i.mc?`<div class="sc">${i.mc.map(m=>`<div><b>${esc(m[1])}</b><span>Metacritic${m[0]?', '+esc(m[0]):''}</span></div>`).join('')}</div>`:''}
+  <dl>${i.n&&norm(i.n)!==r.k?row('Rozpoznana jako',i.n):''}${row('Studio',i.dev)}${row('Gatunek',i.g)}${row('Premiera',i.r)}</dl>
+  <h4>${r.all.length>1?`Grane ${r.all.length} razy`:'Grane'}</h4>${r.all.map(x=>`<div class="play"><span class="sq ${x.f}"></span><span>${esc(ylab(x.y))}, ${esc(pname(x.p))}</span><button data-e="${x.n}">Zmień</button><button data-d="${x.n}">Usuń</button></div>`).join('')}
+  <div class="lk"><button class="btn" data-a="${r.n}">Zagrałem ponownie</button>${web(i.w)?`<a class="btn line" href="${esc(i.w)}" target="_blank" rel="noopener">Wikipedia</a>`:''}${i.steam?`<a class="btn line" href="https://store.steampowered.com/app/${encodeURIComponent(i.steam)}/" target="_blank" rel="noopener">Steam</a>`:''}</div></div></div>`;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+let cur=null;
+function form(r,again){cur=again?null:r;$('et').textContent=cur?'Zmień pozycję':'Dodaj grę';$('f_t').value=r?r.t:'';$('f_p').value=cur?r.p:'';$('f_y').value=cur?r.y:String(new Date().getFullYear());$('f_w').value='';$('dlg').close();$('ed').showModal();(again?$('f_p'):$('f_t')).focus()}
+function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener')}
+$('ef').addEventListener('submit',e=>{e.preventDefault();const t=$('f_t').value.trim(),p=$('f_p').value.trim();if(!t||!p)return;
+  issue(`${cur?'zmień':'dodaj'} ${t}`,{Akcja:cur?'zmień':'dodaj',ID:cur?cur.id:'','Tytuł':t,'Sprzęt':p,Rok:$('f_y').value,'Link do Wikipedii':$('f_w').value.trim()});$('ed').close()});
+$('add').onclick=()=>form();
+$('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(s.e)form(D[s.e]);else if(s.a)form(D[s.a],1);else if(s.d){const r=D[s.d];issue('usuń '+r.t,{Akcja:'usuń',ID:r.id,'Tytuł':r.t,'Sprzęt':r.p,Rok:r.y})}});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)card(D[b.dataset.n])});
+$('out').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const r=D[e.target.closest('[data-n]').dataset.n];e.target.outerHTML=`<span class="nt">${esc(r.t)}</span>`}},true);
+$('chart').addEventListener('click',e=>{const b=e.target.closest('i');if(b&&matchMedia('(hover:hover)').matches){$('tip').hidden=true;return card(D[b.dataset.n])}const c=e.target.closest('.col');if(c){yr=yr===c.dataset.y?'':c.dataset.y;draw()}});
+$('chart').addEventListener('pointermove',e=>{const b=e.target.closest('i'),t=$('tip');if(!b||e.pointerType==='touch'){t.hidden=true;return}const r=D[b.dataset.n];t.textContent=`${r.t} (${pname(r.p)}, ${ylab(r.y)})`;t.hidden=false;t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+18+'px'});
+$('chart').addEventListener('pointerleave',()=>$('tip').hidden=true);
+$('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fam=b.dataset.f;plat='';draw();$('fam').querySelector(`[data-f="${fam}"]`).focus()}});
+$('q').addEventListener('input',draw);$('clr').onclick=()=>{$('q').value='';draw();$('q').focus()};
+$('yy').onchange=e=>{yr=e.target.value;draw()};$('pp').onchange=e=>{plat=e.target.value;fam='';draw()};$('ss').onchange=draw;
+$('rst').onclick=()=>{fam=yr=plat=serie='';$('q').value='';draw()};
+$('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
+const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.all([J('gry.json'),J('info.json').catch(()=>({}))]).then(([d,i])=>init(d,i)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+name: Lista gier
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  push:
+    branches: [main]
+    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: gry
+  cancel-in-progress: false
+
+jobs:
+  gry:
+    # zgłoszenia tylko od właściciela repozytorium i współpracowników
+    if: >-
+      github.event_name != 'issues' || (startsWith(github.event.issue.title, 'iPlay:') &&
+      contains(fromJSON('["OWNER","COLLABORATOR","MEMBER"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet openpyxl pillow
+      - name: Zmiana ze strony
+        if: github.event_name == 'issues'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/zmiana.py
+      - name: Dane o grach
+        if: github.event_name != 'issues'
+        run: python3 .github/scripts/dane.py ${{ github.event_name == 'workflow_dispatch' && '--braki' || '' }}
+      - name: Excel i zapis
+        run: |
+          python3 .github/scripts/excel.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A gry.json info.json nazwy.json gry.xlsx o
+          git diff --cached --quiet && exit 0
+          git commit -qm "${{ github.event_name == 'issues' && format('Zmiana na liście (#{0})', github.event.issue.number) || 'Dane o grach' }}"
+          git pull --rebase --quiet
+          git push
