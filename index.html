@@ -7,9 +7,9 @@
 <title>iPlay</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b1230;--card:#2a1e48;--ink:#f6f2ff;--mute:#b9aed3;--line:#43346b;--band:#1b1230;--pc:#c98500;--xb:#199e70;--ps:#3987e5;--in:#d55181;--hot:#ffd23f;--px:"Pixelify Sans",Rubik,system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#1b1230;--card:#2a1e48;--ink:#f6f2ff;--mute:#b9aed3;--line:#43346b;--band:#1b1230;--pc:#c98500;--xb:#199e70;--ps:#3987e5;--in:#d55181;--hot:#ffd23f;--px:"Jersey 20",Rubik,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -18,14 +18,14 @@ header{background:var(--band);color:#fff;padding-bottom:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-h1{font:700 clamp(44px,7vw,68px)/.95 var(--px);margin:0}
+h1{font:400 clamp(56px,8vw,84px)/.85 var(--px);margin:0}
 .sub{margin:0 0 20px;color:#cfc7e2}
 .lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:20px 0 10px}
 .lvl b{grid-row:1/3;font:800 36px/1 Rubik,sans-serif;background:var(--hot);color:#1b1230;padding:10px 14px;min-width:72px;text-align:center;border-radius:6px;box-shadow:inset -4px -4px #d9a400,inset 4px 4px #fff0a8}
 .lvl p{margin:0;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.lvl p span{font-weight:400;color:var(--mute)}
 .xp{height:18px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.xp i{background:#3a2c61;border-radius:3px}.xp i.f{background:var(--hot);box-shadow:inset -2px -2px #d9a400,inset 2px 2px #fff0a8}
 .tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:3px solid var(--hot)}
-.tabs a{flex:none;min-height:46px;padding:10px 18px;font:700 20px/1.3 var(--px);color:#fff;text-decoration:none;border-radius:8px 8px 0 0;background:var(--card)}.tabs a[aria-current]{background:var(--hot);color:#1b1230}
+.tabs a{flex:none;min-height:46px;padding:8px 16px;font:400 25px/1.2 var(--px);color:#fff;text-decoration:none;border-radius:8px 8px 0 0;background:var(--card)}.tabs a[aria-current]{background:var(--hot);color:#1b1230}
 .acts{display:flex;gap:8px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
 .btn.hot{background:var(--hot);color:#1b1230;box-shadow:inset -3px -3px #d9a400,inset 3px 3px #fff0a8}.btn.line{background:none;color:var(--ink);border:1px solid var(--line)}
@@ -50,12 +50,12 @@ h1{font:700 clamp(44px,7vw,68px)/.95 var(--px);margin:0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
 .bar .cnt{margin-right:auto;font-weight:600}
 select,.f input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;max-width:100%}
-h2{font:700 32px/1.1 var(--px);margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}h2:first-child{margin-top:0}h2 small{font:400 16px Rubik,sans-serif;color:var(--mute)}
+h2{font:400 40px/1 var(--px);margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}h2:first-child{margin-top:0}h2 small{font:400 16px Rubik,sans-serif;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}
 .g{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}.g>*{width:100%}
 .cv{position:relative;display:block;flex:none;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--c) 78%,#1b1230);color:#fff}
 .cv img{width:100%;height:100%;object-fit:cover;display:block}
-.cv .nt{position:absolute;inset:0;padding:14px;font:700 20px/1.1 var(--px);overflow-wrap:break-word;display:flex;align-items:flex-end}
+.cv .nt{position:absolute;inset:0;padding:14px;font:400 25px/1 var(--px);overflow-wrap:break-word;display:flex;align-items:flex-end}
 .g:hover .cv{outline:3px solid var(--c);outline-offset:2px}
 .mc{position:absolute;right:6px;top:6px;background:#1b1230;color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:2px 7px}
 .tt{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}
@@ -66,7 +66,7 @@ h2{font:700 32px/1.1 var(--px);margin:34px 0 14px;display:flex;align-items:basel
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{min-height:42px;border:0;background:none;padding:0 14px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .empty{padding:40px 0;color:var(--mute)}
 dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#0d0719cc}
-.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:22px 22px 0}.dh h3{margin:0;font:700 30px/1.1 var(--px)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:22px 22px 0}.dh h3{margin:0;font:400 38px/1 var(--px)}
 .dh button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:var(--card);font-size:22px}
 .db{padding:18px 22px 24px}.two{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}.two .cv{aspect-ratio:auto;min-height:0;align-self:start}.two .cv img{height:auto}.two .cv.no{aspect-ratio:3/4}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 18px}dt{color:var(--mute)}dd{margin:0;font-weight:500}
@@ -77,7 +77,7 @@ h4{margin:0 0 4px;font-size:16px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{display:grid;gap:5px;font-weight:500;font-size:15px}.f .w{grid-column:1/-1}.f input,.f select{width:100%}.f p{margin:0;color:var(--mute);font-size:14px}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:12px;padding:16px;border:0;text-align:left;align-content:start}
-.a svg{grid-row:1/5;width:56px;height:56px}.a strong{font:700 21px/1.15 var(--px)}.a p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}
+.a svg{grid-row:1/5;width:56px;height:56px}.a strong{font:400 27px/1 var(--px)}.a p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}
 .a.lock{background:none;box-shadow:inset 0 0 0 1px var(--line)}.a small{font-size:14px;color:var(--ink)}.a:hover strong{text-decoration:underline}
 .m{height:10px;border-radius:3px;background:#3a2c61;overflow:hidden;margin:4px 0}.m i{display:block;height:100%;background:var(--hot)}
 .rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:34px 40px}.rk h2{margin:0 0 10px}
@@ -94,8 +94,17 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line)}.dl label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 0;line-height:1.3;cursor:pointer}.dl em{font-style:normal;color:var(--mute);font-size:14px}.dl select{min-height:38px;font-size:16px;padding:0 6px;max-width:130px}
 .xm{border:0;background:none;color:var(--mute);min-height:44px;padding:0 14px 0 0;text-decoration:underline;text-underline-offset:3px;font-size:15px}.xo{display:flex;gap:8px;margin-top:4px}.xo input{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
 .sv{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;background:#3b2c63;border-top:3px solid var(--hot);padding:12px 16px}
+.my{position:absolute;left:6px;top:6px;background:var(--hot);color:#1b1230;font-weight:800;font-size:14px;border-radius:6px;padding:2px 7px}
+.ra{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:6px 0 18px;max-width:440px}.ra button{min-height:44px;border:0;border-radius:6px;background:#3a2c61;font-weight:800;padding:0}.ra button.on{background:var(--hot);color:#1b1230;box-shadow:inset -2px -2px #d9a400,inset 2px 2px #fff0a8}.ra button:hover{outline:2px solid #fff}
+.tp{list-style:none;margin:0 0 34px;padding:0;max-width:820px}.tp li{display:grid;grid-template-columns:44px 52px 54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 8px 7px 0;background:var(--card);border-radius:12px;margin-bottom:8px}.tp li.mv{outline:3px solid var(--hot);position:relative;z-index:2}
+.tp .cv{border-radius:5px}.tp .cv .nt,.tp .cv .my,.tp .cv .mc{display:none}.tp .ps_{font:800 26px/1 Rubik,sans-serif;text-align:center;color:var(--mute)}.tp li:nth-child(-n+3) .ps_{font-size:38px;color:var(--hot)}.tp strong{font-weight:600;line-height:1.25;display:block}.tp small{color:var(--mute);font-size:14px}
+.tp button{border:0;background:none;min-width:44px;min-height:44px;font-size:20px;border-radius:8px;padding:0}.tp button:hover{background:#3b2c63}.tp button:disabled{opacity:.25}.tp .hd{cursor:grab;touch-action:none;color:var(--mute)}.tp .ac{display:flex}
+.g.ad .cv::after{content:"+";position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:8px;background:var(--hot);color:#1b1230;font:800 26px/34px Rubik,sans-serif;text-align:center}
+.ys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}.ys button{position:relative;display:block;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--card);text-align:left;color:#fff}.ys canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.ys button>span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;background:linear-gradient(#0000,#0d0719e6 45%)}.ys b{display:block;font:400 58px/.85 var(--px)}.ys em{font-style:normal;font-size:15px;line-height:1.35;display:block;margin-top:6px}.ys button:hover{outline:3px solid var(--hot);outline-offset:3px}.ys button:disabled{cursor:default;outline:0}.ys button:disabled canvas{filter:grayscale(1) brightness(.5)}
+.hint{margin:14px 0 0;color:var(--mute);font-size:14px}#dd .xg{margin-top:18px;padding:12px 14px 4px}
+.lead{color:var(--mute);margin:-4px 0 22px;max-width:65ch}
 footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:500}
-@media(max-width:640px){.fam{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}.fam button{flex:none}table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:11px 9px;font-size:16px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:14px;padding:8px}.two{grid-template-columns:1fr}.two .cv{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
+@media(max-width:640px){.fam{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}.fam button{flex:none}table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:9px 10px;font-size:21px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.tp li{grid-template-columns:34px 40px 42px minmax(0,1fr) auto;gap:6px;padding-right:2px}.tp .ac button{min-width:36px}.tp li:nth-child(-n+3) .ps_{font-size:30px}.tp button{min-width:34px}.sv{padding:8px 12px;gap:8px;font-size:14px}.sv .btn{padding:0 12px}.ys{grid-template-columns:1fr 1fr;gap:12px}.ys b{font-size:46px}.ys button>span{padding:36px 10px 10px}.ys em{font-size:14px}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:18px;padding:8px}.two{grid-template-columns:1fr}.two .cv{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -104,7 +113,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
   <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
   <p class="sub" id="sub">Wczytuję listę…</p>
-  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#osiagniecia">Osiągnięcia</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#top">TOP</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
 </div></header>
 <main>
 <div id="v_gry"><div class="band"><div class="wrap">  <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Tytuł, studio albo gatunek" aria-label="Szukaj gry"><button id="clr" aria-label="Wyczyść" hidden>×</button></div>
@@ -113,17 +122,20 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div class="bar" style="margin-top:28px"><span class="cnt" id="cnt" aria-live="polite"></span>
     <button class="btn line" id="rst" hidden>Wyczyść filtry</button>
     <select id="yy" aria-label="Rok"></select>
-    <select id="ss" aria-label="Kolejność"><option value="new">Od najnowszych</option><option value="old">Od najstarszych</option><option value="az">Alfabetycznie</option><option value="rep">Najczęściej grane</option><option value="mc">Metacritic: najwyższe</option></select>
+    <select id="ss" aria-label="Kolejność"><option value="new">Od najnowszych</option><option value="old">Od najstarszych</option><option value="az">Alfabetycznie</option><option value="rep">Najczęściej grane</option><option value="mc">Metacritic: najwyższe</option><option value="my">Moja ocena: najwyższe</option><option value="nor">Bez mojej oceny</option></select>
     <div class="seg" id="vv" role="group" aria-label="Widok"><button data-v="g">Okładki</button><button data-v="l">Lista</button></div></div>
   <div id="out"></div>
 </div></div></div>
 <div id="v_osiagniecia" class="band" hidden><div class="wrap" id="o_a"></div></div>
 <div id="v_rozszerzenia" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">Rozszerzenia <small id="xc"></small></h2><select id="xs" aria-label="Które gry"><option value="d">Gry z dodatkami</option><option value="z">Tylko z zagranymi dodatkami</option><option value="b">Gry bez znalezionych dodatków</option></select></div>
   <div class="search" style="margin-bottom:22px"><input id="xq" type="search" autocomplete="off" placeholder="Szukaj gry albo dodatku" aria-label="Szukaj gry albo dodatku"></div><div class="exl" id="o_x"></div></div></div>
+<div id="v_top" class="band" hidden><div class="wrap"><h2>TOP <small id="tn"></small></h2><div class="fam" id="ty" role="group" aria-label="Który TOP" style="margin-top:0"></div>
+  <ol class="tp" id="tl_"></ol><h2 id="th"></h2><div class="search" style="margin-bottom:22px"><input id="tq" type="search" autocomplete="off" placeholder="Szukaj gry do dodania" aria-label="Szukaj gry do dodania"></div><div id="tc"></div></div></div>
+<div id="v_podsumowania" class="band" hidden><div class="wrap"><h2>Podsumowania lat</h2><p class="lead">Każdy rok to osobna animacja z grami, klimatem i muzyką dobranymi do tego, w co wtedy grałeś. Nowy rok odblokowuje się 31 grudnia.</p><div class="ys" id="o_y"></div></div></div>
 <div id="v_rankingi" class="band" hidden><div class="wrap rk" id="o_r"></div></div>
 <div id="v_raporty" class="band" hidden><div class="wrap" id="o_p"></div></div>
 </main>
-<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic oraz listy dodatków pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
+<footer class="band"><div class="wrap"><a href="gry.xlsx" download>Pobierz listę (Excel)</a><p>Okładki, studia i oceny Metacritic oraz listy dodatków i motywy gier pochodzą z Wikipedii, Wikidanych i Steama.</p></div></footer>
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button data-x aria-label="Zamknij">×</button></div><div class="db" id="dd"></div></dialog>
 <dialog id="ed"><div class="dh"><h3 id="et"></h3><button data-x aria-label="Zamknij">×</button></div><form class="db f" id="ef">
   <label class="w">Tytuł<input id="f_t" required maxlength="200" list="tl" autocomplete="off"></label><datalist id="tl"></datalist>
@@ -138,8 +150,9 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <label>Kolor na wykresie<select id="u_f"><option value="Inne">Inne (różowy)</option><option value="PC">PC (żółty)</option><option value="Xbox">Xbox (zielony)</option><option value="PlayStation">PlayStation (niebieski)</option></select></label>
   <p class="w">Otworzy się GitHub z gotowym zgłoszeniem. Po zatwierdzeniu urządzenie pojawi się w filtrach i przy dodawaniu gry.</p>
   <button class="btn hot w">Zapisz przez GitHuba</button></form></dialog>
-<div class="sv" id="sv" hidden><span id="svt"></span><button class="btn line" id="svx">Cofnij</button><button class="btn hot" id="svb">Zapisz przez GitHuba</button></div>
+<div class="sv" id="sv" hidden><span id="svt"></span><button class="btn line" id="svx">Odrzuć</button><button class="btn hot" id="svb">Zapisz przez GitHuba</button></div>
 <div class="tip" id="tip" hidden></div>
+<script src="rok.js"></script>
 <script>
 {
 const REPO='ciecioran/iPlay';
@@ -151,7 +164,7 @@ const famOf=p=>DEV.find(d=>d.k===p)?.f||(/^(retro )?pc\b/i.test(p)?'pc':/^x/i.te
 const pname=p=>parts(p).map(x=>NAMES[x]||x).join(' / ');
 const ykey=y=>y==='<2009'?0:y==='2009-2014'?1:+y,ylab=y=>y==='<2009'?'przed 2009':y.replace('-','–');
 const pl=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c,gier=n=>`${n} ${pl(n,'gra','gry','gier')}`,poz=n=>`${n} ${pl(n,'pozycja','pozycje','pozycji')}`;
-let D=[],I={},P=[],yr='',plat=new Set,view='g';
+let D=[],I={},BY={},NOTE={},TOPS={},PO={},PT={},MOT={},P=[],yr='',plat=new Set,view='g';
 try{view=localStorage.getItem('iplay-widok')||'g'}catch(e){}
 
 // Metacritic: ocena dla sprzętu, na którym grał, a gdy jej nie ma, pierwsza podana
@@ -163,10 +176,15 @@ const hitW=(r,w)=>r.key.includes(' '+w)||(w.length>2&&r.key.includes(w))||(w.len
 const words=()=>norm($('q').value).split(' ').filter(Boolean);
 const ok=(r,w,noY)=>(!plat.size||parts(r.p).some(p=>plat.has(p)))&&(noY||!yr||r.y===yr)&&(!serie||SER.find(x=>x[0]===serie)[1].test(r.t))&&w.every(x=>hitW(r,x));
 
-function init(d,info,dev,dlc,done){
+function init(d,info,dev,dlc,done,notes,tops,mot,rules){
+  NOTE=notes;TOPS=tops;MOT=mot;for(const k in rules)rules[k]=new RegExp(rules[k]);
+  try{PO=JSON.parse(localStorage.getItem('iplay-oceny')||'{}');PT=JSON.parse(localStorage.getItem('iplay-top')||'{}')}catch(e){}
+  for(const k in PO)if((NOTE[k]||0)===PO[k])delete PO[k];for(const y in PT)if((TOPS[y]||[]).join('|')===PT[y].join('|'))delete PT[y];
   DEV=dev;NAMES=Object.fromEntries(dev.map(x=>[x.k,x.n]));for(const p of new Set(d.flatMap(r=>parts(r.p))))if(!NAMES[p])DEV.push({k:p,n:p,f:famOf(p)});
   I=info;D=d.map((r,n)=>{const k=norm(r.t),i=info[k]||{};const key=' '+norm([r.t,i.n,i.dev,i.g].join(' '))+' ';return{...r,n,k,i,f:famOf(parts(r.p)[0]||''),key,tok:key.trim().split(' ')}});
-  const by={};D.forEach(r=>(by[r.k]??=[]).push(r));Object.values(by).forEach(a=>a.sort((x,y)=>ykey(x.y)-ykey(y.y)||x.n-y.n));D.forEach(r=>r.all=by[r.k]);
+  const by={};D.forEach(r=>(by[r.k]??=[]).push(r));Object.values(by).forEach(a=>a.sort((x,y)=>ykey(x.y)-ykey(y.y)||x.n-y.n));D.forEach(r=>r.all=by[r.k]);BY=by;
+  // motywy: kategorie z Wikipedii + tytuł i gatunek
+  D.forEach(r=>{const m={...(MOT[r.k]?.m||{})},a=norm(r.t+' '+(r.i.n||'')),g=norm(r.i.g);for(const k in rules)if(rules[k].test(a))m[k]=(m[k]||0)+4;else if(rules[k].test(g))m[k]=(m[k]||0)+2;r.mo=m;r.pl=MOT[r.k]?.s||[]});
   const mx=Math.max(new Date().getFullYear(),...D.map(r=>ykey(r.y)));
   P=['<2009','2009-2014'];for(let y=2015;y<=mx;y++)P.push(String(y));
   const u=Object.values(by),top=u.reduce((a,b)=>b.length>a.length?b:a,[]);
@@ -179,7 +197,7 @@ function init(d,info,dev,dlc,done){
   $('f_y').innerHTML=[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
   $('tl').innerHTML=u.map(a=>`<option value="${esc(a[0].t)}">`).join('');
   const n=D.length;$('lv').textContent=Math.floor(n/10);$('xt').textContent=`${n*10} XP, do następnego poziomu ${100-n%10*10}`;$('xp').innerHTML=Array.from({length:10},(_,i)=>`<i${i<n%10?' class="f"':''}></i>`).join('');
-  chart();draw();ach();rank();rep(P.at(-1));ex();route();
+  chart();draw();ach();rank();rep(P.at(-1));ex();topDraw();years();route();
 }
 function chart(){
   const ord=['pc','xb','ps','in'];
@@ -192,28 +210,29 @@ function size(){const c=$('chart'),w=c.clientWidth,n=P.length,ph=w<760,g=ph?1:6,
   c.querySelectorAll('.col').forEach(x=>{const y=x.dataset.y;x.querySelector('[data-l]').textContent=ph?(y==='<2009'?'<09':y==='2009-2014'?"–14":y.slice(2)):(cw>70?ylab(y).replace('przed ','< '):y==='2009-2014'?'–2014':y)})}
 new ResizeObserver(()=>P.length&&size()).observe($('chart'));
 
+const my=r=>(PO[r.k]??NOTE[r.k])||0;
 const img=r=>r.i.c||(/^https:\/\//.test(r.i.im?.[0]||'')?r.i.im[0]:'');
-const cv=(r,big)=>`<span class="cv ${r.f} ${img(r)?'':'no'}">${img(r)?`<img src="${esc(img(r))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="nt">${esc(r.t)}</span>`}${!big&&mcOf(r)?`<span class="mc" title="Metacritic">${mcOf(r)}</span>`:''}</span>`;
-const item=(r,g,m)=>{const pt=m?g.map(x=>`${esc(ylab(x.y))} ${esc(x.p)}`):[esc(pname(r.p))];const s=m&&g.length>3?`${g.length} razy, ostatnio ${esc(ylab(g.at(-1).y))}`:pt.join(', ');
+const cv=(r,big)=>`<span class="cv ${r.f} ${img(r)?'':'no'}">${img(r)?`<img src="${esc(img(r))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="nt">${esc(r.t)}</span>`}${!big&&mcOf(r)?`<span class="mc" title="Metacritic">${mcOf(r)}</span>`:''}${!big&&my(r)?`<span class="my" title="Moja ocena">★ ${my(r)}</span>`:''}</span>`;
+const item=(r,g,m)=>{const pt=m?g.map(x=>`${esc(ylab(x.y))} ${esc(x.p)}`):[esc(pname(r.p))];const s=m&&g.length>3?`${g.length} razy, ostatnio ${esc(ylab(g.at(-1).y))}`:pt.join(', ')+(dn(r)?`, ${dn(r)} ${pl(dn(r),'dodatek','dodatki','dodatków')}`:'');
   return view==='g'?`<button class="g ${r.f}" data-n="${r.n}">${cv(r)}<span class="tt">${esc(r.t)}</span><span class="pl"><span class="sq ${r.f}"></span>${s}</span></button>`
-  :`<button class="r" data-n="${r.n}"><span class="sq ${r.f}"></span><span>${esc(r.t)}</span><em>${m?s:esc(r.p)}${mcOf(r)?` · MC ${mcOf(r)}`:''}</em></button>`};
+  :`<button class="r" data-n="${r.n}"><span class="sq ${r.f}"></span><span>${esc(r.t)}</span><em>${m?s:esc(r.p)}${mcOf(r)?` · MC ${mcOf(r)}`:''}${my(r)?` · ★ ${my(r)}`:''}</em></button>`};
 const box=h=>`<div class="${view==='g'?'grid':'rows'}">${h}</div>`;
 function draw(){
-  const w=words(),so=$('ss').value,L=D.filter(r=>ok(r,w)),vis=new Set(D.filter(r=>ok(r,w,true)).map(r=>r.n));
+  const w=words(),so=$('ss').value,L=D.filter(r=>ok(r,w)&&(so==='my'?my(r):so==='nor'?!my(r):1)),vis=new Set(D.filter(r=>ok(r,w,true)).map(r=>r.n));
   $('clr').hidden=!$('q').value;$('rst').hidden=!(yr||plat.size||serie||$('q').value);$('yy').value=yr;
   document.querySelectorAll('#fam [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?plat.has(b.dataset.f):!plat.size));
   document.querySelectorAll('.bl i').forEach(e=>e.classList.toggle('off',!vis.has(+e.dataset.n)));
   document.querySelectorAll('.col').forEach(e=>{e.classList.toggle('on',e.dataset.y===yr);e.querySelector('.yr').setAttribute('aria-pressed',e.dataset.y===yr)});
   document.querySelectorAll('#vv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   let h='',n=L.length;
-  if(so==='new'||so==='old'){const ys=so==='new'?[...P].reverse():P;
+  if(so==='new'||so==='old'||so==='nor'){const ys=so!=='old'?[...P].reverse():P;
     h=ys.map(y=>{const g=L.filter(r=>r.y===y);return g.length?`<section><h2 style="font:800 30px/1.1 Rubik,sans-serif">${esc(y==='<2009'?'Przed 2009':ylab(y))} <small>${gier(g.length)}</small></h2>${box(g.map(r=>item(r,[r])).join(''))}</section>`:''}).join('');
     $('cnt').textContent=n===D.length?poz(n):`${n} z ${D.length} pozycji`;
   }else{const m={};L.forEach(r=>(m[r.k]??=[]).push(r));let a=Object.values(m);const t=(x,y)=>x[0].t.localeCompare(y[0].t,'pl',{numeric:true});
     const best=g=>Math.max(...g.map(x=>mcOf(x)||0));
-    a.sort(so==='az'?t:so==='rep'?(x,y)=>y.length-x.length||t(x,y):(x,y)=>best(y)-best(x)||t(x,y));
+    a.sort(so==='az'?t:so==='rep'?(x,y)=>y.length-x.length||t(x,y):so==='my'?(x,y)=>my(y[0])-my(x[0])||t(x,y):(x,y)=>best(y)-best(x)||t(x,y));
     h=box(a.map(g=>item(so==='mc'?g.find(x=>(mcOf(x)||0)===best(g)):g.at(-1),g,1)).join(''));$('cnt').textContent=`${a.length} ${pl(a.length,'tytuł','tytuły','tytułów')}`+(n!==a.length?`, ${poz(n)}`:'')}
-  if(serie)$('cnt').textContent+=`, seria ${serie}`;$('out').innerHTML=n?h:'<p class="empty">Nic nie pasuje. Zmień szukany tekst albo wyczyść filtry.</p>';
+  if(serie)$('cnt').textContent+=`, seria ${serie}`;$('out').innerHTML=n?h:`<p class="empty">${so==='my'?'Nie ma tu jeszcze ocenionych gier. Kliknij grę i wybierz ocenę od 1 do 10.':so==='nor'?'Wszystko ocenione.':'Nic nie pasuje. Zmień szukany tekst albo wyczyść filtry.'}</p>`;
 }
 
 // ---- serie, osiągnięcia, rankingi, raporty ----
@@ -224,66 +243,120 @@ const cntBy=(L,f)=>{const m={};L.forEach(r=>[].concat(f(r)).forEach(k=>{if(k)(m[
 const devs=r=>(r.i.dev||'').split(', ').filter(x=>x&&!/^(inc|ltd|llc)\.?$/i.test(x));
 const maxLen=c=>c[0]?c[0][1].length:0,isY=r=>ykey(r.y)>2000;
 const HAND=/^(GB|AND|Playdate|ARA)/;
-// nazwa, opis (n = próg), progi, funkcja -> liczba, obrazek 7x7
+// nazwa, opis (n = próg), progi, funkcja -> liczba, obrazek 7x7, dział, 1 = bez daty zdobycia
 const ACH=[
-['Kolekcjoner',n=>`${n} pozycji na liście`,[100,250,500],L=>L.length,'0111110111111111111111111111011111000111000111110'],
-['Maraton',n=>`${n} gier w jednym roku`,[25,40,60],L=>maxLen(cntBy(L.filter(isY),r=>r.y)),'0011100000100011111111001001101110110000011111111'],
-['Jeszcze jedna tura',n=>`Ta sama gra ${n} razy`,[3,5,10],L=>maxLen(cntBy(L,r=>r.k)),'0111100100001000000100111010001000110001000111100'],
-['Powroty',n=>`${n} tytułów granych więcej niż raz`,[5,15,30],L=>cntBy(L,r=>r.k).filter(x=>x[1].length>1).length,'0011000011110011111110011000001100000111111000000'],
-['Sprzętowiec',n=>`Gry na ${n} różnych sprzętach`,[5,10,15],L=>cntBy(L,r=>parts(r.p)).length,'1111111100000110000011000001111111100111000111110'],
-['Kieszonkowiec',n=>`${gier(n)} na telefonie i konsolach przenośnych`,[5,15,30],L=>L.filter(r=>parts(r.p).some(p=>HAND.test(p))).length,'0111110010001001000100111110010101001110100111110'],
-['Dziecko Pegasusa',n=>`${gier(n)} na Pegasusie`,[1,3,6],L=>L.filter(r=>r.p==='PGS').length,'0000000011111011111111010101111111101111100000000'],
-['Kronikarz',n=>`${n} lat z rzędu z choć jedną grą`,[3,7,12],L=>{const s=new Set(L.map(r=>ykey(r.y)));let b=0,c=0;for(let y=2015;y<=Math.max(...s);y++){c=s.has(y)?c+1:0;b=Math.max(b,c)}return b},'1111111100000110111011000001101110110000011111111'],
-['Czarodziej',n=>`${gier(n)} z Harrym Potterem`,[5,10,15],L=>ser('Harry Potter')(L).length,'0001100001100001110001111000001000001000001000000'],
-['Detektyw',n=>`${gier(n)} z Sherlockiem Holmesem`,[3,6,10],L=>ser('Sherlock Holmes')(L).length,'0111000100010010001001000100011100000001100000011'],
-['Rycerz Gotham',n=>`${gier(n)} ze świata Batmana`,[3,7,12],L=>ser('Batman')(L).length,'0000000101010111111111111111111111110101010001000'],
-['Mieszkaniec Krypty',n=>`${n} razy Fallout`,[3,6,10],L=>ser('Fallout')(L).length,'0011100011111011010111110111111111101111100011100'],
-['Asasyn',n=>`${n} ${n===1?'raz':'razy'} Assassin’s Creed`,[1,3,6],L=>ser('Assassin’s Creed')(L).length,'0001000001110000111000110110011011011000111000001'],
-['Sezon za sezonem',n=>`${n} gier piłkarskich FIFA i FC`,[5,10,15],L=>ser('FIFA i EA Sports FC')(L).length,'0011100011111011010111100011111010101111100011100'],
-['Gangster',n=>`${n} razy GTA lub Mafia`,[3,7,12],L=>ser('Grand Theft Auto')(L).length+ser('Mafia')(L).length,'0011100001110001111101111111000000000111000001000'],
-['Dobry pies',n=>`${n} ${pl(n,'przygoda','przygody','przygód')} Reksia`,[1,3,6],L=>ser('Reksio')(L).length,'1100011111111111011011111111011111000101000011100'],
-['Klockomaniak',n=>`${gier(n)} LEGO`,[2,5,10],L=>ser('LEGO')(L).length,'0110110011011011111111111111111111111111111111111'],
-['Pierwszy dzień',n=>`${n} gier w roku ich premiery`,[10,40,80],L=>L.filter(r=>r.i.r&&+r.y===r.i.r).length,'0001000000100011111110111110001110001101101100011'],
-['Archeolog',n=>`${gier(n)} co najmniej 10 lat po premierze`,[3,10,25],L=>L.filter(r=>r.i.r&&isY(r)&&+r.y-r.i.r>=10).length,'0111110110001111011110001110001110001110000100000'],
-['Koneser',n=>`${poz(n)} z Metacritic 90 lub więcej`,[5,15,30],L=>L.filter(r=>mcOf(r)>=90).length,'1010101111111111111110111110011111000000000111110'],
-['Twardziel',n=>`${poz(n)} z Metacritic poniżej 60`,[1,5,15],L=>L.filter(r=>mcOf(r)&&mcOf(r)<60).length,'0111110111111110010011111111011111001010100101010'],
-['Wierny studiu',n=>`${n} pozycji od jednego studia`,[5,10,20],L=>maxLen(cntBy(L,devs)),'0011100001110001111101111111111011111101111110111']];
-const TIER=['brąz','srebro','złoto'],TC=['#c9824a','#c3c9d6','#ffd23f'];
+['Kolekcjoner',n=>`${n} pozycji na liście`,[100,250,500,1000],L=>L.length,'0111110111111111111111111111011111000111000111110','Kolekcja'],
+['Maraton',n=>`${n} gier w jednym roku`,[25,40,60,80],L=>maxLen(cntBy(L.filter(isY),r=>r.y)),'0011100000100011111111001001101110110000011111111','Kolekcja'],
+['Jeszcze jedna tura',n=>`Ta sama gra ${n} razy`,[3,5,10,15],L=>maxLen(cntBy(L,r=>r.k)),'0111100100001000000100111010001000110001000111100','Kolekcja'],
+['Powroty',n=>`${n} tytułów granych więcej niż raz`,[5,15,30,60],L=>cntBy(L,r=>r.k).filter(x=>x[1].length>1).length,'0011000011110011111110011000001100000111111000000','Kolekcja'],
+['Kronikarz',n=>`${n} lat z rzędu z choć jedną grą`,[3,7,12,20],L=>{const s=new Set(L.map(r=>ykey(r.y)));let b=0,c=0;for(let y=2015;y<=Math.max(...s);y++){c=s.has(y)?c+1:0;b=Math.max(b,c)}return b},'1111111100000110111011000001101110110000011111111','Kolekcja'],
+['Pierwszy dzień',n=>`${n} gier w roku ich premiery`,[10,40,80,150],L=>L.filter(r=>r.i.r&&+r.y===r.i.r).length,'0001000000100011111110111110001110001101101100011','Kolekcja'],
+['Archeolog',n=>`${gier(n)} co najmniej 10 lat po premierze`,[3,10,25,50],L=>L.filter(r=>r.i.r&&isY(r)&&+r.y-r.i.r>=10).length,'0111110110001111011110001110001110001110000100000','Kolekcja'],
+['Koneser',n=>`${poz(n)} z Metacritic 90 lub więcej`,[5,15,30,75],L=>L.filter(r=>mcOf(r)>=90).length,'1010101111111111111110111110011111000000000111110','Kolekcja'],
+['Twardziel',n=>`${poz(n)} z Metacritic poniżej 60`,[1,5,15,30],L=>L.filter(r=>mcOf(r)&&mcOf(r)<60).length,'0111110111111110010011111111011111001010100101010','Kolekcja'],
+['Wierny studiu',n=>`${n} pozycji od jednego studia`,[5,10,20,30],L=>maxLen(cntBy(L,devs)),'0011100001110001111101111111111011111101111110111','Kolekcja'],
+['Od A do Z',n=>`Tytuły zaczynające się na ${n} różnych liter`,[10,18,23,26],L=>new Set(L.map(r=>norm(r.t)[0]).filter(c=>/[a-z]/.test(c))).size,'0110000100100011110001001111100100100000100000111','Kolekcja'],
+['Skryba',n=>`Gra o tytule długim na ${n} znaków`,[30,45,55,70],L=>Math.max(0,...L.map(r=>r.t.length)),'1111110100001010110111000011101101110000101111110','Kolekcja'],
+['Trylogia',n=>`${n} ${pl(n,'seria','serie','serii')}, z których znasz co najmniej 3 części`,[3,10,18,28],L=>SER.filter(x=>uniq(L.filter(r=>x[1].test(r.t)),r=>r.k)>2).length,'0011100001010000111001110111101010111101110000000','Kolekcja'],
+['Nowe lądy',n=>`Gry ${n} różnych studiów`,[50,120,200,300],L=>cntBy(L,devs).length,'0001000000111000011110001000111111101111100011100','Kolekcja'],
+['Smakosz',n=>`${n} różnych gatunków`,[10,25,45,70],L=>cntBy(L,r=>(r.i.g||'').split(', ')).length,'1010011101011110101111110111010001101000100100010','Kolekcja'],
+['Ciąg dalszy',n=>`${n} tytułów z numerem części`,[20,50,100,160],L=>uniq(L.filter(r=>/\s(\d{1,2}|II|III|IV|V|VI|VII|VIII|IX|X)\b/.test(r.t)),r=>r.k),'0111100100001000000100001100001000001000001111110','Kolekcja'],
+['Same nowości',n=>`${n} nowych dla ciebie tytułów w jednym roku`,[15,30,45,60],L=>{const s=new Set,c={};[...L].sort((a,b)=>ykey(a.y)-ykey(b.y)).forEach(r=>{if(!s.has(r.k)){s.add(r.k);if(isY(r))c[r.y]=(c[r.y]||0)+1}});return Math.max(0,...Object.values(c))},'0001000000100010010010100010001110000111000010100','Kolekcja'],
+['Podróżnik w czasie',n=>`Gry z ${n} różnych lat premiery`,[10,20,32,42],L=>new Set(L.map(r=>r.i.r).filter(Boolean)).size,'1111111010001000101000001000001110001111101111111','Kolekcja'],
+['Prehistoria',n=>`${gier(n)} sprzed 1996 roku`,[3,8,15,30],L=>uniq(L.filter(r=>r.i.r&&r.i.r<1996),r=>r.k),'0000111000010100001111001100111111001111000100100','Kolekcja'],
+['Dobry rocznik',n=>`${n} tytułów z tego samego roku premiery`,[10,25,40,55],L=>Math.max(0,...cntBy(L.filter(r=>r.i.r),r=>String(r.i.r)).map(x=>uniq(x[1],r=>r.k))),'0111110011111001111100011100000100000010000011100','Kolekcja'],
+['Łowca premier',n=>`${n} premier ogranych w jednym roku`,[5,12,20,30],L=>maxLen(cntBy(L.filter(r=>r.i.r&&+r.y===r.i.r),r=>r.y)),'0001000000100011111110111110001110001101100100010','Kolekcja'],
+['Sprzętowiec',n=>`Gry na ${n} różnych sprzętach`,[5,10,15,20],L=>cntBy(L,r=>parts(r.p)).length,'1111111100000110000011000001111111100111000111110','Sprzęt'],
+['Kieszonkowiec',n=>`${gier(n)} na telefonie i konsolach przenośnych`,[5,15,30,60],L=>L.filter(r=>parts(r.p).some(p=>HAND.test(p))).length,'0111110010001001000100111110010101001110100111110','Sprzęt'],
+['Dziecko Pegasusa',n=>`${gier(n)} na Pegasusie`,[1,3,6,12],L=>L.filter(r=>r.p==='PGS').length,'0000000011111011111111010101111111101111100000000','Sprzęt'],
+['Żongler',n=>`${n} różne sprzęty w jednym roku`.replace(/^([5-9]|\d\d) różne sprzęty/,'$1 różnych sprzętów'),[3,5,7,9],L=>Math.max(0,...cntBy(L.filter(isY),r=>r.y).map(x=>cntBy(x[1],r=>parts(r.p)).length)),'0010000000011001001100000000100000110000010111110','Sprzęt'],
+['Pecetowiec',n=>`${gier(n)} na PC`,[50,150,250,400],L=>L.filter(r=>r.f==='pc').length,'1111111100000110000011000001111111100010000111110','Sprzęt'],
+['Zielony klan',n=>`${gier(n)} na Xboksach`,[25,75,150,250],L=>L.filter(r=>r.f==='xb').length,'1100011011011000111000001000001110001101101100011','Sprzęt'],
+['Niebieski klan',n=>`${gier(n)} na PlayStation`,[25,75,150,250],L=>L.filter(r=>r.f==='ps').length,'0001000001010001000101111111000000010101010000000','Sprzęt'],
+['Dwa pady',n=>`${poz(n)} grane na kilku sprzętach naraz`,[2,5,10,20],L=>L.filter(r=>parts(r.p).length>1).length,'0110110100100110010010110110000100011111110000000','Sprzęt'],
+['Przesiadka',n=>`Ten sam tytuł na ${n} różnych sprzętach`,[2,3,4,6],L=>Math.max(0,...cntBy(L,r=>r.k).map(x=>cntBy(x[1],r=>parts(r.p)).length)),'0010000011111100100000000000000010011111100000100','Sprzęt'],
+['Czarodziej',n=>`${gier(n)} z Harrym Potterem`,[5,10,15,20],L=>ser('Harry Potter')(L).length,'0001100001100001110001111000001000001000001000000','Serie'],
+['Detektyw',n=>`${gier(n)} z Sherlockiem Holmesem`,[3,6,10,15],L=>ser('Sherlock Holmes')(L).length,'0111000100010010001001000100011100000001100000011','Serie'],
+['Rycerz Gotham',n=>`${gier(n)} ze świata Batmana`,[3,7,12,18],L=>ser('Batman')(L).length,'0000000101010111111111111111111111110101010001000','Serie'],
+['Mieszkaniec Krypty',n=>`${n} razy Fallout`,[3,6,10,15],L=>ser('Fallout')(L).length,'0011100011111011010111110111111111101111100011100','Serie'],
+['Asasyn',n=>`${n} ${n===1?'raz':'razy'} Assassin’s Creed`,[1,3,6,14],L=>ser('Assassin’s Creed')(L).length,'0001000001110000111000110110011011011000111000001','Serie'],
+['Sezon za sezonem',n=>`${n} gier piłkarskich FIFA i FC`,[5,10,15,25],L=>ser('FIFA i EA Sports FC')(L).length,'0011100011111011010111100011111010101111100011100','Serie'],
+['Gangster',n=>`${n} razy GTA lub Mafia`,[3,7,12,20],L=>ser('Grand Theft Auto')(L).length+ser('Mafia')(L).length,'0011100001110001111101111111000000000111000001000','Serie'],
+['Dobry pies',n=>`${n} ${pl(n,'przygoda','przygody','przygód')} Reksia`,[1,3,6,8],L=>ser('Reksio')(L).length,'1100011111111111011011111111011111000101000011100','Serie'],
+['Klockomaniak',n=>`${gier(n)} LEGO`,[2,5,10,20],L=>ser('LEGO')(L).length,'0110110011011011111111111111111111111111111111111','Serie'],
+['Zabójca potworów',n=>`${n} razy Wiedźmin`,[2,4,6,9],L=>ser('Wiedźmin')(L).length,'1000001110001101111100101010011111000111000010100','Serie'],
+['Ocalały z Raccoon City',n=>`${n} razy Resident Evil`,[2,5,8,12],L=>ser('Resident Evil')(L).length,'0110110111111111101111100011111011111111110110110','Serie'],
+['Weteran',n=>`${n} razy Call of Duty lub Battlefield`,[3,7,12,20],L=>ser('Call of Duty')(L).length+ser('Battlefield')(L).length,'0011100011111011111111111111010001001111100011100','Serie'],
+['Uczeń Jedi',n=>`${gier(n)} ze świata Gwiezdnych wojen`,[2,4,7,10],L=>ser('Star Wars')(L).length,'0000001000001000001000001000101000001000001010000','Serie'],
+['Łowca skarbów',n=>`${n} wypraw z Larą, Drakiem lub Indym`,[4,9,14,20],L=>L.filter(r=>/tomb r|lara croft|uncharted|indiana jones/i.test(r.t)).length,'0111110111111110000011110111111011110000011111111','Serie'],
+['Pogromca demonów',n=>`${n} razy Doom lub Wolfenstein`,[3,6,9,13],L=>ser('Doom')(L).length+ser('Wolfenstein')(L).length,'1000001110001111111111011101111111101101100011100','Serie'],
+['El Presidente',n=>`${n} razy Tropico`,[2,3,5,8],L=>ser('Tropico')(L).length,'0111110111111101111100000000101010111111110011100','Serie'],
+['Skoczek',n=>`${n} ${n===1?'raz':'razy'} skoki narciarskie`,[1,3,5,8],L=>ser('Skoki narciarskie')(L).length,'0000000100000011000000110000001100000011010000111','Serie'],
+['Peleryna i maska',n=>`${gier(n)} o superbohaterach`,[5,15,25,40],L=>L.filter(r=>r.mo.superbohater).length,'1111111100000110111011010001101110101000100011100','Klimaty'],
+['Nie gaś światła',n=>`${n} horrorów`,[5,25,50,80],L=>L.filter(r=>r.mo.horror).length,'0011100011111001010100111110011111001111100101010','Klimaty'],
+['Śledczy',n=>`${n} kryminałów i zagadek`,[5,25,50,80],L=>L.filter(r=>r.mo.kryminal).length,'0111000100010010001001000100011110000000100000001','Klimaty'],
+['Astronauta',n=>`${gier(n)} o kosmosie i obcych`,[5,20,40,65],L=>L.filter(r=>r.mo.kosmos).length,'0001000001110000101000011100011111001010100001000','Klimaty'],
+['Ostatni na Ziemi',n=>`${gier(n)} o zombie i końcu świata`,[5,20,35,55],L=>L.filter(r=>r.mo.zombie).length,'0011000001100000000000111100101100100110100100100','Klimaty'],
+['Bohater z gildii',n=>`${gier(n)} ze światów fantasy`,[5,25,50,80],L=>L.filter(r=>r.mo.fantasy).length,'0000001000001110001100101100001100001010001000100','Klimaty'],
+['Generał',n=>`${gier(n)} strategicznych`,[5,20,35,55],L=>L.filter(r=>r.mo.strategia).length,'0001000001110011111110011100011011001000100000000','Klimaty'],
+['Kierowca',n=>`${gier(n)} wyścigowych`,[3,8,15,25],L=>L.filter(r=>r.mo.wyscigi).length,'0111110100100110010011111111101110110010010111110','Klimaty'],
+['Skoczny',n=>`${gier(n)} platformowych i zręcznościowych`,[5,20,40,65],L=>L.filter(r=>r.mo.retro).length,'0011000001100001111011011010001110001000001000000','Klimaty'],
+['Obieżyświat',n=>`${n} różnych miejsc i epok na mapie twoich gier`,[10,30,60,100],L=>new Set(L.flatMap(r=>r.pl)).size,'0011100010101010010011111111100100101010100011100','Klimaty'],
+['Recenzent',n=>`${gier(n)} z twoją oceną`,[10,100,250,440],()=>uniq(D.filter(my),r=>r.k),'0001000000100011111110111110001110001101100100010','Oceny, TOP i dodatki',1],
+['Dziesiątka',n=>`${n} ${pl(n,'gra oceniona','gry ocenione','gier ocenionych')} na 10`,[1,5,10,20],()=>uniq(D.filter(r=>my(r)===10),r=>r.k),'1001110101000110100011010001101000110011100000000','Oceny, TOP i dodatki',1],
+['Bez litości',n=>`${n} ${pl(n,'gra oceniona','gry ocenione','gier ocenionych')} na 3 lub mniej`,[1,5,10,20],()=>uniq(D.filter(r=>my(r)&&my(r)<4),r=>r.k),'1100011110001101000100000000001110001000101000001','Oceny, TOP i dodatki',1],
+['Pod prąd',n=>`${n} ${pl(n,'ocena','oceny','ocen')} o co najmniej 2,5 punktu inna niż na Metacritic`.replace(' inna',n>4?' innych':n>1?' inne':' inna'),[1,8,20,40],()=>uniq(D.filter(r=>my(r)&&mcOf(r)&&Math.abs(my(r)*10-mcOf(r))>=25),r=>r.k),'0001000001000001111100010001000100100000100011100','Oceny, TOP i dodatki',1],
+['Pełna skala',n=>`${n} różnych ocen w użyciu`.replace(/^4 różnych/,'4 różne'),[4,7,9,10],()=>new Set(D.map(my).filter(Boolean)).size,'0000001000010100001010010101001010110101011010101','Oceny, TOP i dodatki',1],
+['Kapituła',n=>`${gier(n)} w TOP wszech czasów`,[3,10,25,50],()=>topOf('all').length,'0011100001010000101001110100100011110000011111111','Oceny, TOP i dodatki',1],
+['Kustosz',n=>`${n} ${pl(n,'rok','lata','lat')} z własnym TOP 3`,[1,4,8,12],()=>P.filter(y=>topOf(y).length>2).length,'1111111100000110100011011001101110110000011111111','Oceny, TOP i dodatki',1],
+['Dodatkowa porcja',n=>`${n} ${pl(n,'zagrany dodatek','zagrane dodatki','zagranych dodatków')}`,[1,10,25,60],()=>X.flatMap(dl).filter(d=>st(d.i)).length,'0001000000100000010001111111000100000010000001000','Oceny, TOP i dodatki',1],
+['Do ostatniej misji',n=>`${n} ${pl(n,'gra','gry','gier')} ze wszystkimi dużymi dodatkami`,[1,4,10,20],()=>X.filter(x=>{const l=dl(x).filter(d=>!d.k);return l.length&&l.every(d=>st(d.i))}).length,'0111100011111001111100111100010000001000000100000','Oceny, TOP i dodatki',1],
+['Dokładka',n=>`${n} ${pl(n,'dodatek','dodatki','dodatków')} do jednej gry`,[2,4,7,11],()=>Math.max(0,...X.map(x=>dl(x).filter(d=>st(d.i)).length)),'0000000001110001000101111111111111101111101111111','Oceny, TOP i dodatki',1]];
+const TIER=['brąz','srebro','złoto','platyna'],TC=['#c9824a','#c3c9d6','#ffd23f','#7fe3ff'];
 const icon=(bits,c)=>`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect width="9" height="9" rx="1" fill="${c||'#3a2c61'}"/>${[...bits].map((b,i)=>b==='1'?`<rect x="${1+i%7}" y="${1+(i/7|0)}" width="1.02" height="1.02" fill="${c?'#1b1230':'#7f70a8'}"/>`:'').join('')}</svg>`;
+const cap=s=>s[0].toUpperCase()+s.slice(1);let TROF=[];
 function ach(){
-  const A=ACH.map(([n,d,t,f,b])=>{const v=f(D),k=t.filter(x=>v>=x).length;let when='';if(k)for(const y of P)if(f(D.filter(r=>ykey(r.y)<=ykey(y)))>=t[k-1]){when=y;break}return{n,d,t,v,k,b,when,q:k<3?v/t[k]:1}});
-  const got=A.reduce((a,x)=>a+x.k,0);A.sort((a,b)=>(b.k>0)-(a.k>0)||b.k-a.k||b.q-a.q);
-  $('o_a').innerHTML=`<h2>Osiągnięcia <small>zdobyte ${got} z ${A.length*3} trofeów</small></h2><div class="lg">${[2,1,0].map(i=>`<span><span class="sq" style="--c:${TC[i]}"></span>${TIER[i]}: ${A.filter(x=>x.k>i).length}</span>`).join('')}</div>
-  <div class="ach">${A.map(x=>`<div class="a ${x.k?'':'lock'}">${icon(x.b,x.k?TC[x.k-1]:'')}<strong>${x.n}</strong><p>${x.d(x.k<3?x.t[x.k]:x.t[2])}</p>${x.k<3?`<div class="m"><i style="width:${Math.min(100,x.q*100)}%"></i></div>`:''}<small>${x.k<3?`${x.v} z ${x.t[x.k]} na ${TIER[x.k]}`:`Komplet, wynik ${x.v}`}${x.k?`<br>${TIER[x.k-1][0].toUpperCase()+TIER[x.k-1].slice(1)} zdobyte: ${esc(ylab(x.when))}`:''}</small></div>`).join('')}</div>`;
+  // wartość po każdym okresie, żeby wiedzieć, kiedy padł który próg
+  const cum=P.map(y=>D.filter(r=>ykey(r.y)<=ykey(y)));
+  const A=ACH.map(([n,d,t,f,b,g,nd])=>{const h=nd?[f(D)]:cum.map(f),v=h.at(-1),k=t.filter(x=>v>=x).length;return{n,d,t,v,k,b,g,at:nd?[]:t.slice(0,k).map(x=>P[h.findIndex(z=>z>=x)]),q:k<4?v/t[k]:1}});
+  TROF=A;const got=A.reduce((a,x)=>a+x.k,0),all=A.length*4;
+  const one=x=>`<div class="a ${x.k?'':'lock'}">${icon(x.b,x.k?TC[x.k-1]:'')}<strong>${x.n}</strong><p>${x.d(x.t[Math.min(x.k,3)])}</p>${x.k<4?`<div class="m"><i style="width:${Math.min(100,x.q*100)}%"></i></div>`:''}<small>${x.k<4?`${x.v} z ${x.t[x.k]} na ${TIER[x.k].replace(/a$/,'ę')}`:`Komplet, wynik ${x.v}`}${x.at.length?`<br>${cap(TIER[x.k-1])}: ${esc(ylab(x.at.at(-1)))}`:x.k?`<br>${cap(TIER[x.k-1])} zdobyt${x.k===4?'a':x.k===1?'y':'e'}`:''}</small></div>`;
+  const near=A.filter(x=>x.k<4&&x.v).sort((a,b)=>b.q-a.q).slice(0,3);
+  $('o_a').innerHTML=`<h2>Osiągnięcia <small>zdobyte ${got} z ${all} trofeów (${Math.round(got/all*100)}%)</small></h2><div class="lg">${[3,2,1,0].map(i=>`<span><span class="sq" style="--c:${TC[i]}"></span>${TIER[i]}: ${A.filter(x=>x.k>i).length} z ${A.length}</span>`).join('')}</div>
+  <h2>Najbliżej zdobycia</h2><div class="ach">${near.map(one).join('')}</div>`+[...new Set(ACH.map(x=>x[5]))].map(g=>{const G=A.filter(x=>x.g===g).sort((a,b)=>b.k-a.k||b.q-a.q);return`<h2>${g} <small>${G.reduce((a,x)=>a+x.k,0)} z ${G.length*4}</small></h2><div class="ach">${G.map(one).join('')}</div>`}).join('');
 }
 const bars=(h,rows,mx)=>rows.length?`<section><h2>${h}</h2>${rows.map(([t,v,a,c],i)=>`<button class="b ${c||''}" ${a}><span>${i+1}</span><span class="t">${esc(t)}</span><span class="v">${v}</span><div class="m"><i style="width:${v/(mx||rows[0][1])*100}%"></i></div></button>`).join('')}</section>`:'';
 const go=t=>`data-go="${esc(t)}"`;
 const best=(L,dir)=>{const m={};L.forEach(r=>{const v=mcOf(r);if(v&&(!m[r.k]||v>m[r.k][1]))m[r.k]=[r.t,v,`data-n="${r.n}"`]});return Object.values(m).sort((a,b)=>dir*(b[1]-a[1])||a[0].localeCompare(b[0],'pl')).slice(0,10)};
+const mine=L=>Object.values(Object.fromEntries(L.filter(my).map(r=>[r.k,[r.t,my(r),`data-n="${r.n}"`]]))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl'));
+const gap=s=>Object.values(Object.fromEntries(D.filter(r=>my(r)&&mcOf(r)).map(r=>[r.k,[r.t,s*(my(r)*10-mcOf(r)),`data-n="${r.n}"`]]))).filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]).slice(0,10);
 function rank(){
   const top=(f,fn)=>cntBy(D,f).filter(x=>x[1].length>1).slice(0,10).map(fn);
   $('o_r').innerHTML=bars('Najczęściej grane',top(r=>r.k,([k,g])=>[g.at(-1).t,g.length,`data-n="${g.at(-1).n}"`]))
   +bars('Serie',SER.map(([n,re])=>[n,D.filter(r=>re.test(r.t)).length,`data-s="${esc(n)}"`]).sort((a,b)=>b[1]-a[1]).slice(0,10))
   +bars('Sprzęt',cntBy(D,r=>parts(r.p)).slice(0,10).map(([p,g])=>[pname(p),g.length,`data-p="${esc(p)}"`,famOf(p)]))
   +bars('Studia',top(devs,([k,g])=>[k,g.length,go(k)]))
+  +bars('Moje najwyższe oceny',mine(D).slice(0,10),10)
+  +bars('Lepsze niż mówi Metacritic',gap(1))+bars('Przereklamowane',gap(-1))
   +bars('Najwyższy Metacritic',best(D,1),100)+bars('Najniższy Metacritic',best(D,-1),100)
   +bars('Gatunki',top(r=>(r.i.g||'').split(', '),([k,g])=>[k,g.length,go(k)]));
 }
 const avg=L=>{const v=L.map(mcOf).filter(Boolean);return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):null};
 function rep(y){
   const L=D.filter(r=>r.y===y),i=P.indexOf(y),prev=i>0&&/^\d+$/.test(P[i-1])?D.filter(r=>r.y===P[i-1]).length:null,old=new Set(D.filter(r=>ykey(r.y)<ykey(y)).map(r=>r.k)),back=uniq(L.filter(r=>old.has(r.k)),r=>r.k),m=avg(L),one=/^\d+$/.test(y);
-  const prem=L.filter(r=>r.i.r===+y).length,oldest=L.filter(r=>r.i.r).sort((a,b)=>a.i.r-b.i.r)[0],b1=best(L,1)[0],d=cntBy(L,devs)[0],hw=cntBy(L,r=>parts(r.p)),fm=['pc','xb','ps','in'].map(f=>[f,L.filter(r=>r.f===f).length]).filter(x=>x[1]);
+  const prem=L.filter(r=>r.i.r===+y).length,oldest=L.filter(r=>r.i.r).sort((a,b)=>a.i.r-b.i.r)[0],b1=best(L,1)[0],o1=mine(L),d=cntBy(L,devs)[0],hw=cntBy(L,r=>parts(r.p)),fm=['pc','xb','ps','in'].map(f=>[f,L.filter(r=>r.f===f).length]).filter(x=>x[1]);
   const fact=(a,b)=>b?`<li>${a}: <b>${esc(b)}</b></li>`:'';
   $('o_p').innerHTML=`<div class="bar"><h2 style="margin:0 auto 0 0">Raport <span style="font:800 30px/1 Rubik,sans-serif">${esc(ylab(y))}</span></h2><select id="ry" aria-label="Rok raportu">${[...P].reverse().map(x=>`<option value="${esc(x)}"${x===y?' selected':''}>${esc(ylab(x))}</option>`).join('')}</select>${L.length?`<button class="btn line" data-y="${esc(y)}">Pokaż te gry</button>`:''}</div>
-  ${L.length?`<div class="kp"><div><b>${L.length}</b><span>${pl(L.length,'gra','gry','gier')}${prev!==null?`, ${L.length===prev?'tyle samo co':`o ${Math.abs(L.length-prev)} ${L.length>prev?'więcej':'mniej'} niż`} rok wcześniej`:''}</span></div><div><b>${back}</b><span>${pl(back,'powrót do znanej gry','powroty do znanych gier','powrotów do znanych gier')}</span></div>${one&&L.some(r=>r.i.r)?`<div><b>${prem}</b><span>${pl(prem,'premiera','premiery','premier')} tego roku</span></div>`:''}${m?`<div><b>${m}</b><span>średnia Metacritic</span></div>`:''}</div>
+  ${L.length?`<div class="kp"><div><b>${L.length}</b><span>${pl(L.length,'gra','gry','gier')}${prev!==null?`, ${L.length===prev?'tyle samo co':`o ${Math.abs(L.length-prev)} ${L.length>prev?'więcej':'mniej'} niż`} rok wcześniej`:''}</span></div><div><b>${back}</b><span>${pl(back,'powrót do znanej gry','powroty do znanych gier','powrotów do znanych gier')}</span></div>${one&&L.some(r=>r.i.r)?`<div><b>${prem}</b><span>${pl(prem,'premiera','premiery','premier')} tego roku</span></div>`:''}${m?`<div><b>${m}</b><span>średnia Metacritic</span></div>`:''}${o1.length?`<div><b>${(o1.reduce((a,x)=>a+x[1],0)/o1.length).toFixed(1).replace('.',',')}</b><span>moja średnia (${o1.length} ${pl(o1.length,'ocena','oceny','ocen')})</span></div>`:''}</div>
   <div class="st" aria-hidden="true">${fm.map(([f,n])=>`<i class="${f}" style="flex:${n}"></i>`).join('')}</div><div class="lg">${fm.map(([f,n])=>`<span><span class="sq ${f}"></span>${FAM[f]}: ${n}</span>`).join('')}</div>
-  <ul class="fact">${fact('Główny sprzęt',`${pname(hw[0][0])} (${gier(hw[0][1].length)})`)}${b1?fact('Najwyżej oceniana',`${b1[0]} (${b1[1]})`):''}${d&&d[1].length>1?fact('Studio roku',`${d[0]} (${gier(d[1].length)})`):''}${oldest?fact('Najstarsza gra',`${oldest.t} (${oldest.i.r})`):''}</ul>`:'<p class="empty">W tym roku nie ma żadnej gry.</p>'}
+  <ul class="fact">${fact('Główny sprzęt',`${pname(hw[0][0])} (${gier(hw[0][1].length)})`)}${b1?fact('Najwyżej oceniana',`${b1[0]} (${b1[1]})`):''}${o1.length?fact('Mój numer jeden',o1[0][0]+` (${o1[0][1]}/10)`):''}${d&&d[1].length>1?fact('Studio roku',`${d[0]} (${gier(d[1].length)})`):''}${oldest?fact('Najstarsza gra',`${oldest.t} (${oldest.i.r})`):''}</ul>`:'<p class="empty">W tym roku nie ma żadnej gry.</p>'}
   <div class="scr"><table><thead><tr><th>Rok</th><th>Gry</th><th>PC</th><th>Xbox</th><th>PS</th><th>Inne</th><th>Śr. MC</th></tr></thead><tbody>${[...P].reverse().map(x=>{const G=D.filter(r=>r.y===x),f=k=>G.filter(r=>r.f===k).length||'–';return`<tr><td><button data-ry="${esc(x)}">${esc(ylab(x))}</button></td><td>${G.length}</td><td>${f('pc')}</td><td>${f('xb')}</td><td>${f('ps')}</td><td>${f('in')}</td><td>${avg(G)||'–'}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 let serie='';
 function show(o){yr=o.y||'';plat=new Set(o.p?[o.p]:[]);serie=o.s||'';$('q').value=o.q||'';draw();location.hash='gry';scrollTo(0,0)}
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('#o_r button,#o_p button');if(!b)return;const s=b.dataset;if(s.n)card(D[s.n]);else if(s.s)show({s:s.s});else if(s.p)show({p:s.p});else if(s.go)show({q:s.go});else if(s.y)show({y:s.y});else if(s.ry){rep(s.ry);$('o_p').scrollIntoView()}});
 $('o_p').addEventListener('change',e=>{if(e.target.id==='ry'){rep(e.target.value);$('ry').focus()}});
-function route(){const h=['gry','osiagniecia','rozszerzenia','rankingi','raporty'].find(x=>'#'+x===location.hash)||'gry';for(const a of $('tabs').children){const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v_'+a.hash.slice(1)).hidden=!on}if(h==='gry'&&P.length)size()}
+function route(){const h=[...$('tabs').children].map(a=>a.hash.slice(1)).find(x=>'#'+x===location.hash)||'gry';for(const a of $('tabs').children){const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');$('v_'+a.hash.slice(1)).hidden=!on}if(h==='gry'&&P.length)size();$('tabs').querySelector('[aria-current]').scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
 // ---- rozszerzenia: zaznaczenia zbierają się lokalnie i idą jednym zgłoszeniem ----
@@ -297,42 +370,90 @@ function exInit(dlc,done){DONE=done;try{PEN=JSON.parse(localStorage.getItem('ipl
   // zmiany już zapisane na stronie znikają z poczekalni
   for(const[i,p]of Object.entries(PEN)){const g=p.g&&X.find(x=>x.g===p.g),own=g&&g.l.find(d=>norm(d.n)===norm(p.n));if(p.g?own&&DONE[own.i]&&same(DONE[own.i].y,p.y):p.on?DONE[i]&&same(DONE[i].y,p.y):!DONE[i])delete PEN[i]}
   keep()}
-const keep=()=>{try{localStorage.setItem('iplay-dlc',JSON.stringify(PEN))}catch(e){}};
+const keep=()=>{try{for(const[k,v]of[['dlc',PEN],['oceny',PO],['top',PT]])localStorage.setItem('iplay-'+k,JSON.stringify(v))}catch(e){}};
 const st=i=>PEN[i]?(PEN[i].on?PEN[i]:null):DONE[i]||null;
 const dl=x=>[...x.l,...Object.entries(PEN).filter(p=>p[1].g===x.g).map(([i,p])=>({i,n:p.n}))];
-function xcard(x){const L=dl(x),big=L.filter(d=>!d.k||st(d.i)),small=L.filter(d=>d.k&&!st(d.i)),op=xopen.has(x.g),n=L.filter(d=>st(d.i)).length;
+const xOf=r=>X.find(x=>x.g===gidOf(r)),dn=r=>{const x=xOf(r);return x?dl(x).filter(d=>{const s=st(d.i);return s&&(s.y?s.y===r.y:r===r.all.at(-1))}).length:0};
+function xcard(x,bare){const L=dl(x),big=L.filter(d=>!d.k||st(d.i)),small=L.filter(d=>d.k&&!st(d.i)),op=xopen.has(x.g),n=L.filter(d=>st(d.i)).length;
   const row=d=>{const s=st(d.i);return`<div class="dl"><label><input type="checkbox" data-dlc="${esc(d.i)}" ${s?'checked':''}><span>${esc(d.n)}${d.r?` <em>${esc(d.r)}</em>`:''}</span></label>${s?`<select data-when="${esc(d.i)}" aria-label="Kiedy grane: ${esc(d.n)}"><option value="">Kiedy?</option>${[...P].reverse().map(y=>`<option value="${esc(y)}" ${s.y===y?'selected':''}>${esc(ylab(y))}</option>`).join('')}</select>`:''}</div>`};
-  return`<div class="xh">${cv(x.m,1)}<div><strong>${esc(x.t)}</strong><small>${L.length?`${n} z ${L.length} ${pl(L.length,'dodatku','dodatków','dodatków')}`:'brak znalezionych dodatków'}</small></div></div>${big.map(row).join('')}${op?small.map(row).join(''):''}
+  return`${bare?`<h4>Dodatki${L.length?`: ${n} z ${L.length}`:''}</h4>${L.length?'':'<p class="lead" style="margin:0">Nie znalazłem dodatków do tej gry.</p>'}`:`<div class="xh">${cv(x.m,1)}<div><strong>${esc(x.t)}</strong><small>${L.length?`${n} z ${L.length} ${pl(L.length,'dodatku','dodatków','dodatków')}`:'brak znalezionych dodatków'}</small></div></div>`}${big.map(row).join('')}${op?small.map(row).join(''):''}
   <div>${small.length?`<button class="xm" data-more>${op?'Ukryj drobiazgi':`Skórki, pakiety, ścieżki dźwiękowe (${small.length})`}</button>`:''}<button class="xm" data-own>Dopisz brakujący</button></div>`}
 function ex(){const w=norm($('xq').value).split(' ').filter(Boolean),f=$('xs').value;
   const L=X.filter(x=>{const l=dl(x),k=' '+norm([x.t,...x.r.map(r=>r.t),...l.map(d=>d.n)].join(' '));return(f==='b'?!l.length:f==='z'?l.some(d=>st(d.i)):l.length)&&w.every(q=>k.includes(' '+q))});
   const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;
   $('o_x').innerHTML=L.length?L.slice(0,xlim).map(x=>`<section class="xg" data-g="${esc(x.g)}">${xcard(x)}</section>`).join('')+(L.length>xlim?`<button class="btn line" data-next>Pokaż kolejne gry (${L.length-xlim})</button>`:''):`<p class="empty">${all.length||f==='b'?'Nic nie pasuje.':'Lista dodatków jeszcze się pobiera. Zajrzyj tu za chwilę.'}</p>`;pend()}
-function pend(){const n=Object.keys(PEN).length;$('sv').hidden=!n;$('svt').textContent=`${n} ${pl(n,'niezapisana zmiana','niezapisane zmiany','niezapisanych zmian')} w rozszerzeniach`;document.body.style.paddingBottom=n?'90px':''}
+function pend(){const n=[PEN,PO,PT].reduce((a,x)=>a+Object.keys(x).length,0);$('sv').hidden=!n;$('svt').textContent=`${n} ${pl(n,'niezapisana zmiana','niezapisane zmiany','niezapisanych zmian')}`;$('svx').textContent='Odrzuć';document.body.style.paddingBottom=n?'90px':''}
 function put(i,on,y){const old=PEN[i],d=DONE[i];if(old&&old.g){if(on)old.y=y;else delete PEN[i]}else if(on?d&&same(d.y,y):!d)delete PEN[i];else PEN[i]=on?{on:1,y:y||''}:{on:0};keep()}
-const redraw=(s,q)=>{const x=X.find(x=>x.g===s.dataset.g);s.innerHTML=xcard(x);const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;pend();if(q)s.querySelector(q)?.focus()};
-$('o_x').addEventListener('change',e=>{const t=e.target,s=t.closest('.xg');if(t.dataset.dlc)put(t.dataset.dlc,t.checked,'');else if(t.dataset.when)put(t.dataset.when,true,t.value);else return;const a=t.dataset.dlc?'dlc':'when';redraw(s,`[data-${a}="${CSS.escape(t.dataset[a])}"]`)});
-$('o_x').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('next'in b.dataset){xlim+=60;return ex()}const s=b.closest('.xg'),g=s.dataset.g;
+const redraw=(s,q)=>{const x=X.find(x=>x.g===s.dataset.g);s.innerHTML=xcard(x,'b'in s.dataset);if('b'in s.dataset){ex();draw()}ach();const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;pend();if(q)s.querySelector(q)?.focus()};
+for(const box of[$('o_x'),$('dd')]){
+box.addEventListener('change',e=>{const t=e.target,s=t.closest('.xg');if(!s)return;if(t.dataset.dlc)put(t.dataset.dlc,t.checked,'');else if(t.dataset.when)put(t.dataset.when,true,t.value);else return;const a=t.dataset.dlc?'dlc':'when';redraw(s,`[data-${a}="${CSS.escape(t.dataset[a])}"]`)});
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#o_x,.xg'))return;if('next'in b.dataset){xlim+=60;return ex()}const s=b.closest('.xg'),g=s.dataset.g;
   if('more'in b.dataset){xopen.has(g)?xopen.delete(g):xopen.add(g);redraw(s,'[data-more]')}
   else if('own'in b.dataset){b.parentElement.insertAdjacentHTML('afterend','<form class="xo"><input maxlength="120" required aria-label="Nazwa dodatku" placeholder="Nazwa dodatku"><button class="btn">Dopisz</button></form>');b.hidden=true;s.querySelector('.xo input').focus()}});
-$('o_x').addEventListener('submit',e=>{e.preventDefault();const s=e.target.closest('.xg'),n=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!n)return;const x=X.find(x=>x.g===s.dataset.g),old=dl(x).find(d=>norm(d.n)===norm(n));if(old)put(old.i,true,'');else{PEN['nowy-'+Date.now()]={on:1,y:'',g:x.g,n};keep()}redraw(s,'[data-own]')});
+box.addEventListener('submit',e=>{e.preventDefault();const s=e.target.closest('.xg'),n=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!n)return;const x=X.find(x=>x.g===s.dataset.g),old=dl(x).find(d=>norm(d.n)===norm(n));if(old)put(old.i,true,'');else{PEN['nowy-'+Date.now()]={on:1,y:'',g:x.g,n};keep()}redraw(s,'[data-own]')});
+}
 let xt;$('xq').addEventListener('input',()=>{clearTimeout(xt);xt=setTimeout(()=>{xlim=60;ex()},120)});$('xs').onchange=()=>{xlim=60;ex()};
-$('svx').onclick=()=>{PEN={};keep();ex()};
-$('svb').onclick=()=>{const L=Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim());
+$('svx').onclick=e=>{if(e.target.textContent==='Odrzuć'){e.target.textContent='Na pewno odrzucić?';return}PEN={};PO={};PT={};keep();ex();draw();ach();rank();rep($('ry').value);topDraw();years()};
+$('svb').onclick=()=>{const L=Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim()).concat(Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()));
   // adres zgłoszenia ma limit długości, więc duże zmiany idą w częściach
   let b=[],len=0;for(const l of L){len+=encodeURIComponent(l+'\n').length;if(len>5500)break;b.push(l)}
-  issue(`rozszerzenia (${b.length})`,{Akcja:'rozszerzenia',Zmiany:b.join('\n')});
+  issue(`zmiany (${b.length})`,{Akcja:'zapis',Zmiany:b.join('\n')});
   $('svt').textContent=b.length<L.length?`Otwarto zgłoszenie z ${b.length} z ${L.length} zmian. Zatwierdź je, odśwież stronę po minucie i zapisz resztę.`:'Zatwierdź zgłoszenie na GitHubie. Po odświeżeniu strony ten pasek zniknie.'};
+
+// ---- TOP: kolejność ustalana ręcznie, osobno wszech czasów i dla każdego roku ----
+let ty='all';const topOf=y=>(PT[y]||TOPS[y]||[]).filter(k=>BY[k]),recOf=(k,y)=>BY[k].find(r=>r.y===y)||BY[k].find(img)||BY[k].at(-1);
+const setTop=(y,v)=>{v.join('|')===(TOPS[y]||[]).join('|')?delete PT[y]:PT[y]=v;keep();topDraw();ach();pend();years()};
+function topDraw(){
+  const ys=['all',...[...P].reverse().filter(y=>D.some(r=>r.y===y))],L=topOf(ty),nm=y=>y==='all'?'Wszech czasów':cap(ylab(y));
+  $('ty').innerHTML=ys.map(y=>`<button data-t="${esc(y)}" aria-pressed="${y===ty}">${esc(nm(y))}${topOf(y).length?`<small>${topOf(y).length}</small>`:''}</button>`).join('');
+  $('tn').textContent=ty==='all'?'wszech czasów':ylab(ty);
+  $('tl_').innerHTML=L.map((k,i)=>{const r=recOf(k,ty);return`<li data-k="${esc(k)}"><button class="hd" aria-hidden="true" tabindex="-1" title="Przeciągnij">⠿</button><span class="ps_">${i+1}</span>${cv(r,1)}<div><strong>${esc(r.t)}</strong><small>${ty==='all'?esc(BY[k].map(x=>ylab(x.y)).slice(-3).join(', ')):esc(pname(r.p))}${my(r)?` · ★ ${my(r)}`:''}</small></div><span class="ac"><button data-u aria-label="Wyżej: ${esc(r.t)}" ${i?'':'disabled'}>↑</button><button data-dn aria-label="Niżej: ${esc(r.t)}" ${i<L.length-1?'':'disabled'}>↓</button><button data-rm aria-label="Usuń z TOP: ${esc(r.t)}">×</button></span></li>`}).join('')||`<li style="display:block;padding:18px">Ten TOP jest jeszcze pusty. Kliknij grę poniżej, a trafi na pierwsze miejsce. Kolejność zmienisz strzałkami albo przeciąganiem.</li>`;
+  topPick();
+}
+function topPick(){
+  const L=topOf(ty),w=norm($('tq').value).split(' ').filter(Boolean),inY=new Set(P.flatMap(y=>topOf(y).slice(0,3)));
+  // podpowiedzi: własne oceny, podia z innych lat, powroty do gry, na końcu Metacritic
+  const sc=k=>{const r=BY[k];return my(r[0])*20+(inY.has(k)?60:0)+Math.min(r.length,6)*8+(mcOf(r.at(-1))||60)/2};
+  let K=Object.keys(BY).filter(k=>!L.includes(k)&&(ty==='all'||BY[k].some(r=>r.y===ty))&&(!w.length||BY[k].some(r=>w.every(x=>hitW(r,x))))).sort((a,b)=>sc(b)-sc(a)||a.localeCompare(b));
+  const n=K.length;if(ty==='all')K=K.slice(0,w.length?60:24);
+  $('th').textContent=ty==='all'?(w.length?'Znalezione':'Propozycje'):'Gry z tego okresu';
+  $('tc').innerHTML=K.length?`<div class="grid">${K.map(k=>{const r=recOf(k,ty);return`<button class="g ad ${r.f}" data-k="${esc(k)}" aria-label="Dodaj do TOP: ${esc(r.t)}">${cv(r)}<span class="tt">${esc(r.t)}</span></button>`}).join('')}</div>${n>K.length?`<p class="empty">Reszta gier jest w wyszukiwarce powyżej.</p>`:''}`:`<p class="empty">${w.length?'Nic nie pasuje.':'Wszystkie gry są już na liście.'}</p>`;
+}
+$('ty').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ty=b.dataset.t;$('tq').value='';topDraw();$('ty').querySelector('[aria-pressed=true]').focus()}});
+$('tq').addEventListener('input',topPick);
+$('tc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setTop(ty,[...topOf(ty),b.dataset.k])});
+$('tl_').addEventListener('click',e=>{const b=e.target.closest('button'),li=e.target.closest('li');if(!b||b.className==='hd'){if(li?.dataset.k&&!b)card(recOf(li.dataset.k,ty));return}const L=[...topOf(ty)],i=L.indexOf(li.dataset.k),s=b.dataset;
+  if('rm'in s)L.splice(i,1);else{const j=i+('u'in s?-1:1);[L[i],L[j]]=[L[j],L[i]]}setTop(ty,L);if(!('rm'in s)){const q=$('tl_').querySelector(`[data-k="${CSS.escape(li.dataset.k)}"]`),x=q.querySelector('u'in s?'[data-u]':'[data-dn]');(x.disabled?q.querySelector('[data-rm]'):x).focus()}});
+$('tl_').addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();const li=h.closest('li'),ol=$('tl_');li.classList.add('mv');
+  const mv=v=>{for(const o of ol.children){if(o===li)continue;const b=o.getBoundingClientRect();if(v.clientY>b.top&&v.clientY<b.bottom){const after=li.compareDocumentPosition(o)&4;if(after?v.clientY>b.top+b.height/3:v.clientY<b.bottom-b.height/3)after?o.after(li):o.before(li);break}}[...ol.children].forEach((o,i)=>o.querySelector('.ps_').textContent=i+1);if(v.clientY<70)scrollBy(0,-14);else if(v.clientY>innerHeight-110)scrollBy(0,14)};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);setTop(ty,[...ol.children].map(o=>o.dataset.k))};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+
+// ---- podsumowania lat (animacja i muzyka: rok.js) ----
+const MN=ROK.NAZWY,mots=r=>Object.entries(r.mo).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+const ready=y=>!/^\d+$/.test(y)||new Date()>=new Date(+y,11,31);
+const ctx=y=>({y,lab:ylab(y),one:/^\d+$/.test(y),L:D.filter(r=>r.y===y),D,BY,P,ykey,ylab,mcOf,my,img,esc,pl,gier,pname,parts,norm,devs,cntBy,SER,top:topOf(y),trof:TROF,TIER,TC,icon});
+function years(){
+  const ys=[...P].reverse().filter(y=>D.some(r=>r.y===y));
+  $('o_y').innerHTML=ys.map(y=>{const L=D.filter(r=>r.y===y),ok=ready(y),d=Math.ceil((new Date(+y,11,31)-new Date())/864e5);return`<button data-y="${esc(y)}" ${ok?'':'disabled'}><canvas width="72" height="90" aria-hidden="true"></canvas><span><b>${esc(y==='<2009'?'<2009':ylab(y))}</b><em>${gier(L.length)}${ok?`<br>${esc(ROK.klimat(ctx(y)))}`:`<br>odblokuje się 31 grudnia (za ${d} ${pl(d,'dzień','dni','dni')})`}</em></span></button>`}).join('');
+  $('o_y').querySelectorAll('button').forEach(b=>ROK.plakat(b.querySelector('canvas'),ctx(b.dataset.y)));
+}
+$('o_y').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ROK.graj(ctx(b.dataset.y))});
 
 const web=u=>/^https:\/\//.test(u||'')?u:'';
 function card(r){const i=r.i,row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
   $('dt').textContent=r.t;
   $('dd').innerHTML=`<div class="two">${cv(r,1)}<div>${i.mc?`<div class="sc">${i.mc.map(m=>`<div><b>${esc(m[1])}</b><span>Metacritic${m[0]?', '+esc(m[0]):''}</span></div>`).join('')}</div>`:''}
-  <dl>${i.n&&norm(i.n)!==r.k?row('Rozpoznana jako',i.n):''}${row('Studio',i.dev)}${row('Gatunek',i.g)}${row('Premiera',i.r)}</dl>
+  <h4 id="rl">Moja ocena${my(r)?`: ${my(r)}/10`:''}</h4><div class="ra" role="group" aria-labelledby="rl">${Array.from({length:10},(_,x)=>`<button data-o="${x+1}" class="${x<my(r)?'on':''}" aria-pressed="${my(r)===x+1}" aria-label="${x+1} na 10">${x+1}</button>`).join('')}</div>
+  <dl>${i.n&&norm(i.n)!==r.k?row('Rozpoznana jako',i.n):''}${row('Studio',i.dev)}${row('Gatunek',i.g)}${row('Premiera',i.r)}${row('Klimat',mots(r).slice(0,3).map(m=>MN[m]).join(', '))}</dl>
   <h4>${r.all.length>1?`Grane ${r.all.length} razy`:'Grane'}</h4>${r.all.map(x=>`<div class="play"><span class="sq ${x.f}"></span><span>${esc(ylab(x.y))}, ${esc(pname(x.p))}</span><button data-e="${x.n}">Zmień</button><button data-d="${x.n}">Usuń</button></div>`).join('')}
-  <div class="lk"><button class="btn" data-a="${r.n}">Zagrałem ponownie</button>${web(i.w)?`<a class="btn line" href="${esc(i.w)}" target="_blank" rel="noopener">Wikipedia</a>`:''}${i.steam?`<a class="btn line" href="https://store.steampowered.com/app/${encodeURIComponent(i.steam)}/" target="_blank" rel="noopener">Steam</a>`:''}</div></div></div>`;
-  if(!$('dlg').open)$('dlg').showModal();
+  ${xOf(r)?`<section class="xg" data-b data-g="${esc(xOf(r).g)}">${xcard(xOf(r),1)}</section>`:''}
+  <div class="lk"><button class="btn" data-a="${r.n}">Zagrałem ponownie</button><button class="btn line" data-nx>Następna bez oceny</button>${web(i.w)?`<a class="btn line" href="${esc(i.w)}" target="_blank" rel="noopener">Wikipedia</a>`:''}${i.steam?`<a class="btn line" href="https://store.steampowered.com/app/${encodeURIComponent(i.steam)}/" target="_blank" rel="noopener">Steam</a>`:''}</div><p class="hint">Oceny i dodatki zapiszesz przyciskiem „Zapisz przez GitHuba” na dole strony.</p></div></div>`;
+  if(!$('dlg').open)$('dlg').showModal();shown=r;
 }
+let shown=null;
+function rate(r,v){v=my(r)===v?0:v;(NOTE[r.k]||0)===v?delete PO[r.k]:PO[r.k]=v;keep();draw();ach();rank();rep($('ry').value);topDraw();pend();years();card(r);$('dd').querySelector(`[data-o="${v||1}"]`).focus()}
+function nextUn(r){const L=[...D].sort((a,b)=>ykey(b.y)-ykey(a.y)||a.n-b.n).filter((x,i,a)=>a.findIndex(y=>y.k===x.k)===i),i=L.findIndex(x=>x.k===r.k),n=[...L.slice(i+1),...L.slice(0,i)].find(x=>!my(x));if(n){card(n);$('dlg').scrollTop=0}else{$('dlg').close()}}
 let cur=null;
 function form(r,again){cur=again?null:r;$('et').textContent=cur?'Zmień pozycję':'Dodaj grę';$('f_t').value=r?r.t:'';for(const c of $('f_p').querySelectorAll('input')){c.checked=!!cur&&parts(r.p).includes(c.value);c.setCustomValidity('')}$('f_y').value=cur?r.y:String(new Date().getFullYear());$('f_w').value='';$('dlg').close();$('ed').showModal();(again?$('f_p').querySelector('input'):$('f_t')).focus()}
 function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener')}
@@ -342,7 +463,7 @@ $('f_p').addEventListener('change',()=>$('f_p').querySelector('input').setCustom
 $('uf').addEventListener('submit',e=>{e.preventDefault();const n=$('u_n').value.trim(),k=$('u_k').value.trim()||n;if(!n)return;if(DEV.some(x=>norm(x.k)===norm(k)||norm(x.n)===norm(n))){$('u_n').setCustomValidity('To urządzenie już jest na liście');$('u_n').reportValidity();return}issue('urządzenie '+n,{Akcja:'urządzenie',Nazwa:n,'Skrót':k.replace(/\//g,'-').slice(0,20),Rodzina:$('u_f').value});$('ud').close()});
 $('uf').addEventListener('input',()=>$('u_n').setCustomValidity(''));
 $('add').onclick=()=>form();
-$('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(s.e)form(D[s.e]);else if(s.a)form(D[s.a],1);else if(s.d){const r=D[s.d];issue('usuń '+r.t,{Akcja:'usuń',ID:r.id,'Tytuł':r.t,'Sprzęt':r.p,Rok:r.y})}});
+$('dd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;if(s.o)rate(shown,+s.o);else if('nx'in s)nextUn(shown);else if(s.e)form(D[s.e]);else if(s.a)form(D[s.a],1);else if(s.d){const r=D[s.d];issue('usuń '+r.t,{Akcja:'usuń',ID:r.id,'Tytuł':r.t,'Sprzęt':r.p,Rok:r.y})}});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
 $('out').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)card(D[b.dataset.n])});
 $('out').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const r=D[e.target.closest('[data-n]').dataset.n];e.target.outerHTML=`<span class="nt">${esc(r.t)}</span>`}},true);
@@ -355,7 +476,7 @@ $('yy').onchange=e=>{yr=e.target.value;draw()};$('ss').onchange=draw;
 $('rst').onclick=()=>{yr=serie='';plat.clear();$('q').value='';draw()};
 $('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
 const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),J('rozszerzenia.json').catch(()=>({}))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
+Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),...['rozszerzenia','oceny','top','motywy','motywy-reguly'].map(f=>J(f+'.json').catch(()=>({})))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
 }
 </script>
 </body>

@@ -2,7 +2,7 @@
 """Dodaje, zmienia albo usuwa pozycję w gry.json na podstawie zgłoszenia (issue) utworzonego przez stronę."""
 import json, os, re, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dane, dodatki
+import dane, dodatki, motywy
 
 
 def reply(text, close=False):
@@ -51,11 +51,32 @@ def device(f):
 
 
 def addons(body):
-    """Wiersze: "+ ID ROK|- Nazwa" (zagrany), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz)."""
+    """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
+    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|tytuł|..." (kolejność TOP). Tytuły w ocenach i TOP w postaci dane.norm()."""
+    notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
+    marks = lists = 0
     dlc, done = dane.load('dlc.json', {}), dane.load('rozszerzenia.json', {})
     ids = {x['i'] for g in dlc.values() for x in g['l']}
     on = off = own = 0
+    known = {dane.norm(r['t']) for r in dane.load('gry.json')}
     for l in (body or '').replace('\r', '').split('\n'):
+        o = re.match(r'o (10|[1-9]|-) (.+)$', l.strip())
+        if o:
+            k = dane.norm(o.group(2))
+            if o.group(1) == '-':
+                notes.pop(k, None)
+            elif k in known:
+                notes[k] = int(o.group(1))
+            marks += 1
+            continue
+        o = re.match(r't (all|%s)(?: (.*))?$' % YEAR, l.strip())
+        if o:
+            v = [k for k in dict.fromkeys(dane.norm(x) for x in (o.group(2) or '').split('|')) if k in known][:100]
+            tops.pop(o.group(1), None)
+            if v:
+                tops[o.group(1)] = v
+            lists += 1
+            continue
         m = re.match(r'([+*]) (\S+) (%s|-) (.+)$' % YEAR, l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
         if not m:
             continue
@@ -76,11 +97,27 @@ def addons(body):
         if i in ids:
             done[i] = {} if y == '-' else {'y': y}
             on += 1
-    if not (on or off):
-        return False, 'Nie znalazłem w zgłoszeniu żadnych zmian w rozszerzeniach.'
+    if not (on or off or marks or lists):
+        return False, 'Nie znalazłem w zgłoszeniu żadnych zmian do zapisania.'
     dump('dlc.json', dlc)
     dump('rozszerzenia.json', done)
-    return True, 'Rozszerzenia zapisane. Zaznaczone lub zmienione: %d, odznaczone: %d, dopisane własne: %d.' % (on, off, own)
+    dump('oceny.json', notes)
+    dump('top.json', tops)
+    return True, 'Zapisane. ' + ', '.join(x % n for x, n in (('oceny: %d', marks), ('listy TOP: %d', lists), ('zaznaczone dodatki: %d', on),
+                                                             ('odznaczone dodatki: %d', off), ('dopisane własne: %d', own)) if n) + '.'
+
+
+def renamed(old, new, d):
+    """Po zmianie tytułu ocena i miejsce w TOP przechodzą na nowy, o ile stary nie został na liście."""
+    a, b = dane.norm(old), dane.norm(new)
+    if a == b or any(dane.norm(r['t']) == a for r in d):
+        return
+    notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
+    if a in notes:
+        notes.setdefault(b, notes.pop(a))
+    tops = {y: list(dict.fromkeys(b if k == a else k for k in v)) for y, v in tops.items()}
+    dump('oceny.json', notes)
+    dump('top.json', tops)
 
 
 def save(d):
@@ -92,7 +129,7 @@ def change(f, body=None):
     """Zwraca (czy zmieniono, komunikat)."""
     if f.get('Akcja') == 'urządzenie':
         return device(f)
-    if f.get('Akcja') == 'rozszerzenia':
+    if f.get('Akcja') in ('rozszerzenia', 'zapis'):
         return addons(os.environ.get('ISSUE_BODY', '') if body is None else body)
     d = dane.load('gry.json')
     act, t, p, y = f.get('Akcja', ''), f.get('Tytuł', '')[:200], f.get('Sprzęt', '')[:60], f.get('Rok', '')
@@ -114,7 +151,9 @@ def change(f, body=None):
         d.append({'id': max([r['id'] for r in d] or [0]) + 1, 't': t, 'p': p, 'y': y})
         msg = 'Dodane: **%s** (%s, %s).' % (t, y, p)
     else:
+        before = rec['t']
         rec.update(t=t, p=p, y=y)
+        renamed(before, t, d)
         msg = 'Zmienione: **%s** (%s, %s).' % (t, y, p)
     save(d)
     m = re.match(r'https?://(?:en|pl)\.(?:m\.)?wikipedia\.org/wiki/([^?#\s]+)', link)
@@ -136,6 +175,10 @@ def change(f, body=None):
         dodatki.update([t])
     except Exception as e:
         print('dodatki:', e)
+    try:
+        motywy.update()
+    except Exception as e:
+        print('motywy:', e)
     return True, msg
 
 

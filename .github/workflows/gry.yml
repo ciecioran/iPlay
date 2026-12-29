@@ -5,7 +5,7 @@ on:
     types: [opened, edited, reopened]
   push:
     branches: [main]
-    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py', '.github/scripts/dodatki.py']
+    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py', '.github/scripts/dodatki.py', '.github/scripts/motywy.py', 'motywy-reguly.json']
   schedule:
     - cron: '23 4 2 * *'   # raz w miesiącu: nowe dodatki do gier
   workflow_dispatch:
@@ -54,13 +54,16 @@ jobs:
           python3 .github/scripts/excel.py
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A gry.json info.json nazwy.json gry.xlsx o sprzety.json dlc.json rozszerzenia.json
+          git add -A gry.json info.json nazwy.json gry.xlsx o sprzety.json dlc.json rozszerzenia.json oceny.json top.json motywy.json
           git diff --cached --quiet && exit 0
           git commit -qm "$OPIS"
           git pull --rebase --quiet
           git push --quiet
           EOF
           bash "$RUNNER_TEMP/zapis.sh"
+      - name: Motywy gier
+        if: github.event_name != 'issues'
+        run: python3 .github/scripts/motywy.py ${{ github.event_name == 'push' && '--od-nowa' || '' }} && OPIS="Motywy gier" bash "$RUNNER_TEMP/zapis.sh"
       - name: Dodatki do gier
         if: github.event_name != 'issues'
         run: python3 .github/scripts/dodatki.py && OPIS="Dodatki do gier" bash "$RUNNER_TEMP/zapis.sh"

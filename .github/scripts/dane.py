@@ -193,7 +193,7 @@ def wikidata(qid):
 
 def metacritic(txt):
     """Pole MC z szablonu recenzji, np. "PC: 89/100<br />PS4: 87/100" -> [["PC", 89], ["PS4", 87]]."""
-    m = re.findall(r'\|\s*MC(?:_(\w+))?\s*=(.*?)(?=\n\s*\|\s*[\w ]+=|\n\s*\}\})', txt, re.S)
+    m = re.findall(r'\|\s*MC(?:_([\w-]+))?\s*=(.*?)(?=\n\s*\|\s*[\w ]+=|\n\s*\}\})', txt, re.S)
     if not m:
         return []
     t = '\n'.join((a + ': ' if a else '') + b for a, b in m)
@@ -346,6 +346,10 @@ elif __name__ == '__main__':
             if not (i.get(norm(t), {}).get('c') or i.get(norm(t), {}).get('im')):
                 i.pop(norm(t), None)
         save_info(i)
+    i = load('info.json', {})
+    keep = {norm(t) for t in ts}
+    if set(i) - keep:              # tytuły, których już nie ma na liście
+        save_info({k: v for k, v in i.items() if k in keep})
     i = update(ts)
     v = [i.get(norm(t), {}) for t in ts]
     print('\n%d tytułów: okładki %d, studio %d, Metacritic %d, nic %d' % (

@@ -27,12 +27,14 @@ for i, y in enumerate(ys):
             x.data_type = 's'
     ws.column_dimensions[L(c)].width = 38
     ws.column_dimensions[L(c + 1)].width = 9
+notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
 l = wb.create_sheet('Lista')
-l.append(['Tytuł', 'Sprzęt', 'Kiedy grane', 'Studio', 'Gatunek', 'Rok premiery', 'Metacritic', 'Wikipedia'])
+l.append(['Tytuł', 'Sprzęt', 'Kiedy grane', 'Studio', 'Gatunek', 'Rok premiery', 'Metacritic', 'Moja ocena', 'Wikipedia'])
 for r in sorted(d, key=lambda r: -key(r['y'])):
     i = info.get(dane.norm(r['t']), {})
     l.append([None, r['p'], r['y'], i.get('dev'), i.get('g'), i.get('r'),
-              ', '.join(('%s: %s' % tuple(x)) if x[0] else str(x[1]) for x in i.get('mc', [])) or None, i.get('w')])
+              ', '.join(('%s: %s' % tuple(x)) if x[0] else str(x[1]) for x in i.get('mc', [])) or None,
+              notes.get(dane.norm(r['t'])), i.get('w')])
     c = l.cell(l.max_row, 1, r['t'])
     c.data_type = 's'
 e = wb.create_sheet('Rozszerzenia')
@@ -46,11 +48,20 @@ for r in sorted(d, key=lambda r: dane.norm(r['t'])):
             for c in e[e.max_row][:2]:
                 c.data_type = 's'
     seen.add(g)
+q = wb.create_sheet('TOP')
+q.append(['Lista', 'Miejsce', 'Tytuł'])
+name = {dane.norm(r['t']): r['t'] for r in d}
+for y in sorted(tops, key=lambda y: 9999 if y == 'all' else key(y), reverse=True):
+    for n, k in enumerate((k for k in tops[y] if k in name), 1):
+        q.append(['Wszech czasów' if y == 'all' else y, n, name[k]])
+        q.cell(q.max_row, 3).data_type = 's'
+for i, w in enumerate([18, 10, 50], 1):
+    q.column_dimensions[L(i)].width = w
 for i, w in enumerate([44, 50, 12], 1):
     e.column_dimensions[L(i)].width = w
-for i, w in enumerate([44, 10, 12, 30, 34, 13, 30, 50], 1):
+for i, w in enumerate([44, 10, 12, 30, 34, 13, 30, 12, 50], 1):
     l.column_dimensions[L(i)].width = w
-for s in (ws, l, e):
+for s in (ws, l, e, q):
     for c in s[1]:
         c.font, c.fill = F, H
     s.freeze_panes = 'A2'
