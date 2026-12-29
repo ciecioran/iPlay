@@ -210,7 +210,20 @@ def tidy(i):
         if len(m[0]) > 9 or '=' in m[0]:
             h = re.findall(r'(?<![\w/])(?:%s)(?![\w/])' % SPRZET, m[0], re.I)
             m[0] = h[-1] if h else ''
+    if i.get('mc'):
+        i['mc'] = first(i['mc'])
     return i
+
+
+def first(mc):
+    """Jedna ocena na sprzęt: kolejne przy tym samym sprzęcie to dodatki albo wznowienia."""
+    seen, out = set(), []
+    for p, v in mc:
+        k = {'XSXS': 'XSX', 'XBSX': 'XSX'}.get(re.sub(r'\W', '', p.upper()), re.sub(r'\W', '', p.upper()))
+        if k not in seen:
+            seen.add(k)
+            out.append([p, v])
+    return out
 
 
 def metacritic(txt):
