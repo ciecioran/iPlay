@@ -361,6 +361,9 @@ def update(titles, force=False):
             continue
         if not r and q:
             r = {'brak': date.today().isoformat()}
+        if info.get(k, {}).get('cw'):      # własna okładka zostaje
+            r.update(c=info[k]['c'], cw=1)
+            r.pop('im', None)
         info[k] = tidy(r)
         n += 1
         print('%-48s -> %-40s %s | %s | mc %s | %s' % (t[:48], r.get('n', '—')[:40], r.get('r', ''), r.get('dev', '')[:30],

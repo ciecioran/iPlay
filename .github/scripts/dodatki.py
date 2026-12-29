@@ -11,9 +11,13 @@ import dane
 from dane import get, norm, load
 
 MINOR = re.compile(r'^new quest|\bredmod\b|\bmidi\b|sound\s*track|\bost\b|art\s?book|wallpaper|\bskins?\b|costume|outfit|cosmetic|avatar|season pass|expansion pass|year \d pass|\bpass\b|pre-?order|'
-                   r'bonus|texture|language|voice|weapon|vehicle|emote|\bpoints?\b|coins?\b|credits|currency|deluxe|ultimate|upgrade|'
+                   r'bonus|texture|language|voice|weapon|vehicle|emote|^(?:fc )?points$|coins?\b|credits|currency|deluxe|ultimate|upgrade|'
                    r'digital (?:comic|book|extras|goodies)|\bpacks?\b|\bset\b|bundle|supporter|starter|booster|unlock|editor|\bsdk\b|\bdemo\b|dedicated server|making of|guide', re.I)
-MAJOR = re.compile(r'expansion pack|stuff pack|map pack|mission pack|level pack|campaign|episode|chapter|story|expansion$', re.I)
+MAJOR = re.compile(r'expansion pack|stuff pack|map pack|mission pack|level pack|quest pack|campaign|episode|chapter|\bstory\b|expansion$', re.I)
+# nigdy nie są dodatkiem do grania, nawet gdy nazwa brzmi inaczej
+JUNK = re.compile(r'\bkit\b|\bcharm\b|attach[eé] case|accessory|\bmasks?\b|katana|pistol|commentary|documentary|comic|\be?book\b|compendium|\bart\b|filter|\bstorage\b|'
+                  r'character:|\bskill$|heirlooms|\bgear$|batmobile|3d printer|tourist map|treasure map|\bedition\b|developer tools|immerse|\boffer\b|voucher|\bep\b|\bvo\b|'
+                  r'^creations$|essentials|arsenal$|stash$|\bboost\b|cassock|\bextras$|^stuff packs$|unbeeped|charity|coats of arms|teapot|\bsack$|work in progress|costume|soundtrack', re.I)
 
 
 def gid(title, i):
@@ -32,6 +36,7 @@ def clean(name, game):
             n = n[m.end():]
             break
     n = re.sub(r'^Remastered\s*[-–—:]\s*|\s+DLC$', '', n)
+    n = re.sub(r'^(The Whispered Dreams) Side Quest Pack$', r'\1', n)
     return n.strip(' -–—:') or name
 
 
@@ -93,6 +98,10 @@ def steam(appid):
     return out
 
 
+def minor(x):
+    return not x['i'].startswith('m') and bool(JUNK.search(x['n']) or MINOR.search(x['n']) and not MAJOR.search(x['n']))   # m…: dopisane ręcznie
+
+
 def tidy(L, game):
     """Te same dodatki pod różnie zapisaną nazwą łączy w jeden (zaznaczone zostają)."""
     ticked, out = load('rozszerzenia.json', {}), []
@@ -101,7 +110,7 @@ def tidy(L, game):
         if x.get('r', 2000) < 1980:      # data z 1973 to błąd w Steamie
             x.pop('r')
         x.pop('k', None)
-        if MINOR.search(x['n']) and not MAJOR.search(x['n']):
+        if minor(x):
             x['k'] = 1
         o = next((o for o in out if norm(o['n']) == norm(x['n'])), None)
         if not o:
@@ -146,7 +155,7 @@ def update(titles=None, days=25):
             x = {'i': i, 'n': c}
             if y:
                 x['r'] = y
-            if MINOR.search(c) and not MAJOR.search(c):
+            if minor(x):
                 x['k'] = 1
             L.append(x)
         L.sort(key=lambda x: (x.get('k', 0), x.get('r', 9999), x['n']))

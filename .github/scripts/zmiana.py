@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dodaje, zmienia albo usuwa pozycję w gry.json na podstawie zgłoszenia (issue) utworzonego przez stronę."""
-import json, os, re, sys, urllib.parse, urllib.request
+import base64, hashlib, io, json, os, re, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dane, dodatki, motywy
 
@@ -60,11 +60,38 @@ def device(f):
     return True, 'Dodane urządzenie: **%s** (%s).' % (n, k)
 
 
+def cover(k, data, known):
+    """Własna okładka: zapisuje obraz od nowa jako JPG, więc do repozytorium trafia tylko sam obraz."""
+    from PIL import Image
+    if k not in known:
+        return 0
+    try:
+        raw = base64.b64decode(data, validate=True)
+        im = Image.open(io.BytesIO(raw), formats=['JPEG', 'PNG', 'WEBP'])
+        if max(im.size) > 2000:
+            return 0
+        im = im.convert('RGB')
+        im.thumbnail((330, 480))
+        fn = 'o/%s-%s.jpg' % (re.sub(r'\W+', '-', k)[:60], hashlib.sha1(raw).hexdigest()[:6])
+        os.makedirs(dane.P('o'), exist_ok=True)
+        im.save(dane.P(fn), quality=88, optimize=True)
+    except Exception as e:
+        print('okładka', k, repr(e))
+        return 0
+    info = dane.load('info.json', {})
+    i = info.setdefault(k, {})
+    i.update(c=fn, cw=1)       # cw: własna, pobieranie danych jej nie rusza
+    i.pop('im', None)
+    dane.save_info(info)
+    return 1
+
+
 def addons(body):
     """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
-    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). Tytuły w ocenach i TOP w postaci dane.norm()."""
+    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
+    ROK może być listą po przecinku. "c BASE64 tytuł": własna okładka. Tytuły w ocenach, TOP i okładkach w postaci dane.norm()."""
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
-    marks = lists = 0
+    marks = lists = pics = 0
     dlc, done = dane.load('dlc.json', {}), dane.load('rozszerzenia.json', {})
     ids = {x['i'] for g in dlc.values() for x in g['l']}
     on = off = own = 0
@@ -79,6 +106,10 @@ def addons(body):
                 notes[k] = int(o.group(1))
             marks += 1
             continue
+        o = re.match(r'c ([A-Za-z0-9+/=]{100,64000}) (.+)$', l.strip())
+        if o:
+            pics += cover(dane.norm(o.group(2)), o.group(1), known)
+            continue
         o = re.match(r't (all|%s)(?: (.*))?$' % YEAR, l.strip())
         if o:
             v, seen = [], set()
@@ -92,7 +123,7 @@ def addons(body):
                 tops[o.group(1)] = v
             lists += 1
             continue
-        m = re.match(r'([+*]) (\S+) (%s|-) (.+)$' % YEAR, l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
+        m = re.match(r'([+*]) (\S+) ((?:%s)(?:,(?:%s))*|-) (.+)$' % (YEAR, YEAR), l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
         if not m:
             continue
         op, i, y, name = m.groups()
@@ -110,15 +141,15 @@ def addons(body):
                 own += 1
             i = old['i']
         if i in ids:
-            done[i] = {} if y == '-' else {'y': y}
+            done[i] = {} if y == '-' else {'y': ','.join(dict.fromkeys(y.split(',')))}
             on += 1
-    if not (on or off or marks or lists):
+    if not (on or off or marks or lists or pics):
         return False, 'Nie znalazłem w zgłoszeniu żadnych zmian do zapisania.'
     dump('dlc.json', dlc)
     dump('rozszerzenia.json', done)
     dump('oceny.json', notes)
     dump('top.json', tops)
-    return True, 'Zapisane. ' + ', '.join(x % n for x, n in (('oceny: %d', marks), ('listy TOP: %d', lists), ('zaznaczone dodatki: %d', on),
+    return True, 'Zapisane. ' + ', '.join(x % n for x, n in (('oceny: %d', marks), ('listy TOP: %d', lists), ('okładki: %d', pics), ('zaznaczone dodatki: %d', on),
                                                              ('odznaczone dodatki: %d', off), ('dopisane własne: %d', own)) if n) + '.'
 
 
@@ -167,6 +198,7 @@ def change(f, body=None):
         msg = 'Dodane: **%s** (%s, %s).' % (t, y, p)
     else:
         before = rec['t']
+        own = dane.load('info.json', {}).get(dane.norm(before), {})
         rec.update(t=t, p=p, y=y)
         renamed(before, t, d)
         msg = 'Zmienione: **%s** (%s, %s).' % (t, y, p)
@@ -180,7 +212,13 @@ def change(f, body=None):
     try:
         dane.update([t], force=bool(m))
         dane.covers([dane.norm(t)], 1)
-        i = dane.load('info.json', {}).get(dane.norm(t), {})
+        info = dane.load('info.json', {})
+        i = info.get(dane.norm(t), {})
+        if act == 'zmień' and own.get('cw') and not i.get('cw'):      # własna okładka idzie za nowym tytułem
+            i.update(c=own['c'], cw=1)
+            i.pop('im', None)
+            info[dane.norm(t)] = i
+            dane.save_info(info)
         mc = ', '.join(('%s: %s' % tuple(x)) if x[0] else str(x[1]) for x in i.get('mc', []))
         msg += '\n\nRozpoznana gra: %s · studio: %s · Metacritic: %s · okładka: %s' % (
             i.get('n', 'brak'), i.get('dev', 'brak'), mc or 'brak', 'tak' if i.get('c') or i.get('im') else 'brak')

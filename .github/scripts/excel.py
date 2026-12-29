@@ -44,7 +44,7 @@ for r in sorted(d, key=lambda r: dane.norm(r['t'])):
     g = dodatki.gid(r['t'], info.get(dane.norm(r['t']), {}))
     for x in ([] if g in seen else dlc.get(g, {}).get('l', [])):
         if x['i'] in done:
-            e.append([r['t'], x['n'], done[x['i']].get('y')])
+            e.append([r['t'], x['n'], (done[x['i']].get('y') or '').replace(',', ', ')])
             for c in e[e.max_row][:2]:
                 c.data_type = 's'
     seen.add(g)
