@@ -191,6 +191,28 @@ def wikidata(qid):
     return out
 
 
+# gatunki bez polskiej nazwy w Wikidanych; "" = to nie gatunek
+GATUNKI = {'association football video game': 'piłka nożna', 'horror video game': 'horror', 'fantasy video game': 'fantasy', 'neo-noir video game': 'neo-noir',
+           'Christmas video game': 'gra świąteczna', 'historical video game': 'gra historyczna', 'side-scrolling video game': 'gra przewijana w bok',
+           'puzzle-platformer': 'platformówka logiczna', 'construction and management simulation': 'budowa i zarządzanie',
+           'crossover': '', 'gry komputerowe z postaciami LGBT': '', 'gry wideo powiązane z LGBTI+': ''}
+SPRZET = r'PC|PS ?[1-5]|PSVR2?|PSP|PS|VITA|XSXS|XBSX|XSX|XSS|X/S|XONE|Xbox One|XBOX|XBO|X360|NS2|NS|WII ?U|WII|GBA|GBC|GCN|NGC|GC|SDC|DC|3DS|DS|N64|iOS|Win|MQ2?|Mac|SAT'
+
+
+def tidy(i):
+    """Porządkuje opis gry: polskie gatunki i krótkie etykiety sprzętu przy ocenach."""
+    if i.get('g'):
+        g = [x for x in (GATUNKI.get(x, x) for x in i['g'].split(', ')) if x]
+        i['g'] = ', '.join(dict.fromkeys(g))
+        if not g:
+            i.pop('g')
+    for m in i.get('mc', []):
+        if len(m[0]) > 9 or '=' in m[0]:
+            h = re.findall(r'(?<![\w/])(?:%s)(?![\w/])' % SPRZET, m[0], re.I)
+            m[0] = h[-1] if h else ''
+    return i
+
+
 def metacritic(txt):
     """Pole MC z szablonu recenzji, np. "PC: 89/100<br />PS4: 87/100" -> [["PC", 89], ["PS4", 87]]."""
     m = re.findall(r'\|\s*MC(?:_([\w-]+))?\s*=(.*?)(?=\n\s*\|\s*[\w ]+=|\n\s*\}\})', txt, re.S)
@@ -326,7 +348,7 @@ def update(titles, force=False):
             continue
         if not r and q:
             r = {'brak': date.today().isoformat()}
-        info[k] = r
+        info[k] = tidy(r)
         n += 1
         print('%-48s -> %-40s %s | %s | mc %s | %s' % (t[:48], r.get('n', '—')[:40], r.get('r', ''), r.get('dev', '')[:30],
                                                        r.get('mc', '')[:2] if r.get('mc') else '-', 'okładka' if r.get('im') else 'BEZ OKŁADKI'), flush=True)

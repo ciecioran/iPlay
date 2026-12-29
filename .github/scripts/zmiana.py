@@ -5,18 +5,28 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dane, dodatki, motywy
 
 
-def reply(text, close=False):
-    n, repo = os.environ.get('ISSUE_NUMBER'), os.environ.get('GITHUB_REPOSITORY')
-    print(text)
-    if not n or not os.environ.get('GITHUB_TOKEN'):
-        return
-    def gh(method, path, body):
-        urllib.request.urlopen(urllib.request.Request(
-            'https://api.github.com/repos/%s/%s' % (repo, path), data=json.dumps(body).encode(), method=method,
-            headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json'}), timeout=30).read()
-    gh('POST', 'issues/%s/comments' % n, {'body': text})
-    if close:
-        gh('PATCH', 'issues/%s' % n, {'state': 'closed', 'state_reason': 'completed'})
+REPLIES = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'odpowiedzi.json')
+
+
+def gh(method, path, body=None):
+    with urllib.request.urlopen(urllib.request.Request(
+            'https://api.github.com/repos/%s/%s' % (os.environ['GITHUB_REPOSITORY'], path), data=json.dumps(body).encode() if body else None, method=method,
+            headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json'}), timeout=30) as r:
+        return json.loads(r.read() or 'null')
+
+
+def waiting():
+    """Wszystkie otwarte zgłoszenia właściciela, od najstarszego, żeby żadne nie zginęło przy kilku zapisach naraz."""
+    own = os.environ['GITHUB_REPOSITORY'].split('/')[0]
+    return sorted((x for x in gh('GET', 'issues?state=open&per_page=100&creator=' + own)
+                   if x['title'].startswith('iPlay:') and 'pull_request' not in x and x['user']['login'] == own), key=lambda x: x['number'])
+
+
+def answer():
+    for r in json.load(open(REPLIES, encoding='utf-8')) if os.path.exists(REPLIES) else []:
+        gh('POST', 'issues/%d/comments' % r['n'], {'body': r['msg']})
+        if r['ok']:
+            gh('PATCH', 'issues/%d' % r['n'], {'state': 'closed', 'state_reason': 'completed'})
 
 
 def form(body):
@@ -130,7 +140,7 @@ def change(f, body=None):
     if f.get('Akcja') == 'urządzenie':
         return device(f)
     if f.get('Akcja') in ('rozszerzenia', 'zapis'):
-        return addons(os.environ.get('ISSUE_BODY', '') if body is None else body)
+        return addons(body or '')
     d = dane.load('gry.json')
     act, t, p, y = f.get('Akcja', ''), f.get('Tytuł', '')[:200], f.get('Sprzęt', '')[:60], f.get('Rok', '')
     link = f.get('Link do Wikipedii', '')
@@ -183,5 +193,18 @@ def change(f, body=None):
 
 
 if __name__ == '__main__':
-    ok, msg = change(form(os.environ.get('ISSUE_BODY', '')))
-    reply(msg + ('\n\nStrona odświeży się za ok. minutę.' if ok else ''), close=ok)
+    if '--odpowiedz' in sys.argv:
+        answer()
+    else:
+        out, now = [], int(os.environ.get('ISSUE_NUMBER') or 0)
+        for x in waiting():
+            try:
+                ok, msg = change(form(x['body']), x['body'])
+            except Exception as e:
+                ok, msg = False, 'Nie udało się zapisać tej zmiany (%s).' % type(e).__name__
+                print(repr(e))
+            print('#%d' % x['number'], ok, msg)
+            if ok or x['number'] == now:   # o błędzie w starym zgłoszeniu nie przypominamy przy każdym zapisie
+                out.append({'n': x['number'], 'ok': ok, 'msg': msg + ('\n\nStrona odświeży się za ok. minutę.' if ok else '')})
+        with open(REPLIES, 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False)
