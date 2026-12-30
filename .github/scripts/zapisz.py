@@ -47,11 +47,20 @@ def run(msg):
         return index(n, json.loads(r.stdout)) if r.returncode == 0 else {}
     change = {n: (head(n), index(n, dane.load(n))) for n in FILES if os.path.exists(dane.P(n))}
     change = {n: v for n, v in change.items() if v[0] != v[1]}
+    # reset cofa zmienione okładki, które już są w repozytorium, więc trzeba je odłożyć i przywrócić
+    pics = {}
+    for f in git('diff', '--name-only', '--diff-filter=M', 'HEAD', '--', 'o').stdout.split('\n'):
+        if f:
+            with open(dane.P(f), 'rb') as h:
+                pics[f] = h.read()
     git('config', 'user.name', 'github-actions[bot]')
     git('config', 'user.email', '41898283+github-actions[bot]@users.noreply.github.com')
     for i in range(6):
         git('fetch', '-q', 'origin', 'main')
         git('reset', '-q', '--hard', 'origin/main')   # nowe okładki w o/ nie są śledzone, więc zostają
+        for f, b in pics.items():
+            with open(dane.P(f), 'wb') as h:
+                h.write(b)
         for n, (base, mine) in change.items():
             write(n, merge(base, mine, index(n, dane.load(n, [] if n in ID else {}))))
         if change or not os.path.exists(dane.P('gry.xlsx')):
