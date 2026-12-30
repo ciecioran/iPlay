@@ -3,6 +3,7 @@
 
 Źródła bez kluczy: Wikipedia (EN, potem PL), Wikidata, Steam. Gry już opisane są pomijane.
 metacritic.json: oceny wpisane ręcznie, używane tylko wtedy, gdy źródła ich nie mają.
+okladki.json: tytuł z listy -> adresy okładki, studio i rok premiery znalezione ręcznie.
 nazwy.json: tytuł z listy -> nazwa artykułu/gry do szukania ("" = nie szukaj).
 """
 import difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -333,6 +334,7 @@ def cover(key, urls):
             bg.thumbnail((330, 480))
             fn = 'o/%s.jpg' % (re.sub(r'\W+', '-', key)[:70])
             bg.save(P(fn), quality=80, optimize=True)
+            print('  zapisana', key, im.size, u[:90])
             return fn
         except Exception as e:
             print('  okładka:', u[:90], e)
@@ -457,6 +459,15 @@ elif __name__ == '__main__':
     for k, mc in load('metacritic.json', {}).items():      # wpisane ręcznie, gdy Wikipedia, Wikidane i Steam nie podają liczby
         if k in keep and not i.get(k, {}).get('mc'):
             i.setdefault(k, {})['mc'] = mc
+    for t, x in load('okladki.json', {}).items():      # okładki i dane wskazane ręcznie, gdy źródła nie znają gry
+        k = norm(t)
+        if k in keep:
+            o = i.setdefault(k, {})
+            for f in ('dev', 'r'):
+                if x.get(f) and not o.get(f):
+                    o[f] = x[f]
+            if not o.get('c'):
+                o['im'] = x['im']
     save_info(i)
     v = [i.get(norm(t), {}) for t in ts]
     print('\n%d tytułów: okładki %d, studio %d, Metacritic %d, nic %d' % (
