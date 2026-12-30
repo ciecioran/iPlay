@@ -119,11 +119,23 @@ def entities(ids):
     labels(list(dict.fromkeys(v['id'] for q in ids for p, n in (('P178', 3), ('P136', 4)) for v in claims(ENT[q], p)[:n] if isinstance(v, dict) and 'id' in v)))
 
 
+ROMAN = {'ii': '2', 'iii': '3', 'iv': '4', 'v': '5', 'vi': '6', 'vii': '7', 'viii': '8', 'ix': '9'}
+EDITION = re.compile(r'[\s:,–-]*\b(?:the )?(?:director.?s cut|definitive edition|enhanced edition|complete edition|game of the year edition|goty(?: edition)?|remastered)\s*$', re.I)
+
+
+def plain(s):
+    """Nazwa do porównań: „Planet of Lana II” i „Planet of Lana 2” to ta sama gra."""
+    return ' '.join(ROMAN.get(w, w) for w in norm(re.sub(BARE, '', s)).split())
+
+
 def score(q, names):
-    a = norm(re.sub(BARE, '', q))
+    a = plain(q)
     best = 0
     for n in names:
-        b = norm(re.sub(BARE, '', n))
+        b = plain(n)
+        # numerowana część bez podtytułu po jednej ze stron („Planet of Lana II” i „Planet of Lana 2: Children of the Leaf”)
+        if (':' in q) != (':' in n) and re.search(r' \d+$', plain(q.split(':')[0])) and plain(q.split(':')[0]) == plain(n.split(':')[0]):
+            best = max(best, .95)
         if re.findall(r'\d+', a) != re.findall(r'\d+', b):   # inna część serii
             continue
         best = max(best, difflib.SequenceMatcher(None, a, b).ratio())
@@ -166,6 +178,26 @@ def labels(ids):
             l = e.get('labels', {})
             LABELS[i] = {k: v['value'] for k, v in l.items()}
     return [LABELS.get(i, {}) for i in ids]
+
+
+KON = {'windows': 'PC', 'microsoft windows': 'PC', 'personal computer': 'PC', 'playstation': 'PS', 'playstation 2': 'PS2', 'playstation 3': 'PS3',
+       'playstation 4': 'PS4', 'playstation 5': 'PS5', 'xbox': 'Xbox', 'xbox 360': 'X360', 'xbox one': 'XONE', 'xbox series x': 'XSX', 'xbox series x/s': 'XSX',
+       'xbox series x and series s': 'XSX', 'xbox series x|s': 'XSX', 'nintendo switch': 'NS', 'nintendo switch 2': 'NS2', 'wii': 'Wii', 'wii u': 'WII U', 'ios': 'iOS',
+       'gamecube': 'GC', 'nintendo gamecube': 'GC', 'nintendo 64': 'N64', 'dreamcast': 'DC', 'nintendo ds': 'DS', 'nintendo 3ds': '3DS', 'game boy advance': 'GBA'}
+
+
+def wd_mc(e):
+    """Metacritic z Wikidanych, gdy artykuł nie ma tabeli z ocenami."""
+    q = lambda c, p: [x['datavalue']['value']['id'] for x in c.get('qualifiers', {}).get(p, []) if x.get('datavalue')]
+    cs = []
+    for c in e.get('claims', {}).get('P444', []):
+        v = (c['mainsnak'].get('datavalue') or {}).get('value')
+        m = re.match(r'(\d{1,3})\s*/\s*100$', str(v or ''))
+        if c['rank'] != 'deprecated' and m and 'Q150248' in q(c, 'P447'):
+            cs.append((q(c, 'P400') or [None], int(m.group(1))))
+    ids = [i for p, _ in cs for i in p if i]
+    names = dict(zip(ids, labels(ids)))
+    return first([[KON.get(str(names.get(i, {}).get('en') or names.get(i, {}).get('mul') or '').lower(), '') if i else '', v] for p, v in cs for i in p])[:8]
 
 
 def wikidata(qid):
@@ -232,7 +264,8 @@ def metacritic(txt):
     if not m:
         return []
     t = '\n'.join((a + ': ' if a else '') + b for a, b in m)
-    t = re.sub(r'<ref[^>/]*/>|<ref.*?</ref>|<!--.*?-->', '', t, flags=re.S)
+    t = re.sub(r'<ref\b[^>]*/>', '', t)      # też <ref name="a/b" />
+    t = re.sub(r'<ref.*?</ref>|<!--.*?-->', '', t, flags=re.S)
     t = re.sub(r'\b(?:ubl|unbulleted list|plainlist|collapsible list|title\s*=[^|]*|expand\s*=[^|]*|nobold|small|nowrap)\b', ' ', t, flags=re.I)
     t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
     t = re.sub(r'\{\{\s*(?:abbr|tooltip)\s*\|([^|}]*)[^}]*\}\}', r'\1', t, flags=re.I)
@@ -251,9 +284,14 @@ def metacritic(txt):
 
 def steam(q, appid=None):
     if not appid:
-        r = get('https://store.steampowered.com/api/storesearch/', dict(term=re.sub(BARE, '', q), l='english', cc='US'))
-        for x in r.get('items', []):
-            if norm(x['name']) == norm(re.sub(BARE, '', q)):
+        q = re.sub(BARE, '', q)
+        back = {v: k.upper() for k, v in ROMAN.items()}
+        items = []
+        for term in dict.fromkeys((q, re.sub(r'\b[2-9]\b', lambda m: back[m.group(0)], q))):
+            items += get('https://store.steampowered.com/api/storesearch/', dict(term=term, l='english', cc='US')).get('items', [])
+        items.sort(key=lambda x: norm(x['name']) != norm(q))      # najpierw dokładnie taka nazwa
+        for x in items:
+            if x['name'] and (score(q, [x['name']]) >= .95 or plain(EDITION.sub('', x['name'])) == plain(q)):
                 appid = str(x['id'])
                 break
     if not appid:
@@ -309,6 +347,11 @@ def fetch(title, q, mapped=False):
         if w['qid']:
             out.update(wikidata(w['qid']))
         mc = metacritic(w['txt'])
+        if not mc:
+            s = re.search(r'\|\s*MC\w*\s*=.{0,300}', w['txt'], re.S)
+            if s:
+                print('  nieodczytana ocena:', ' '.join(s.group(0).split()))
+            mc = wd_mc(ENT.get(w['qid'], {}))
         if mc:
             out['mc'] = mc
         imgs.append(w['img'])
@@ -343,15 +386,23 @@ def covers(keys=None, minutes=20):
     print('okładki: zapisane %d z %d' % (sum(1 for k in todo if info[k].get('c')), len(todo)))
 
 
+def stale(x, days=25):
+    """Gra bez okładki albo oceny: raz na miesiąc szukamy jeszcze raz, bo artykuły i recenzje nowych gier przychodzą z czasem."""
+    from datetime import date
+    if x.get('mc') and (x.get('c') or x.get('im')):
+        return False
+    return not x.get('t') or (date.today() - date.fromisoformat(x['t'])).days >= days
+
+
 def update(titles, force=False):
     from datetime import date
     info, names = load('info.json', {}), load('nazwy.json', {})
     n = 0
     if len(titles) > 1:
-        prefetch([names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t)) or 'Pong' for t in titles if norm(t) not in info])
+        prefetch([names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t)) or 'Pong' for t in titles if norm(t) not in info or stale(info[norm(t)])])
     for t in titles:
         k = norm(t)
-        if not force and k in info:
+        if not force and k in info and not stale(info[k]):
             continue
         q = names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t))
         try:
@@ -361,9 +412,16 @@ def update(titles, force=False):
             continue
         if not r and q:
             r = {'brak': date.today().isoformat()}
+        old = info.get(k, {})
+        if not force and old.get('n') and not r.get('n'):      # nic nowego, zostaje to, co było
+            r = dict(old)
         if info.get(k, {}).get('cw'):      # własna okładka zostaje
             r.update(c=info[k]['c'], cw=1)
             r.pop('im', None)
+        if not force and old.get('c') and 'c' not in r:
+            r['c'] = old['c']
+            r.pop('im', None)
+        r['t'] = date.today().isoformat()
         info[k] = tidy(r)
         n += 1
         print('%-48s -> %-40s %s | %s | mc %s | %s' % (t[:48], r.get('n', '—')[:40], r.get('r', ''), r.get('dev', '')[:30],
