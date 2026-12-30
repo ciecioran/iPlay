@@ -390,6 +390,8 @@ def covers(keys=None, minutes=20):
 def stale(x, days=25):
     """Gra bez okładki albo oceny: raz na miesiąc szukamy jeszcze raz, bo artykuły i recenzje nowych gier przychodzą z czasem."""
     from datetime import date
+    if x.get('ponow'):
+        return True
     if x.get('mc') and (x.get('c') or x.get('im')):
         return False
     return not x.get('t') or (date.today() - date.fromisoformat(x['t'])).days >= days
@@ -450,7 +452,8 @@ elif __name__ == '__main__':
     keep = {norm(t) for t in ts}
     if set(i) - keep:              # tytuły, których już nie ma na liście
         save_info({k: v for k, v in i.items() if k in keep})
-    i = update(ts)
+    # najpierw nowe tytuły, potem uzupełnianie braków od najnowszych gier
+    i = update([t for t in ts if norm(t) not in i] + [t for t in reversed(ts) if norm(t) in i])
     for k, mc in load('metacritic.json', {}).items():      # wpisane ręcznie, gdy Wikipedia, Wikidane i Steam nie podają liczby
         if k in keep and not i.get(k, {}).get('mc'):
             i.setdefault(k, {})['mc'] = mc
