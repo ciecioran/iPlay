@@ -80,7 +80,7 @@ h4{margin:0 0 4px;font-size:16px}
 .a svg{grid-row:1/5;width:56px;height:56px}.a strong{font:400 27px/1 var(--px)}.a p{margin:0;color:var(--mute);font-size:15px;line-height:1.35}
 .a.lock{background:none;box-shadow:inset 0 0 0 1px var(--line)}.a small{font-size:14px;color:var(--ink)}.a:hover strong{text-decoration:underline}
 .m{height:10px;border-radius:3px;background:#3a2c61;overflow:hidden;margin:4px 0}.m i{display:block;height:100%;background:var(--hot)}
-.rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:34px 40px}.rk h2{margin:0 0 10px}
+.rk{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:34px 40px}.rk h2{margin:0 0 10px}
 .b{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px;width:100%;border:0;background:none;padding:7px 0;text-align:left;align-items:baseline;min-height:44px}
 .b>:first-child{font:800 17px/1 Rubik,sans-serif;color:var(--mute)}.b:nth-of-type(1)>:first-child{color:var(--hot)}.b .v{font-weight:600;font-variant-numeric:tabular-nums}.b .m{grid-column:2/4;margin:2px 0 0}.b .m i{background:var(--c,#8d7cc0)}.b:hover .t{text-decoration:underline}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 30px}.kp div{background:var(--card);border-radius:12px;padding:14px 16px}.kp b{display:block;font:800 36px/1.1 Rubik,sans-serif}.kp span{color:var(--mute);font-size:15px;line-height:1.3;display:block}
@@ -105,6 +105,9 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .steps{margin:0;padding-left:22px;line-height:1.5}.steps li{margin-bottom:8px}.steps a{color:var(--hot)}.lnk{border:0;background:none;padding:12px 0;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-left:18px}
 .hint{margin:14px 0 0;color:var(--mute);font-size:14px}#dd .xg{margin-top:18px;padding:12px 14px 4px}
 .lead{color:var(--mute);margin:-4px 0 22px;max-width:65ch}
+.b.gr .t{display:flex;gap:10px;align-items:baseline;min-width:0;overflow:hidden;white-space:nowrap}.b.gr small{color:var(--mute);font-size:14px;font-weight:400;overflow:hidden;text-overflow:ellipsis;min-width:0}.ch{display:inline-block;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:9px}.gr[aria-expanded=true] .ch{transform:translateY(1px) rotate(225deg)}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 10px;padding:12px 0 18px}.eg .tt{font-size:13px;line-height:1.25;margin-top:6px}.eg .nt{font-size:16px;padding:7px}.ec{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 18px}.ec button{border:0;border-radius:8px;background:var(--card);min-height:38px;padding:6px 12px;font-size:15px;text-align:left}.ec button:hover{background:#3b2c63}
+.on_{border-top:1px solid var(--line);padding:22px 0 10px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px}.oh{display:flex;gap:16px;align-items:flex-start}.oh>b{font:400 62px/.85 var(--px);color:var(--hot);min-width:44px}.oh strong{display:block;font-size:22px}.oh span{color:var(--mute);font-size:14px;line-height:1.3;display:block;margin-top:4px}.on_ .eg{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));padding-top:0}.on_ .tt{font-size:14px}
 .tg{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:6px;color:var(--mute);cursor:pointer}.tg input{width:20px;height:20px;accent-color:var(--hot)}
 .xg.c{padding:8px 12px}.xh{width:100%;border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit;grid-template-columns:48px minmax(0,1fr) auto;margin:0}.xg:not(.c) .xh{margin-bottom:8px}.xh:hover strong{text-decoration:underline;text-underline-offset:3px}
 .bd{font:700 16px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.bd.cz{color:var(--ink)}.bd.al{color:var(--hot)}h4 .bd{margin-left:6px}
@@ -117,7 +120,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .wo{margin-top:26px}.wo .ra button{min-height:58px;font-size:20px}.wbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.32);z-index:0}.wf{display:flex;justify-content:center;gap:12px;padding:14px 22px;position:relative;z-index:1}.wf .btn{min-width:min(220px,42vw);min-height:54px}.we{margin:auto;text-align:center}.we h3{font:400 60px/1 var(--px);margin:0 0 12px}
 .cr{display:grid;justify-items:center;gap:14px}.cr canvas{width:min(300px,68vw,46dvh);aspect-ratio:3/4;border-radius:12px;cursor:grab;touch-action:none;background:#000}.cr label{width:min(300px,100%);display:grid;gap:6px}.cr input{width:100%;accent-color:var(--hot);min-height:34px}
 footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:500}
-@media(max-width:640px){.wc{grid-template-columns:1fr;gap:16px;margin:0 auto}.wc .cvw{width:130px}.wc h3{font-size:36px}.wh,.wf{padding:10px 14px}#wb{padding:6px 14px 14px}.fam{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}.fam button{flex:none}table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:9px 10px;font-size:21px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.tp li{grid-template-columns:34px 40px 42px minmax(0,1fr) auto;gap:6px;padding-right:2px}.tp .ac button{min-width:29px}.tp button.hd{min-width:28px}.tp li.pd .ps_{font-size:30px}.tp button{min-width:34px}.sv{padding:8px 12px;gap:8px;font-size:14px}.sv .btn{padding:0 12px}.ys{grid-template-columns:1fr 1fr;gap:12px}.ys b{font-size:46px}.ys button>span{padding:36px 10px 10px}.ys em{font-size:14px}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:18px;padding:8px}.two{grid-template-columns:1fr}.two .cv,.two .cvw{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
+@media(max-width:640px){.on_{grid-template-columns:1fr;gap:14px}.oh{align-items:center}.on_ .eg{grid-template-columns:repeat(4,minmax(0,1fr))}.on_ .tt{font-size:13px}.wc{grid-template-columns:1fr;gap:16px;margin:0 auto}.wc .cvw{width:130px}.wc h3{font-size:36px}.wh,.wf{padding:10px 14px}#wb{padding:6px 14px 14px}.fam{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}.fam button{flex:none}table{font-size:14px}th,td{padding:9px 4px}th{font-size:13px}.tabs{gap:4px}.tabs a{padding:9px 10px;font-size:21px}main>div>.wrap{margin-top:0}.kp{grid-template-columns:1fr 1fr}.tp li{grid-template-columns:34px 40px 42px minmax(0,1fr) auto;gap:6px;padding-right:2px}.tp .ac button{min-width:29px}.tp button.hd{min-width:28px}.tp li.pd .ps_{font-size:30px}.tp button{min-width:34px}.sv{padding:8px 12px;gap:8px;font-size:14px}.sv .btn{padding:0 12px}.ys{grid-template-columns:1fr 1fr;gap:12px}.ys b{font-size:46px}.ys button>span{padding:36px 10px 10px}.ys em{font-size:14px}.lvl b{font-size:32px;min-width:60px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tt{font-size:14px}.cv .nt{font-size:18px;padding:8px}.two{grid-template-columns:1fr}.two .cv,.two .cvw{width:160px}.yr{font-size:13px}.yr small{font-size:13px}.acts .hot{padding:0 14px}.bar .cnt{width:100%}.bar select{flex:1 1 40%}.fam button{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,7 +129,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
   <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
   <p class="sub" id="sub">Wczytuję listę…</p>
-  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#osiagniecia">Osiągnięcia</a><a href="#top">TOP</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#osiagniecia">Osiągnięcia</a><a href="#top">TOP</a><a href="#oceny">Oceny</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
 </div></header>
 <main>
 <div id="v_gry"><div class="band"><div class="wrap">  <div class="search"><input id="q" type="search" autocomplete="off" placeholder="Szukaj tytułu" aria-label="Szukaj gry"><button id="clr" aria-label="Wyczyść" hidden>×</button></div><label class="tg"><input type="checkbox" id="qt">Szukaj też po tagach (studio, gatunek, klimat)</label>
@@ -146,6 +149,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
 <div id="v_top" class="band" hidden><div class="wrap"><h2>TOP <small id="tn"></small></h2><div class="fam" id="ty" role="group" aria-label="Który TOP" style="margin-top:0"></div>
   <ol class="tp" id="tl_"></ol><p class="lead" style="font-size:15px;margin-top:-20px">Przycisk „=” ustawia grę ex aequo z tą wyżej.</p><h2 id="th"></h2><div class="search" style="margin-bottom:22px"><input id="tq" type="search" autocomplete="off" placeholder="Szukaj gry do dodania" aria-label="Szukaj gry do dodania"></div><div id="tc"></div></div></div>
 <div id="v_podsumowania" class="band" hidden><div class="wrap"><h2>Podsumowania lat</h2><p class="lead">Każdy rok to osobna animacja z grami, klimatem i muzyką dobranymi do tego, w co wtedy grałeś. Nowy rok odblokowuje się 31 grudnia.</p><div class="ys" id="o_y"></div></div></div>
+<div id="v_oceny" class="band" hidden><div class="wrap" id="o_n"></div></div>
 <div id="v_rankingi" class="band" hidden><div class="wrap rk" id="o_r"></div></div>
 <div id="v_raporty" class="band" hidden><div class="wrap" id="o_p"></div></div>
 </main>
@@ -352,21 +356,43 @@ function ach(){
   $('o_a').innerHTML=`<h2>Osiągnięcia <small>zdobyte ${got} z ${all} trofeów (${Math.round(got/all*100)}%)</small></h2><div class="lg">${[3,2,1,0].map(i=>`<span><span class="sq" style="--c:${TC[i]}"></span>${TIER[i]}: ${A.filter(x=>x.k>i).length} z ${A.length}</span>`).join('')}</div>
   <h2>Najbliżej zdobycia</h2><div class="ach">${near.map(one).join('')}</div>`+[...new Set(ACH.map(x=>x[5]))].map(g=>{const G=A.filter(x=>x.g===g).sort((a,b)=>b.k-a.k||b.q-a.q);return`<h2>${g} <small>${G.reduce((a,x)=>a+x.k,0)} z ${G.length*4}</small></h2><div class="ach">${G.map(one).join('')}</div>`}).join('');
 }
-const bars=(h,rows,mx)=>rows.length?`<section><h2>${h}</h2>${rows.map(([t,v,a,c],i)=>`<button class="b ${c||''}" ${a}><span>${i+1}</span><span class="t">${esc(t)}</span><span class="v">${v}</span><div class="m"><i style="width:${v/(mx||rows[0][1])*100}%"></i></div></button>`).join('')}</section>`:'';
+// ranking: pozycje z tą samą liczbą dzielą miejsce i są zwinięte w jeden wiersz
+const RK={},ropen=new Set,NG=['gra','gry','gier'];
+const bars=(h,rows,mx,nm=NG)=>{if(!rows.length)return'';RK[h]=[h,rows,mx,nm];return`<section data-h="${esc(h)}">${barsIn(...RK[h])}</section>`};
+function barsIn(h,rows,mx,nm){
+  const G=[];rows.forEach((x,i)=>{const g=G.at(-1);g&&g.v===x[1]?g.L.push(x):G.push({v:x[1],p:i+1,L:[x]})});
+  const lim=10,all=ropen.has(h),m=v=>`<div class="m"><i style="width:${v/(mx||rows[0][1])*100}%"></i></div>`;
+  return`<h2>${esc(h)}</h2>`+(all?G:G.slice(0,lim)).map(g=>{const[t0,v,at,c]=g.L[0],n=g.L.length;
+    if(n===1)return`<button class="b ${c||''}" ${at}><span>${g.p}</span><span class="t">${esc(t0)}</span><span class="v">${v}</span>${m(v)}</button>`;
+    const id=h+'|'+v,op=ropen.has(id),gm=at.startsWith('data-n');
+    return`<button class="b gr" data-gr="${esc(id)}" aria-expanded="${op}"><span>${g.p}</span><span class="t">${n} ${pl(n,...nm)}<small>${esc(g.L.map(x=>x[0]).join(', '))}</small></span><span class="v">${v}<i class="ch" aria-hidden="true"></i></span>${m(v)}</button>${op?`<div class="${gm?'eg':'ec'}">${g.L.map(x=>gm?gt(D[+x[2].match(/\d+/)[0]]):`<button ${x[2]}>${esc(x[0])}</button>`).join('')}</div>`:''}`}).join('')
+  +(G.length>lim?`<button class="xm" data-gr="${esc(h)}">${all?'Pokaż mniej':'Pokaż cały ranking'}</button>`:'')}
+const gt=r=>`<button class="g ${r.f}" data-n="${r.n}">${cv(r,1)}<span class="tt">${esc(r.t)}</span></button>`;
+$('o_r').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const k=b.dataset.gr,s=b.closest('section');ropen.has(k)?ropen.delete(k):ropen.add(k);s.innerHTML=barsIn(...RK[s.dataset.h]);s.querySelector(`[data-gr="${CSS.escape(k)}"]`).focus()});
+// oceny: ta sama ocena to to samo miejsce
+let oy='';
+function notes_(){
+  const L=[...new Map(D.filter(r=>my(r)&&(!oy||r.y===oy)).map(r=>[r.k,r])).values()].sort((a,b)=>my(b)-my(a)||a.t.localeCompare(b.t,'pl',{numeric:true})),U=new Set(D.filter(r=>!oy||r.y===oy).map(r=>r.k)).size;
+  const av=L.length?(L.reduce((a,r)=>a+my(r),0)/L.length).toFixed(1).replace('.',','):'';let p=1;
+  $('o_n').innerHTML=`<div class="bar"><h2 style="margin:0 auto 0 0">Oceny <small>${L.length?`ocenione ${L.length} z ${U}, średnia ${av}`:''}</small></h2>${L.length<U?`<button class="btn hot" data-rate>Oceniaj po kolei</button>`:''}<select id="oy" aria-label="Rok"><option value="">Wszystkie lata</option>${[...P].reverse().filter(y=>D.some(r=>r.y===y)).map(y=>`<option value="${esc(y)}" ${y===oy?'selected':''}>${esc(cap(ylab(y)))}</option>`).join('')}</select></div>`
+  +(L.length?[10,9,8,7,6,5,4,3,2,1].map(v=>{const g=L.filter(r=>my(r)===v);if(!g.length)return'';const n=p;p+=g.length;return`<section class="on_"><div class="oh"><b>${n}</b><div><strong>★ ${v}</strong><span>${gier(g.length)}${g.length>1?' ex aequo':''}</span></div></div><div class="eg">${g.map(gt).join('')}</div></section>`}).join('')
+  :`<p class="empty">${oy?'Z tego okresu nie masz jeszcze ocenionej gry.':'Nie masz jeszcze ocenionych gier. Zacznij od „Oceniaj po kolei”, a ranking ułoży się sam.'}</p>`)}
+$('o_n').addEventListener('change',e=>{if(e.target.id==='oy'){oy=e.target.value;notes_();$('oy').focus()}});
+$('o_n').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('rate'in b.dataset)rateAll(D.filter(r=>!oy||r.y===oy));else if(b.dataset.n)card(D[b.dataset.n])});
 const go=t=>`data-go="${esc(t)}"`;
-const best=(L,dir)=>{const m={};L.forEach(r=>{const v=mcOf(r);if(v&&(!m[r.k]||v>m[r.k][1]))m[r.k]=[r.t,v,`data-n="${r.n}"`]});return Object.values(m).sort((a,b)=>dir*(b[1]-a[1])||a[0].localeCompare(b[0],'pl')).slice(0,10)};
+const best=(L,dir)=>{const m={};L.forEach(r=>{const v=mcOf(r);if(v&&(!m[r.k]||v>m[r.k][1]))m[r.k]=[r.t,v,`data-n="${r.n}"`]});return Object.values(m).sort((a,b)=>dir*(b[1]-a[1])||a[0].localeCompare(b[0],'pl'))};
 const mine=L=>Object.values(Object.fromEntries(L.filter(my).map(r=>[r.k,[r.t,my(r),`data-n="${r.n}"`]]))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl'));
-const gap=s=>Object.values(Object.fromEntries(D.filter(r=>my(r)&&mcOf(r)).map(r=>[r.k,[r.t,s*(my(r)*10-mcOf(r)),`data-n="${r.n}"`]]))).filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]).slice(0,10);
+const gap=s=>Object.values(Object.fromEntries(D.filter(r=>my(r)&&mcOf(r)).map(r=>[r.k,[r.t,s*(my(r)*10-mcOf(r)),`data-n="${r.n}"`]]))).filter(x=>x[1]>=10).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl'));
 function rank(){
-  const top=(f,fn)=>cntBy(D,f).filter(x=>x[1].length>1).slice(0,10).map(fn);
+  notes_();const top=(f,fn)=>cntBy(D,f).filter(x=>x[1].length>1).map(fn).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl',{numeric:true}));
   $('o_r').innerHTML=bars('Najczęściej grane',top(r=>r.k,([k,g])=>[g.at(-1).t,g.length,`data-n="${g.at(-1).n}"`]))
-  +bars('Serie',SER.map(([n,re])=>[n,D.filter(r=>re.test(r.t)).length,`data-s="${esc(n)}"`]).sort((a,b)=>b[1]-a[1]).slice(0,10))
-  +bars('Sprzęt',cntBy(D,r=>parts(r.p)).slice(0,10).map(([p,g])=>[pname(p),g.length,`data-p="${esc(p)}"`,famOf(p)]))
-  +bars('Studia',top(devs,([k,g])=>[k,g.length,go(k)]))
-  +bars('Moje najwyższe oceny',mine(D).slice(0,10),10)
+  +bars('Serie',SER.map(([n,re])=>[n,D.filter(r=>re.test(r.t)).length,`data-s="${esc(n)}"`]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pl')),0,['seria','serie','serii'])
+  +bars('Sprzęt',cntBy(D,r=>parts(r.p)).map(([p,g])=>[pname(p),g.length,`data-p="${esc(p)}"`,famOf(p)]),0,['sprzęt','sprzęty','sprzętów'])
+  +bars('Studia',top(devs,([k,g])=>[k,g.length,go(k)]),0,['studio','studia','studiów'])
+  +bars('Moje najwyższe oceny',mine(D),10)
   +bars('Lepsze niż mówi Metacritic',gap(1))+bars('Przereklamowane',gap(-1))
   +bars('Najwyższy Metacritic',best(D,1),100)+bars('Najniższy Metacritic',best(D,-1),100)
-  +bars('Gatunki',top(r=>(r.i.g||'').split(', '),([k,g])=>[k,g.length,go(k)]));
+  +bars('Gatunki',top(r=>(r.i.g||'').split(', '),([k,g])=>[k,g.length,go(k)]),0,['gatunek','gatunki','gatunków']);
 }
 const avg=L=>{const v=L.map(mcOf).filter(Boolean);return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):null};
 function rep(y){
@@ -449,7 +475,9 @@ const wrate=x=>`<p style="margin:8px 0 0;color:var(--mute)">${esc(facts(x.m))}</
 const wset=v=>{const x=W[wi],r=x.m;v=my(r)===v?0:v;(NOTE[r.k]||0)===v?delete PO[r.k]:PO[r.k]=v;keep();pend();wiz();$('wr').focus();if(v)wt=setTimeout(()=>step(1),450)};
 const wopen=(L,i)=>{W=L;wi=Math.max(0,i);pend();$('wz').append($('sv'));$('wz').showModal();wiz();$('wr').focus()};
 $('wb').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)wset(+b.dataset.o)});
-$('ro').onclick=()=>{wm='o';const so=$('ss').value;let L=[...GL].sort((a,b)=>so==='az'?a.t.localeCompare(b.t,'pl',{numeric:true}):so==='mc'?(mcOf(b)||0)-(mcOf(a)||0):(ykey(b.y)-ykey(a.y))*(so==='old'?-1:1)||a.n-b.n).filter((r,i,a)=>a.findIndex(y=>y.k===r.k)===i);const u=L.filter(r=>!my(r));if(u.length)L=u;wopen(L.map(r=>({m:r,t:r.t,r:r.all})),0)};
+$('ro').onclick=()=>rateAll(GL);
+const so_=(a,b)=>{const so=$('ss').value;return so==='az'?a.t.localeCompare(b.t,'pl',{numeric:true}):so==='mc'?(mcOf(b)||0)-(mcOf(a)||0):(ykey(b.y)-ykey(a.y))*(so==='old'?-1:1)||a.n-b.n};
+function rateAll(L){wm='o';L=[...L].sort(so_).filter((r,i,a)=>a.findIndex(y=>y.k===r.k)===i);const u=L.filter(r=>!my(r));if(u.length)L=u;wopen(L.map(r=>({m:r,t:r.t,r:r.all})),0)}
 $('wz').addEventListener('close',()=>{clearTimeout(wt);if(wm==='o'){draw();ach();rank();rep($('ry').value);topDraw();years();pend()}else draw()});
 const step=d=>{if(d>0&&wi>=W.length)return $('wz').close();wi=Math.max(0,wi+d);wiz()};
 $('wo').onclick=()=>{wm='d';let g='';try{g=localStorage.getItem('iplay-krok')}catch(e){}wopen([...WL],WL.findIndex(x=>x.g===g))};
