@@ -277,6 +277,8 @@ const uniq=(L,f)=>new Set(L.map(f)).size;
 const cntBy=(L,f)=>{const m={};L.forEach(r=>[].concat(f(r)).forEach(k=>{if(k)(m[k]??=[]).push(r)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'pl'))};
 const devs=r=>(r.i.dev||'').split(', ').filter(x=>x&&!/^(inc|ltd|llc)\.?$/i.test(x));
 const maxLen=c=>c[0]?c[0][1].length:0,isY=r=>ykey(r.y)>2000;
+const lata=L=>[...new Set(L.filter(isY).map(r=>+r.y))].sort((a,b)=>a-b);
+const zrzedu=a=>{let b=0,c=0;a.forEach((y,i)=>{c=y===a[i-1]+1?c+1:1;b=Math.max(b,c)});return b};
 const HAND=/^(GB|AND|Playdate|ARA)/;
 // nazwa, opis (n = próg), progi, funkcja -> liczba, obrazek 7x7, dział, 1 = bez daty zdobycia
 const ACH=[
@@ -290,17 +292,20 @@ const ACH=[
 ['Koneser',n=>`${poz(n)} z Metacritic 90 lub więcej`,[5,15,30,75],L=>L.filter(r=>mcOf(r)>=90).length,'1010101111111111111110111110011111000000000111110','Kolekcja'],
 ['Twardziel',n=>`${poz(n)} z Metacritic poniżej 60`,[1,5,15,30],L=>L.filter(r=>mcOf(r)&&mcOf(r)<60).length,'0111110111111110010011111111011111001010100101010','Kolekcja'],
 ['Wierny studiu',n=>`${n} pozycji od jednego studia`,[5,10,20,30],L=>maxLen(cntBy(L,devs)),'0011100001110001111101111111111011111101111110111','Kolekcja'],
-['Od A do Z',n=>`Tytuły zaczynające się na ${n} różnych liter`,[10,18,23,26],L=>new Set(L.map(r=>norm(r.t)[0]).filter(c=>/[a-z]/.test(c))).size,'0110000100100011110001001111100100100000100000111','Kolekcja'],
-['Skryba',n=>`Gra o tytule długim na ${n} znaków`,[30,45,55,70],L=>Math.max(0,...L.map(r=>r.t.length)),'1111110100001010110111000011101101110000101111110','Kolekcja'],
 ['Trylogia',n=>`${n} ${pl(n,'seria','serie','serii')}, z których znasz co najmniej 3 części`,[5,20,40,60],L=>SER.filter(x=>uniq(L.filter(r=>x[1].test(r.t)),r=>r.k)>2).length,'0011100001010000111001110111101010111101110000000','Kolekcja'],
 ['Nowe lądy',n=>`Gry ${n} różnych studiów`,[50,120,200,300],L=>cntBy(L,devs).length,'0001000000111000011110001000111111101111100011100','Kolekcja'],
 ['Smakosz',n=>`${n} różnych gatunków`,[20,50,100,150],L=>cntBy(L,r=>(r.i.g||'').split(', ')).length,'1010011101011110101111110111010001101000100100010','Kolekcja'],
-['Ciąg dalszy',n=>`${n} tytułów z numerem części`,[20,50,100,160],L=>uniq(L.filter(r=>/\s(\d{1,2}|II|III|IV|V|VI|VII|VIII|IX|X)\b/.test(r.t)),r=>r.k),'0111100100001000000100001100001000001000001111110','Kolekcja'],
 ['Same nowości',n=>`${n} nowych dla ciebie tytułów w jednym roku`,[15,30,45,60],L=>{const s=new Set,c={};[...L].sort((a,b)=>ykey(a.y)-ykey(b.y)).forEach(r=>{if(!s.has(r.k)){s.add(r.k);if(isY(r))c[r.y]=(c[r.y]||0)+1}});return Math.max(0,...Object.values(c))},'0001000000100010010010100010001110000111000010100','Kolekcja'],
 ['Podróżnik w czasie',n=>`Gry z ${n} różnych lat premiery`,[10,20,32,42],L=>new Set(L.map(r=>r.i.r).filter(Boolean)).size,'1111111010001000101000001000001110001111101111111','Kolekcja'],
 ['Prehistoria',n=>`${gier(n)} sprzed 1996 roku`,[3,8,15,30],L=>uniq(L.filter(r=>r.i.r&&r.i.r<1996),r=>r.k),'0000111000010100001111001100111111001111000100100','Kolekcja'],
 ['Dobry rocznik',n=>`${n} tytułów z tego samego roku premiery`,[10,25,40,55],L=>Math.max(0,...cntBy(L.filter(r=>r.i.r),r=>String(r.i.r)).map(x=>uniq(x[1],r=>r.k))),'0111110011111001111100011100000100000010000011100','Kolekcja'],
 ['Łowca premier',n=>`${n} premier ogranych w jednym roku`,[5,12,20,30],L=>maxLen(cntBy(L.filter(r=>r.i.r&&+r.y===r.i.r),r=>r.y)),'0001000000100011111110111110001110001101100100010','Kolekcja'],
+['Po latach',n=>`Powrót do tej samej gry po ${n} latach`,[3,6,10,15],L=>Math.max(0,...cntBy(L,r=>r.k).map(x=>lata(x[1])).flatMap(y=>y.slice(1).map((v,i)=>v-y[i]))),'0111100100001010110011010101100100101000100011100','Kolekcja'],
+['Nałóg',n=>`Ta sama gra przez ${n} ${pl(n,'rok','lata','lat')} z rzędu`,[2,5,12,20],L=>Math.max(0,...cntBy(L,r=>r.k).map(x=>zrzedu(lata(x[1])))),'1001001010101000111001111111001110001010101001001','Kolekcja'],
+['Cała saga',n=>`${n} różnych części jednej serii`,[6,12,18,25],L=>Math.max(0,...SER.map(x=>uniq(L.filter(r=>x[1].test(r.t)),r=>r.k))),'1110000111000000111000011100000011100001111111111','Kolekcja'],
+['Seria na raz',n=>`${n} ${pl(n,'część','części','części')} jednej serii w jednym roku`,[3,5,7,10],L=>Math.max(0,...SER.flatMap(x=>cntBy(L.filter(r=>isY(r)&&x[1].test(r.t)),r=>r.y).map(y=>uniq(y[1],r=>r.k)))),'1010100101010010101001010101101011110101011111111','Kolekcja'],
+['Wierny fan',n=>`${n} ${pl(n,'seria','serie','serii')}, do których wracasz w co najmniej 4 różnych latach`.replace(/^1 seria, do których/,'1 seria, do której'),[3,8,15,25],L=>SER.filter(x=>lata(L.filter(r=>x[1].test(r.t))).length>3).length,'0100010111111111111111111111011111000111000001000','Kolekcja'],
+['Gorące hity',n=>`${gier(n)} z Metacritic 85 lub więcej ${pl(n,'ograna','ograne','ogranych')} w roku premiery`,[5,20,40,70],L=>uniq(L.filter(r=>r.i.r&&+r.y===r.i.r&&mcOf(r)>=85),r=>r.k),'0001000001100000111000111101011011111000110111110','Kolekcja'],
 ['Sprzętowiec',n=>`Gry na ${n} różnych sprzętach`,[5,10,15,20],L=>cntBy(L,r=>parts(r.p)).length,'1111111100000110000011000001111111100111000111110','Sprzęt'],
 ['Kieszonkowiec',n=>`${gier(n)} na telefonie i konsolach przenośnych`,[5,15,30,60],L=>L.filter(r=>parts(r.p).some(p=>HAND.test(p))).length,'0111110010001001000100111110010101001110100111110','Sprzęt'],
 ['Dziecko Pegasusa',n=>`${gier(n)} na Pegasusie`,[1,3,6,12],L=>L.filter(r=>r.p==='PGS').length,'0000000011111011111111010101111111101111100000000','Sprzęt'],
