@@ -233,6 +233,7 @@
 "outriders": {"w": "https://en.wikipedia.org/wiki/Outriders_%28video_game%29", "m": {"zombie": 3}, "s": ["fictional planets"]},
 "park beyond": {"w": "https://en.wikipedia.org/wiki/Park_Beyond", "m": {"strategia": 3}, "s": ["amusement parks"]},
 "planet of lana": {"w": "https://en.wikipedia.org/wiki/Planet_of_Lana", "m": {"kosmos": 6, "retro": 6, "zagadki": 3, "roboty": 3}, "s": ["fictional planets"]},
+"planet of lana 2 children of the leaf": {"w": "https://en.wikipedia.org/wiki/Planet_of_Lana_II", "m": {"kosmos": 3, "retro": 6, "zagadki": 3, "roboty": 3}, "s": ["fictional planets"]},
 "pools": {"w": "https://en.wikipedia.org/wiki/Pools_%28video_game%29", "m": {"horror": 3, "historie": 3}, "s": []},
 "port royale": {"w": "https://en.wikipedia.org/wiki/Port_Royale%3A_Gold%2C_Power_and_Pirates", "m": {"morze": 6, "strategia": 3}, "s": ["the 16th century", "the Caribbean"]},
 "portal": {"w": "https://en.wikipedia.org/wiki/Portal_%28video_game%29", "m": {"retro": 6, "zagadki": 6, "roboty": 3}, "s": ["Michigan", "laboratories"]},
