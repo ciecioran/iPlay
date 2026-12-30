@@ -56,6 +56,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet openpyxl pillow
+      - name: Okładki wskazane ręcznie
+        run: python3 .github/scripts/dane.py --okladki && python3 .github/scripts/zapisz.py "Okładki"
       - name: Dane o grach
         run: python3 .github/scripts/dane.py ${{ github.event_name == 'workflow_dispatch' && '--braki' || '' }} && python3 .github/scripts/zapisz.py "Dane o grach"
       - name: Motywy gier

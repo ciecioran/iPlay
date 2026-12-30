@@ -317,7 +317,7 @@ def steam(q, appid=None):
     return out
 
 
-def cover(key, urls):
+def cover(key, urls, whole=False):
     for u in urls:
         if not u:
             continue
@@ -331,6 +331,11 @@ def cover(key, urls):
             im = im.convert('RGBA')
             bg = Image.new('RGB', im.size, 'white')
             bg.paste(im, mask=im.split()[3])
+            if whole and bg.width > bg.height * 1.15:      # szeroka grafika: cała, na rozmytym tle o proporcjach okładki
+                from PIL import ImageEnhance, ImageFilter, ImageOps
+                full = ImageOps.contain(bg, (330, 480), Image.LANCZOS)
+                bg = ImageEnhance.Brightness(ImageOps.fit(bg, (330, 480)).filter(ImageFilter.GaussianBlur(22))).enhance(.55)
+                bg.paste(full, (0, (480 - full.height) // 2))
             bg.thumbnail((330, 480))
             fn = 'o/%s.jpg' % (re.sub(r'\W+', '-', key)[:70])
             bg.save(P(fn), quality=80, optimize=True)
@@ -374,13 +379,27 @@ def fetch(title, q, mapped=False):
     return out
 
 
+def manual(info, keep):
+    """Okładki i dane wskazane ręcznie w okladki.json, gdy źródła nie znają gry."""
+    for t, x in load('okladki.json', {}).items():
+        k = norm(t)
+        if k in keep:
+            o = info.setdefault(k, {})
+            for f in ('dev', 'r'):
+                if x.get(f) and not o.get(f):
+                    o[f] = x[f]
+            if not o.get('c'):
+                o['im'] = x['im']
+
+
 def covers(keys=None, minutes=20):
     info, end = load('info.json', {}), time.time() + minutes * 60
+    own = {norm(t) for t in load('okladki.json', {})}
     todo = [k for k in info if info[k].get('im') and (keys is None or k in keys)]
     for k in todo:
         if time.time() > end:
             break
-        c = cover(k, info[k]['im'])
+        c = cover(k, info[k]['im'], k in own)
         if c:
             info[k]['c'] = c
             info[k].pop('im')
@@ -441,6 +460,9 @@ def update(titles, force=False):
 
 
 if __name__ == '__main__' and '--okladki' in sys.argv:
+    i = load('info.json', {})
+    manual(i, set(i))
+    save_info(i)
     covers()
 elif __name__ == '__main__':
     ts = list(dict.fromkeys(r['t'] for r in load('gry.json')))
@@ -459,15 +481,7 @@ elif __name__ == '__main__':
     for k, mc in load('metacritic.json', {}).items():      # wpisane ręcznie, gdy Wikipedia, Wikidane i Steam nie podają liczby
         if k in keep and not i.get(k, {}).get('mc'):
             i.setdefault(k, {})['mc'] = mc
-    for t, x in load('okladki.json', {}).items():      # okładki i dane wskazane ręcznie, gdy źródła nie znają gry
-        k = norm(t)
-        if k in keep:
-            o = i.setdefault(k, {})
-            for f in ('dev', 'r'):
-                if x.get(f) and not o.get(f):
-                    o[f] = x[f]
-            if not o.get('c'):
-                o['im'] = x['im']
+    manual(i, keep)
     save_info(i)
     v = [i.get(norm(t), {}) for t in ts]
     print('\n%d tytułów: okładki %d, studio %d, Metacritic %d, nic %d' % (
