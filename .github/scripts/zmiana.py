@@ -88,7 +88,7 @@ def cover(k, data, known):
 
 def addons(body):
     """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
-    "o 1-10|- tytuł" (ocena gry), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
+    "o 1-10|- tytuł" (ocena gry, też połówki: 8.5), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
     ROK może być listą po przecinku. "c BASE64 tytuł": własna okładka. Tytuły w ocenach, TOP i okładkach w postaci dane.norm()."""
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
     marks = lists = pics = 0
@@ -97,13 +97,13 @@ def addons(body):
     on = off = own = 0
     known = {dane.norm(r['t']) for r in dane.load('gry.json')}
     for l in (body or '').replace('\r', '').split('\n'):
-        o = re.match(r'o (10|[1-9]|-) (.+)$', l.strip())
+        o = re.match(r'o (10|[1-9](?:\.5)?|-) (.+)$', l.strip())
         if o:
             k = dane.norm(o.group(2))
             if o.group(1) == '-':
                 notes.pop(k, None)
             elif k in known:
-                notes[k] = int(o.group(1))
+                notes[k] = float(o.group(1)) if '.' in o.group(1) else int(o.group(1))
             marks += 1
             continue
         o = re.match(r'c ([A-Za-z0-9+/=]{100,64000}) (.+)$', l.strip())
