@@ -2,6 +2,7 @@
 """Uzupełnia info.json (okładka, studio, gatunek, rok premiery, Metacritic) dla gier z gry.json.
 
 Źródła bez kluczy: Wikipedia (EN, potem PL), Wikidata, Steam. Gry już opisane są pomijane.
+metacritic.json: oceny wpisane ręcznie, używane tylko wtedy, gdy źródła ich nie mają.
 nazwy.json: tytuł z listy -> nazwa artykułu/gry do szukania ("" = nie szukaj).
 """
 import difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -397,13 +398,16 @@ def stale(x, days=25):
 def update(titles, force=False):
     from datetime import date
     info, names = load('info.json', {}), load('nazwy.json', {})
-    n = 0
+    n, end = 0, time.time() + 25 * 60      # reszta w następnym przebiegu, żeby zapis nie czekał na limity serwisów
     if len(titles) > 1:
         prefetch([names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t)) or 'Pong' for t in titles if norm(t) not in info or stale(info[norm(t)])])
     for t in titles:
         k = norm(t)
         if not force and k in info and not stale(info[k]):
             continue
+        if time.time() > end:
+            print('koniec czasu na', t)
+            break
         q = names.get(t, re.sub(r'\s*\+\s*DLC.*$', '', t))
         try:
             r = fetch(t, q, t in names) if q else {}
@@ -447,6 +451,10 @@ elif __name__ == '__main__':
     if set(i) - keep:              # tytuły, których już nie ma na liście
         save_info({k: v for k, v in i.items() if k in keep})
     i = update(ts)
+    for k, mc in load('metacritic.json', {}).items():      # wpisane ręcznie, gdy Wikipedia, Wikidane i Steam nie podają liczby
+        if k in keep and not i.get(k, {}).get('mc'):
+            i.setdefault(k, {})['mc'] = mc
+    save_info(i)
     v = [i.get(norm(t), {}) for t in ts]
     print('\n%d tytułów: okładki %d, studio %d, Metacritic %d, nic %d' % (
         len(ts), sum('c' in x or 'im' in x for x in v), sum('dev' in x for x in v), sum('mc' in x for x in v), sum('n' not in x for x in v)))

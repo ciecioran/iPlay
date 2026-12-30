@@ -5,7 +5,7 @@ on:
     types: [opened, edited, reopened]
   push:
     branches: [main]
-    paths: ['gry.json', 'nazwy.json', '.github/scripts/dane.py', '.github/scripts/dodatki.py', '.github/scripts/motywy.py', 'motywy-reguly.json']
+    paths: ['gry.json', 'nazwy.json', 'metacritic.json', '.github/scripts/dane.py', '.github/scripts/dodatki.py', '.github/scripts/motywy.py', 'motywy-reguly.json']
   schedule:
     - cron: '23 4 2 * *'   # raz w miesiącu: nowe dodatki do gier
   workflow_dispatch:

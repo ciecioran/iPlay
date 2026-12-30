@@ -1,0 +1,16 @@
+{
+"batman the telltale series": [["PC", 64], ["PS4", 68], ["XONE", 67], ["NS", 72]],
+"battlefield 1": [["PC", 88], ["PS4", 89], ["XONE", 87]],
+"bramble": [["XSX", 83]],
+"fallout 76": [["XONE", 49], ["PC", 52]],
+"forgivve me father 2": [["PC", 83]],
+"hitman": [["PC", 83], ["PS4", 84], ["XONE", 85]],
+"park beyond": [["PC", 66]],
+"planet of lana 2 children of the leaf": [["PC", 79], ["PS5", 83], ["XSXS", 81], ["NS2", 83]],
+"resident evil revelations 2": [["PC", 74], ["PS4", 75], ["XONE", 75], ["NS", 73]],
+"scars above": [["XSX", 69]],
+"the chant": [["PC", 71]],
+"the entropy centre": [["PC", 80]],
+"the last worker": [["PC", 53]],
+"war mongrels": [["PC", 68]]
+}
