@@ -331,7 +331,7 @@ def cover(key, urls, whole=False):
             im = im.convert('RGBA')
             bg = Image.new('RGB', im.size, 'white')
             bg.paste(im, mask=im.split()[3])
-            if whole and bg.width > bg.height * 1.15:      # szeroka grafika: cała, na rozmytym tle o proporcjach okładki
+            if whole and bg.width > bg.height * .9:      # szeroka albo kwadratowa grafika: cała, na rozmytym tle o proporcjach okładki
                 from PIL import ImageEnhance, ImageFilter, ImageOps
                 full = ImageOps.contain(bg, (330, 480), Image.LANCZOS)
                 bg = ImageEnhance.Brightness(ImageOps.fit(bg, (330, 480)).filter(ImageFilter.GaussianBlur(22))).enhance(.55)
