@@ -386,15 +386,15 @@ def manual(info, keep):
         if k in keep:
             o = info.setdefault(k, {})
             for f in ('dev', 'r'):
-                if x.get(f) and not o.get(f):
+                if x.get(f) and (f == 'r' or not o.get(f)):       # rok stąd jest ważniejszy niż ze źródeł
                     o[f] = x[f]
-            if not o.get('c'):
+            if not o.get('c') and x.get('im'):
                 o['im'] = x['im']
 
 
 def covers(keys=None, minutes=20):
     info, end = load('info.json', {}), time.time() + minutes * 60
-    own = {norm(t) for t in load('okladki.json', {})}
+    own = {norm(t) for t, x in load('okladki.json', {}).items() if x.get('im')}
     todo = [k for k in info if info[k].get('im') and (keys is None or k in keys)]
     for k in todo:
         if time.time() > end:

@@ -88,7 +88,7 @@ def cover(k, data, known):
 
 def addons(body):
     """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
-    "x ID Nazwa" (nie planuję grać w dodatek), "x- ID Nazwa" (jednak może zagram), "o 1-10|- tytuł" (ocena gry, też połówki: 8.5), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
+    "x ID Nazwa" (nie planuję grać w dodatek), "x- ID Nazwa" (jednak może zagram), "o 1-10|- tytuł" (ocena gry, też połówki: 8.5), "t all|ROK|wROK tytuł|=tytuł|..." (kolejność TOP: lata grania, z "w" lata wydania, "=" to ex aequo). 
     ROK może być listą po przecinku. "c BASE64 tytuł": własna okładka. Tytuły w ocenach, TOP i okładkach w postaci dane.norm()."""
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
     skip = dane.load('nieplanowane.json', {})
@@ -111,7 +111,7 @@ def addons(body):
         if o:
             pics += cover(dane.norm(o.group(2)), o.group(1), known)
             continue
-        o = re.match(r't (all|%s)(?: (.*))?$' % YEAR, l.strip())
+        o = re.match(r't (all|w(?:19|20)\d\d|%s)(?: (.*))?$' % YEAR, l.strip())
         if o:
             v, seen = [], set()
             for x in (o.group(2) or '').split('|'):      # "=tytuł": ex aequo z poprzednim
