@@ -474,20 +474,22 @@ let xt;$('xq').addEventListener('input',()=>{clearTimeout(xt);xt=setTimeout(()=>
 // okno gry zakrywa stronę, więc pasek zapisu wędruje do okna i z powrotem
 for(const d of[$('dlg'),$('wz')])d.addEventListener('close',()=>{const o=$('dlg').open?$('dlg'):$('wz').open?$('wz'):document.body;o.append($('sv'))});
 $('svx').onclick=e=>{if(e.target.textContent==='Odrzuć'){e.target.textContent='Na pewno odrzucić?';return}PEN={};PK={};PO={};PT={};PC={};keep();ex();draw();ach();rank();rep($('ry').value);topDraw();years();if($('dlg').open)card(shown);if($('wz').open)wiz()};
-const rows=()=>Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim()).concat(Object.entries(PK).map(([i,v])=>`x${v?'':'-'} ${i} ${XN[i]||''}`.trim()),Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()),Object.entries(PC).map(([k,v])=>`c ${v.d.split(',')[1]} ${k}`));
+const rows=short=>Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'}${short?'':' '+(XN[i]||'dodatek')}`:`- ${i} ${short?'':XN[i]||''}`.trim()).concat(Object.entries(PK).map(([i,v])=>`x${v?'':'-'} ${i} ${short?'':XN[i]||''}`.trim()),Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()),Object.entries(PC).map(([k,v])=>`c ${v.d.split(',')[1]} ${k}`));
 const clip=s=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';$('sv').append(a);a.select();let o=false;try{o=document.execCommand('copy')}catch(e){}a.remove();if(!o)navigator.clipboard?.writeText(s).catch(()=>{})};
-$('svb').onclick=async()=>{const L=rows(),pic=Object.keys(PC).length>0,max=KEY||pic?60000:5500,len=l=>KEY||pic?l.length+1:encodeURIComponent(l+'\n').length;
+let PART={};// części już otwarte na GitHubie
+$('svb').onclick=async()=>{const pic=Object.keys(PC).length>0,max=KEY||pic?60000:5500,len=l=>KEY||pic?l.length+1:encodeURIComponent(l+'\n').length;let L=rows();if(L.reduce((a,l)=>a+len(l),0)>max)L=rows(1);
   // zgłoszenie (i jego adres) ma limit długości, więc duże zmiany idą w częściach
   const B=[[]];let n=0;for(const l of L){n+=len(l);if(n>max&&B.at(-1).length){B.push([]);n=len(l)}B.at(-1).push(l)}
   if(KEY){const s=sig();$('svb').disabled=true;let ok=true;for(const b of B)if(!(ok=await issue(`zmiany (${b.length})`,{Akcja:'zapis',Zmiany:b.join('\n')})))break;$('svb').disabled=false;
     if(ok){SENT={s,t:Date.now()};try{localStorage.setItem('iplay-wyslane',JSON.stringify(SENT))}catch(e){}}return}
+  const sg=sig(),k=PART.s===sg?PART.k%B.length:0,b=B[k];PART={s:sg,k:k+1};
   // okładka nie mieści się w adresie strony, więc idzie przez schowek
-  if(pic){clip(B[0].join('\n'));issue(`zmiany (${B[0].length})`,{Akcja:'zapis',Zmiany:'(kliknij pod tą linią i wklej: Ctrl+V)\n'})}else issue(`zmiany (${B[0].length})`,{Akcja:'zapis',Zmiany:B[0].join('\n')});
-  $('svt').textContent=(pic?'Okładka jest w schowku. W zgłoszeniu na GitHubie wklej ją pod podaną linią (Ctrl+V) i zatwierdź.':'Zatwierdź zgłoszenie na GitHubie.')+(B.length>1?` To ${B[0].length} z ${L.length} zmian: po minucie lub dwóch ten pasek pokaże resztę, wtedy zapisz ponownie.`:' Ten pasek zniknie sam, zwykle po minucie lub dwóch.')};
+  if(pic){clip(b.join('\n'));issue(`zmiany (${b.length})`,{Akcja:'zapis',Zmiany:'(kliknij pod tą linią i wklej: Ctrl+V)\n'})}else issue(`zmiany (${b.length})`,{Akcja:'zapis',Zmiany:b.join('\n')});
+  $('svt').textContent=(pic?'Okładka jest w schowku. W zgłoszeniu na GitHubie wklej ją pod podaną linią (Ctrl+V) i zatwierdź.':'Zatwierdź zgłoszenie na GitHubie.')+(B.length>1?k+1<B.length?` To część ${k+1} z ${B.length}. Po zatwierdzeniu wróć tu i kliknij zapis jeszcze raz, żeby wysłać część ${k+2}.`:` To ostatnia część, ${k+1} z ${B.length}.`:' Ten pasek zniknie sam, zwykle po minucie lub dwóch.')};
 
 // ---- przeklikiwanie: jedna gra na całą stronę, wm: 'd' dodatki, 'o' oceny ----
 let WL=[],W=[],wi=0,wm='d',wt;
-function wiz(){const x=W[wi],n=W.length;clearTimeout(wt);$('wn').textContent=x?`${wi+1} z ${n}`:'Koniec';$('wp').style.width=wi/n*100+'%';$('wl').disabled=!wi;$('wr').textContent=x?wi===n-1?'Zakończ →':'Następna →':'Zamknij';
+function wiz(){const x=W[wi],n=W.length;clearTimeout(wt);$('wn').textContent=x?`${wi+1} z ${n}`:'Koniec';$('wp').style.width=(n?wi/n*100:100)+'%';$('wl').disabled=!wi;$('wr').textContent=x?wi===n-1?'Zakończ →':'Następna →':'Zamknij';
   const u=x&&img(x.m);$('wg').style.backgroundImage=u?`url("${u.replace(/["\\\n]/g,'')}")`:'none';
   try{if(wm==='d')localStorage.setItem('iplay-krok',x?x.g:'')}catch(e){}
   $('wb').innerHTML=x?`<div class="wc">${cvu(x.m)}<div><h3>${esc(x.t)}</h3><span style="color:var(--mute)">${esc(x.r.map(r=>`${ylab(r.y)} ${pname(r.p)}`).join(', '))}</span>${wm==='o'?wrate(x):`<section class="xg" data-b data-g="${esc(x.g)}">${xcard(x,1)}</section><p class="hint">Zaznaczony dodatek dostaje od razu lata, w których grałeś w podstawkę. Zagrane i nieplanowane nie wrócą przy następnym przeklikiwaniu. Na klawiaturze: N oznacza resztę jako nieplanowane, strzałki zmieniają grę.</p>`}</div></div>`:`<div class="we"><h3>To już wszystkie</h3><p>${$('sv').hidden?'Nie masz niezapisanych zmian.':'Zapisz zmiany przyciskiem na dole.'}</p></div>`;$('wb').scrollTop=0}
@@ -502,7 +504,7 @@ function rateAll(L){wm='o';L=[...L].sort(so_).filter((r,i,a)=>a.findIndex(y=>y.k
 $('wz').addEventListener('close',()=>{clearTimeout(wt);if(wm==='o'){draw();ach();rank();rep($('ry').value);topDraw();years();pend()}else draw()});
 const step=d=>{if(d>0&&wi>=W.length)return $('wz').close();wi=Math.max(0,wi+d);wiz()};
 $('wo').onclick=()=>{wm='d';let g='';try{g=localStorage.getItem('iplay-krok')}catch(e){}// gry, przy których wszystko jest już zagrane albo nieplanowane, nie wracają
-  const u=WL.filter(x=>left(x).length),L=u.length?u:[...WL],o=X.findIndex(x=>x.g===g);wopen(L,o<0?0:L.findIndex(x=>X.indexOf(x)>=o))};
+  const u=WL.filter(x=>left(x).length),L=u.length||!/[zs]/.test($('xs').value)?u:[...WL],o=X.findIndex(x=>x.g===g);wopen(L,o<0?0:L.findIndex(x=>X.indexOf(x)>=o))};
 $('wl').onclick=()=>step(-1);$('wr').onclick=()=>step(1);
 $('wz').addEventListener('keydown',e=>{if($('cd').open||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.matches('input:not([type=checkbox])'))return;if(e.key==='ArrowRight'&&wi<W.length)step(1);else if(e.key==='ArrowLeft')step(-1);else if(wm==='d'&&/^n$/i.test(e.key)&&W[wi]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&left(W[wi]).length)noneOf($('wb').querySelector('.xg'));else if(wm==='o'&&W[wi]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const k=e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1]??(/^\d$/.test(e.key)?e.key:null);if(k===null)return;if(!e.shiftKey)wset(+k||10);else if(+k)wset(+k+.5)}});
 

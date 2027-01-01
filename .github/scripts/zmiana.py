@@ -132,12 +132,14 @@ def addons(body):
                 skip[o.group(2)] = 1
                 skips += 1
             continue
-        m = re.match(r'([+*]) (\S+) ((?:%s)(?:,(?:%s))*|-) (.+)$' % (YEAR, YEAR), l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
+        m = re.match(r'([+*]) (\S+) ((?:%s)(?:,(?:%s))*|-)(?: (.+))?$' % (YEAR, YEAR), l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
         if not m:
             continue
         op, i, y, name = m.groups()
         if op == '-':
             off += done.pop(i, None) is not None
+            continue
+        if op == '*' and not name:
             continue
         if op == '*':
             g = dlc.setdefault(i[:200], {'l': []})
