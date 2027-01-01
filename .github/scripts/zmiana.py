@@ -88,10 +88,11 @@ def cover(k, data, known):
 
 def addons(body):
     """Wiersze: "+ ID ROK|- Nazwa" (zagrany dodatek), "- ID Nazwa" (odznaczony), "* GRA ROK|- Nazwa" (dopisz własny i zaznacz),
-    "o 1-10|- tytuł" (ocena gry, też połówki: 8.5), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
+    "x ID Nazwa" (nie planuję grać w dodatek), "x- ID Nazwa" (jednak może zagram), "o 1-10|- tytuł" (ocena gry, też połówki: 8.5), "t all|ROK tytuł|=tytuł|..." (kolejność TOP, "=" to ex aequo). 
     ROK może być listą po przecinku. "c BASE64 tytuł": własna okładka. Tytuły w ocenach, TOP i okładkach w postaci dane.norm()."""
     notes, tops = dane.load('oceny.json', {}), dane.load('top.json', {})
-    marks = lists = pics = 0
+    skip = dane.load('nieplanowane.json', {})
+    marks = lists = pics = skips = 0
     dlc, done = dane.load('dlc.json', {}), dane.load('rozszerzenia.json', {})
     ids = {x['i'] for g in dlc.values() for x in g['l']}
     on = off = own = 0
@@ -123,6 +124,14 @@ def addons(body):
                 tops[o.group(1)] = v
             lists += 1
             continue
+        o = re.match(r'x(-?) (\S+)(?: .*)?$', l.strip())
+        if o:
+            if o.group(1):
+                skips += skip.pop(o.group(2), None) is not None
+            elif o.group(2) in ids:
+                skip[o.group(2)] = 1
+                skips += 1
+            continue
         m = re.match(r'([+*]) (\S+) ((?:%s)(?:,(?:%s))*|-) (.+)$' % (YEAR, YEAR), l.strip()) or re.match(r'(-) (\S+)()()(?: .*)?$', l.strip())
         if not m:
             continue
@@ -142,15 +151,17 @@ def addons(body):
             i = old['i']
         if i in ids:
             done[i] = {} if y == '-' else {'y': ','.join(dict.fromkeys(y.split(',')))}
+            skip.pop(i, None)
             on += 1
-    if not (on or off or marks or lists or pics):
+    if not (on or off or marks or lists or pics or skips):
         return False, 'Nie znalazłem w zgłoszeniu żadnych zmian do zapisania.'
     dump('dlc.json', dlc)
     dump('rozszerzenia.json', done)
+    dump('nieplanowane.json', skip)
     dump('oceny.json', notes)
     dump('top.json', tops)
     return True, 'Zapisane. ' + ', '.join(x % n for x, n in (('oceny: %d', marks), ('listy TOP: %d', lists), ('okładki: %d', pics), ('zaznaczone dodatki: %d', on),
-                                                             ('odznaczone dodatki: %d', off), ('dopisane własne: %d', own)) if n) + '.'
+                                                             ('odznaczone dodatki: %d', off), ('dopisane własne: %d', own), ('nieplanowane dodatki: %d', skips)) if n) + '.'
 
 
 def renamed(old, new, d):

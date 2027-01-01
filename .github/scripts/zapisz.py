@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dane
 
 ID = {'gry.json': 'id', 'sprzety.json': 'k'}
-FILES = ['gry.json', 'sprzety.json', 'info.json', 'nazwy.json', 'dlc.json', 'rozszerzenia.json', 'oceny.json', 'top.json', 'motywy.json']
+FILES = ['gry.json', 'sprzety.json', 'info.json', 'nazwy.json', 'dlc.json', 'rozszerzenia.json', 'nieplanowane.json', 'oceny.json', 'top.json', 'motywy.json']
 
 
 def git(*a, check=True):

@@ -20,6 +20,14 @@ JUNK = re.compile(r'\bkit\b|\bcharm\b|attach[eé] case|accessory|\bmasks?\b|kata
                   r'^creations$|essentials|arsenal$|stash$|\bboost\b|cassock|\bextras$|^stuff packs$|unbeeped|charity|coats of arms|teapot|\bsack$|work in progress|costume|soundtrack', re.I)
 
 
+# rok premiery, gdy Wikidane go nie mają, a Steam nie sprzedaje dodatku osobno; ma pierwszeństwo przed źródłami
+ROK = {'Q110160594': 2010, 'Q110160601': 2010, 'Q136817710': 2025, 'Q17489402': 2014, 'Q137775422': 2013, 'Q126870688': 2009,
+       'Q26658655': 2016, 'Q26658739': 2016, 'Q26658514': 2016, 'Q123698932': 2023, 'm5': 2009, 'Q127156379': 2011, 'Q28759740': 2010,
+       'Q110160974': 2010, 'Q65040551': 2018, 'Q96604631': 2010, 'Q27627847': 2001, 'Q63165006': 2018, 'm6': 2021, 'm14': 2002,
+       'Q121889156': 2010, 'Q135920989': 2021, 'Q64577202': 2014}
+WERSJA = 2      # po zmianie sposobu czytania danych wszystkie listy pobierają się od nowa
+
+
 def gid(title, i):
     """Wspólny identyfikator gry: różne wydania tej samej gry (np. Fallout 4 i Fallout 4 GOTY) mają jedną listę dodatków."""
     if i.get('w'):
@@ -87,8 +95,8 @@ def steam(appid):
         y = None
         if isinstance(rd, dict):
             s = rd.get('steam') or rd.get('date')
-            if isinstance(s, (int, float)) and s > 0:
-                y = time.gmtime(s).tm_year
+            if re.fullmatch(r'\d{8,11}', str(s or '')):      # czas uniksowy, zwykle jako tekst
+                y = time.gmtime(int(s)).tm_year
             else:
                 m = re.search(r'(?:19|20)\d\d', str(s or ''))
                 y = int(m.group(0)) if m else None
@@ -104,7 +112,7 @@ def minor(x):
 
 def tidy(L, game):
     """Te same dodatki pod różnie zapisaną nazwą łączy w jeden (zaznaczone zostają)."""
-    ticked, out = load('rozszerzenia.json', {}), []
+    ticked, out = {**load('rozszerzenia.json', {}), **load('nieplanowane.json', {})}, []
     for x in L:
         x = dict(x, n=clean(x['n'], game))
         if x.get('r', 2000) < 1980:      # data z 1973 to błąd w Steamie
@@ -132,11 +140,12 @@ def update(titles=None, days=25):
         if (titles is None or r['t'] in titles) and (i.get('w') or i.get('steam')):
             games.setdefault(gid(r['t'], i), dict(name=i.get('n') or r['t'], w=i.get('w'), steam=i.get('steam')))
             games[gid(r['t'], i)]['steam'] = games[gid(r['t'], i)]['steam'] or i.get('steam')
-    todo = {k: g for k, g in games.items() if k not in d or not d[k].get('t') or (date.today() - date.fromisoformat(d[k]['t'])).days >= days}
+    todo = {k: g for k, g in games.items() if k not in d or d[k].get('v') != WERSJA or not d[k].get('t') or (date.today() - date.fromisoformat(d[k]['t'])).days >= days}
     q = qids([g['w'] for g in todo.values() if g['w']])
     wd = wikidata(sorted(set(q.values()))) if q else {}
     for n, (k, g) in enumerate(todo.items(), 1):
         found = wd.get(q.get(g['w']), [])
+        sure = {i for i, _, y in found if y}      # rok z Wikidanych jest pewniejszy niż data wejścia na Steama
         ok = True
         if g['steam']:
             try:
@@ -149,7 +158,7 @@ def update(titles=None, days=25):
             c = clean(name, g['name'])
             old = next((x for x in L if x['i'] == i or norm(x['n']) == norm(c)), None)
             if old:
-                if y and not old.get('r'):
+                if y and (i == old['i'] or old['i'] not in sure):
                     old['r'] = y
                 continue
             x = {'i': i, 'n': c}
@@ -158,10 +167,13 @@ def update(titles=None, days=25):
             if minor(x):
                 x['k'] = 1
             L.append(x)
+        for x in L:
+            if x['i'] in ROK:
+                x['r'] = ROK[x['i']]
         L.sort(key=lambda x: (x.get('k', 0), x.get('r', 9999), x['n']))
         d[k] = {'l': L}
         if ok:
-            d[k]['t'] = date.today().isoformat()
+            d[k].update(t=date.today().isoformat(), v=WERSJA)
         print('%-45s %3d dodatków, %3d drobiazgów  %s' % (k[:45], sum(not x.get('k') for x in L), sum(bool(x.get('k')) for x in L),
                                                         ', '.join(x['n'] for x in L if not x.get('k'))[:110]), flush=True)
         if n % 25 == 0:
