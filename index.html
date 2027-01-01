@@ -111,7 +111,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .tg{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:6px;color:var(--mute);cursor:pointer}.tg input{width:20px;height:20px;accent-color:var(--hot)}
 .xg.c{padding:8px 12px}.xh{width:100%;border:0;background:none;color:inherit;text-align:left;padding:0;font:inherit;grid-template-columns:48px minmax(0,1fr) auto;margin:0}.xg:not(.c) .xh{margin-bottom:8px}.xh:hover strong{text-decoration:underline;text-underline-offset:3px}
 .bd{font:700 16px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.bd.cz{color:var(--ink)}.bd.al{color:var(--hot)}h4 .bd{margin-left:6px}
-.dl .yy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:0 0 8px 32px;align-items:center}.yc{display:inline-flex;align-items:center;background:#3b2c63;border-radius:8px;padding-left:10px;font-size:15px}.yc button{border:0;background:none;min-width:34px;min-height:36px;font-size:17px;color:var(--mute)}.yc button:hover{color:var(--ink)}.dl .yy select{min-height:36px;width:auto}
+.np{border:1px solid var(--line);background:none;color:var(--mute);border-radius:8px;min-height:38px;padding:0 10px;font-size:14px;white-space:nowrap}.np:hover{color:var(--ink);border-color:var(--hot)}.dl.sk label{color:var(--mute);text-decoration:line-through}.dl.sk .np{background:#3b2c63;color:var(--ink)}.dl .yy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:0 0 8px 32px;align-items:center}.yc{display:inline-flex;align-items:center;background:#3b2c63;border-radius:8px;padding-left:10px;font-size:15px}.yc button{border:0;background:none;min-width:34px;min-height:36px;font-size:17px;color:var(--mute)}.yc button:hover{color:var(--ink)}.dl .yy select{min-height:36px;width:auto}
 .cvw{align-self:start}button.cv.no{border:2px dashed #ffffff66;padding:0;width:100%;cursor:pointer;text-align:left}button.cv.no:hover{border-color:var(--hot)}.up{position:absolute;inset:14px 14px auto;font:600 16px/1.3 Rubik,sans-serif}.cvw .xm{font-size:14px}
 #wz{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0;overflow:hidden}#wz[open]{display:flex;flex-direction:column}#wz .sv{position:static}
 .wh{display:flex;align-items:center;gap:16px;padding:14px 22px;position:relative;z-index:1}.wh b{white-space:nowrap}.wh div{flex:1;height:10px;border-radius:5px;background:#3a2c61;overflow:hidden}.wh i{display:block;height:100%;background:var(--hot)}
@@ -144,7 +144,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
   <div id="out"></div>
 </div></div></div>
 <div id="v_osiagniecia" class="band" hidden><div class="wrap" id="o_a"></div></div>
-<div id="v_rozszerzenia" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">Rozszerzenia <small id="xc"></small></h2><button class="btn hot" id="wo">Przeklikaj po kolei</button><select id="xs" aria-label="Które gry"><option value="d">Gry z dodatkami</option><option value="z">Tylko z zagranymi dodatkami</option><option value="b">Gry bez znalezionych dodatków</option></select></div>
+<div id="v_rozszerzenia" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">Rozszerzenia <small id="xc"></small></h2><button class="btn hot" id="wo">Przeklikaj po kolei</button><select id="xs" aria-label="Które gry"><option value="d">Gry z dodatkami</option><option value="n">Jeszcze do oznaczenia</option><option value="z">Tylko z zagranymi dodatkami</option><option value="s">Z nieplanowanymi dodatkami</option><option value="b">Gry bez znalezionych dodatków</option></select></div>
   <div class="search" style="margin-bottom:22px"><input id="xq" type="search" autocomplete="off" placeholder="Szukaj gry albo dodatku" aria-label="Szukaj gry albo dodatku"></div><div class="exl" id="o_x"></div></div></div>
 <div id="v_top" class="band" hidden><div class="wrap"><h2>TOP <small id="tn"></small></h2><div class="fam" id="ty" role="group" aria-label="Który TOP" style="margin-top:0"></div>
   <ol class="tp" id="tl_"></ol><p class="lead" style="font-size:15px;margin-top:-20px">Przycisk „=” ustawia grę ex aequo z tą wyżej.</p><h2 id="th"></h2><div class="search" style="margin-bottom:22px"><input id="tq" type="search" autocomplete="off" placeholder="Szukaj gry do dodania" aria-label="Szukaj gry do dodania"></div><div id="tc"></div></div></div>
@@ -204,7 +204,7 @@ const hitK=(key,tok,w)=>key.includes(' '+w)||(w.length>2&&key.includes(w))||(w.l
 const words=()=>norm($('q').value).split(' ').filter(Boolean);
 const ok=(r,w,noY)=>(!plat.size||parts(r.p).some(p=>plat.has(p)))&&(noY||!yr||r.y===yr)&&(!serie||SER.find(x=>x[0]===serie)[1].test(r.t))&&w.every(x=>hitW(r,x,$('qt').checked));
 
-function init(d,info,dev,dlc,done,notes,tops,mot,rules){
+function init(d,info,dev,dlc,done,notes,tops,mot,rules,skip){
   NOTE=notes;TOPS=tops;MOT=mot;for(const k in rules)rules[k]=new RegExp(rules[k]);
   try{PO=JSON.parse(localStorage.getItem('iplay-oceny')||'{}');PT=JSON.parse(localStorage.getItem('iplay-top')||'{}');PC=JSON.parse(localStorage.getItem('iplay-okladki')||'{}')}catch(e){}
   for(const k in PC)if((info[k]?.c||'')!==PC[k].o)delete PC[k];
@@ -221,7 +221,7 @@ function init(d,info,dev,dlc,done,notes,tops,mot,rules){
   DEV.forEach(x=>x.c=D.filter(r=>parts(r.p).includes(x.k)).length);DEV.sort((a,b)=>b.c-a.c);
   $('fam').innerHTML=`<button data-f="">Wszystko<small>${D.length}</small></button>`+DEV.map(x=>`<button data-f="${esc(x.k)}"><span class="sq ${x.f}"></span>${esc(x.n)}<small>${x.c}</small></button>`).join('')+'<button class="new" data-new>+ Dodaj urządzenie</button>';
   $('f_p').innerHTML=DEV.map((x,i)=>`<label><input type="checkbox" id="fp${i}" value="${esc(x.k)}"><span class="sq ${x.f}"></span>${esc(x.n)}</label>`).join('');
-  exInit(dlc,done);
+  exInit(dlc,done,skip);
   $('yy').innerHTML='<option value="">Wszystkie lata</option>'+[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
   $('f_y').innerHTML=[...P].reverse().map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('');
   $('tl').innerHTML=u.map(a=>`<option value="${esc(a[0].t)}">`).join('');
@@ -422,47 +422,57 @@ function route(){const h=[...$('tabs').children].map(a=>a.hash.slice(1)).find(x=
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
 // ---- rozszerzenia: zaznaczenia zbierają się lokalnie i idą jednym zgłoszeniem ----
-let X=[],DONE={},PEN={},XN={},xlim=60;const xopen=new Set;
+let X=[],DONE={},PEN={},SKIP={},PK={},XN={},xlim=60;const xopen=new Set;
 const gidOf=r=>r.i.w?decodeURIComponent(r.i.w.split('/wiki/').pop()).replace(/\s+/g,'_'):r.i.steam?'s'+r.i.steam:r.k.replace(/ /g,'-');
 const same=(a,b)=>(a||'')===(b||'');
-function exInit(dlc,done){DONE=done;try{PEN=JSON.parse(localStorage.getItem('iplay-dlc')||'{}')}catch(e){PEN={}}
+function exInit(dlc,done,skip){DONE=done;SKIP=skip||{};try{PK=JSON.parse(localStorage.getItem('iplay-nieplan')||'{}')}catch(e){PK={}}for(const i in PK)if(!!PK[i]===!!SKIP[i])delete PK[i];try{PEN=JSON.parse(localStorage.getItem('iplay-dlc')||'{}')}catch(e){PEN={}}
   const m={};D.forEach(r=>{const g=gidOf(r);(m[g]??={g,r:[],l:((dlc[g]||{}).l||[]).filter(d=>!d.k&&!(d.r>new Date().getFullYear())||DONE[d.i]||PEN[d.i])}).r.push(r)});
   X=Object.values(m).map(x=>{const r=x.r.find(img)||x.r[0];return{...x,m:r,t:x.r.length>1&&new Set(x.r.map(y=>y.k)).size>1&&r.i.n||r.t}}).sort((a,b)=>a.t.localeCompare(b.t,'pl',{numeric:true}));
   X.forEach(x=>x.l.forEach(d=>XN[d.i]=d.n));
   // zmiany już zapisane na stronie znikają z poczekalni
   for(const[i,p]of Object.entries(PEN)){const g=p.g&&X.find(x=>x.g===p.g),own=g&&g.l.find(d=>norm(d.n)===norm(p.n));if(p.g?own&&DONE[own.i]&&same(DONE[own.i].y,p.y):p.on?DONE[i]&&same(DONE[i].y,p.y):!DONE[i])delete PEN[i]}
   keep()}
-const keep=()=>{try{for(const[k,v]of[['dlc',PEN],['oceny',PO],['top',PT],['okladki',PC]])localStorage.setItem('iplay-'+k,JSON.stringify(v))}catch(e){}};
+const keep=()=>{try{for(const[k,v]of[['dlc',PEN],['nieplan',PK],['oceny',PO],['top',PT],['okladki',PC]])localStorage.setItem('iplay-'+k,JSON.stringify(v))}catch(e){}};
 const st=i=>PEN[i]?(PEN[i].on?PEN[i]:null):DONE[i]||null;
+// nieplanowane: dodatek, w który nie zamierzam grać; zagrany nigdy nie jest nieplanowany
+const sk=i=>!st(i)&&!!(PK[i]??SKIP[i]);
+const plan=(i,v)=>{!!SKIP[i]===v?delete PK[i]:PK[i]=v?1:0;keep()};
+const left=x=>dl(x).filter(d=>!st(d.i)&&!sk(d.i));
+// domyślne lata dodatku: lata grania w podstawkę, bez tych sprzed premiery dodatku
+const sug=(x,d)=>[...new Set(x.r.map(r=>r.y))].filter(y=>!d||!d.r||d.r<=(y==='<2009'?2008:y==='2009-2014'?2014:+y)).sort((a,b)=>ykey(a)-ykey(b)).join(',');
 const yrs=s=>s&&s.y?s.y.split(','):[];
 const dl=x=>[...x.l,...Object.entries(PEN).filter(p=>p[1].g===x.g).map(([i,p])=>({i,n:p.n}))];
 const xOf=r=>X.find(x=>x.g===gidOf(r)),dn=r=>{const x=xOf(r);return x?dl(x).filter(d=>{const s=st(d.i);return s&&(s.y?yrs(s).includes(r.y):r===r.all.at(-1))}).length:0};
 function xcard(x,bare){const L=dl(x),n=L.filter(d=>st(d.i)).length,op=bare||xopen.has(x.g),bd=L.length?`<span class="bd ${n===L.length?'al':n?'cz':''}" aria-label="${n} z ${L.length} zagrane">[${n}/${L.length}]</span>`:'';
-  const row=d=>{const s=st(d.i),Y=yrs(s);return`<div class="dl"><label><input type="checkbox" data-dlc="${esc(d.i)}" ${s?'checked':''}><span>${esc(d.n)}${d.r?` <em>${esc(d.r)}</em>`:''}</span></label>${s?`<div class="yy">${Y.map(y=>`<span class="yc">${esc(ylab(y))}<button data-un="${esc(d.i)}" data-y="${esc(y)}" aria-label="Usuń rok ${esc(ylab(y))}: ${esc(d.n)}">×</button></span>`).join('')}<select data-when="${esc(d.i)}" aria-label="Kiedy grane: ${esc(d.n)}"><option value="">${Y.length?'+ kolejny rok':'Kiedy?'}</option>${[...P].reverse().filter(y=>!Y.includes(y)).map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('')}</select></div>`:''}</div>`};
-  return`${bare?`<h4>Dodatki ${bd}</h4>${L.length?'':'<p class="lead" style="margin:0">Nie znalazłem dodatków do tej gry.</p>'}`:`<button class="xh" data-tog aria-expanded="${op}">${cv(x.m,1)}<strong>${esc(x.t)}</strong>${bd}</button>`}${op?`${L.map(row).join('')}<div><button class="xm" data-own>Dopisz brakujący</button></div>`:''}`}
+  const row=d=>{const s=st(d.i),Y=yrs(s);return`<div class="dl${sk(d.i)?' sk':''}"><label><input type="checkbox" data-dlc="${esc(d.i)}" ${s?'checked':''}><span>${esc(d.n)}${d.r?` <em>${esc(d.r)}</em>`:''}</span></label>${!s?`<button class="np" data-sk="${esc(d.i)}" aria-pressed="${sk(d.i)}" aria-label="Nie planuję grać: ${esc(d.n)}">${sk(d.i)?'Nie planuję ×':'Nie planuję'}</button>`:''}${s?`<div class="yy">${Y.map(y=>`<span class="yc">${esc(ylab(y))}<button data-un="${esc(d.i)}" data-y="${esc(y)}" aria-label="Usuń rok ${esc(ylab(y))}: ${esc(d.n)}">×</button></span>`).join('')}<select data-when="${esc(d.i)}" aria-label="Kiedy grane: ${esc(d.n)}"><option value="">${Y.length?'+ kolejny rok':'Kiedy?'}</option>${[...P].reverse().filter(y=>!Y.includes(y)).map(y=>`<option value="${esc(y)}">${esc(ylab(y))}</option>`).join('')}</select></div>`:''}</div>`};
+  return`${bare?`<h4>Dodatki ${bd}</h4>${L.length?'':'<p class="lead" style="margin:0">Nie znalazłem dodatków do tej gry.</p>'}`:`<button class="xh" data-tog aria-expanded="${op}">${cv(x.m,1)}<strong>${esc(x.t)}</strong>${bd}</button>`}${op?`${L.map(row).join('')}<div>${left(x).length>1?`<button class="xm" data-none>Nie planuję ${n?'pozostałych':'żadnego'}</button>`:''}<button class="xm" data-own>Dopisz brakujący</button></div>`:''}`}
 function ex(){const w=norm($('xq').value).split(' ').filter(Boolean),f=$('xs').value;
-  const L=X.filter(x=>{const l=dl(x),k=' '+norm([x.t,...x.r.map(r=>r.t),...l.map(d=>d.n)].join(' '));return(f==='b'?!l.length:f==='z'?l.some(d=>st(d.i)):l.length)&&w.every(q=>k.includes(' '+q))});
+  const L=X.filter(x=>{const l=dl(x),k=' '+norm([x.t,...x.r.map(r=>r.t),...l.map(d=>d.n)].join(' '));return(f==='b'?!l.length:f==='z'?l.some(d=>st(d.i)):f==='n'?left(x).length:f==='s'?l.some(d=>sk(d.i)):l.length)&&w.every(q=>k.includes(' '+q))});
   WL=L;const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;$('wo').hidden=!L.length;
   $('o_x').innerHTML=L.length?L.slice(0,xlim).map(x=>{if(w.length&&!w.every(q=>(' '+norm([x.t,...x.r.map(r=>r.t)].join(' '))).includes(' '+q)))xopen.add(x.g);return`<section class="xg ${xopen.has(x.g)?'':'c'}" data-g="${esc(x.g)}">${xcard(x)}</section>`}).join('')+(L.length>xlim?`<button class="btn line" data-next>Pokaż kolejne gry (${L.length-xlim})</button>`:''):`<p class="empty">${all.length||f==='b'?'Nic nie pasuje.':'Lista dodatków jeszcze się pobiera. Zajrzyj tu za chwilę.'}</p>`;pend()}
 // wysłane z kluczem zmiany czekają na odświeżenie strony, więc pasek o nie już nie prosi
 let SENT={};try{SENT=JSON.parse(localStorage.getItem('iplay-wyslane')||'{}')}catch(e){}
-const sig=()=>JSON.stringify([PEN,PO,PT,Object.entries(PC).map(([k,v])=>[k,v.d.length])]);
-function pend(){const n=sig()===SENT.s&&Date.now()-SENT.t<6e5?0:[PEN,PO,PT,PC].reduce((a,x)=>a+Object.keys(x).length,0);$('sv').hidden=!n;$('svt').textContent=`${n} ${pl(n,'niezapisana zmiana','niezapisane zmiany','niezapisanych zmian')}`;$('svx').textContent='Odrzuć';document.body.style.paddingBottom=n?'90px':''}
-function put(i,on,y){const old=PEN[i],d=DONE[i];if(old&&old.g){if(on)old.y=y;else delete PEN[i]}else if(on?d&&same(d.y,y):!d)delete PEN[i];else PEN[i]=on?{on:1,y:y||''}:{on:0};keep()}
+const sig=()=>JSON.stringify([PEN,PK,PO,PT,Object.entries(PC).map(([k,v])=>[k,v.d.length])]);
+function pend(){const n=sig()===SENT.s&&Date.now()-SENT.t<6e5?0:[PEN,PK,PO,PT,PC].reduce((a,x)=>a+Object.keys(x).length,0);$('sv').hidden=!n;$('svt').textContent=`${n} ${pl(n,'niezapisana zmiana','niezapisane zmiany','niezapisanych zmian')}`;$('svx').textContent='Odrzuć';document.body.style.paddingBottom=n?'90px':''}
+function put(i,on,y){const old=PEN[i],d=DONE[i];if(on)delete PK[i];if(old&&old.g){if(on)old.y=y;else delete PEN[i]}else if(on?d&&same(d.y,y):!d)delete PEN[i];else PEN[i]=on?{on:1,y:y||''}:{on:0};keep()}
 const redraw=(s,q)=>{const x=X.find(x=>x.g===s.dataset.g);s.innerHTML=xcard(x,'b'in s.dataset);s.classList.toggle('c',!('b'in s.dataset)&&!xopen.has(x.g));if('b'in s.dataset){ex();draw()}ach();const all=X.flatMap(dl);$('xc').textContent=`zagrane ${all.filter(d=>st(d.i)).length}, dostępne ${all.length}`;pend();if(q)s.querySelector(q)?.focus()};
+// „nie planuję żadnego”: przy przeklikiwaniu od razu pokazuje następną grę
+const noneOf=s=>{const x=X.find(x=>x.g===s.dataset.g);left(x).forEach(d=>plan(d.i,true));redraw(s,'[data-own]');if($('wz').open&&wm==='d'){$('wr').focus();clearTimeout(wt);wt=setTimeout(()=>step(1),450)}};
 for(const box of[$('o_x'),$('dd'),$('wb')]){
-box.addEventListener('change',e=>{const t=e.target,s=t.closest('.xg');if(!s)return;if(t.dataset.dlc)put(t.dataset.dlc,t.checked,'');else if(t.dataset.when){if(t.value)put(t.dataset.when,true,[...yrs(st(t.dataset.when)),t.value].sort((a,b)=>ykey(a)-ykey(b)).join(','))}else return;const a=t.dataset.dlc?'dlc':'when';redraw(s,`[data-${a}="${CSS.escape(t.dataset[a])}"]`)});
+box.addEventListener('change',e=>{const t=e.target,s=t.closest('.xg');if(!s)return;if(t.dataset.dlc){const i=t.dataset.dlc,x=X.find(x=>x.g===s.dataset.g);put(i,t.checked,t.checked?DONE[i]?DONE[i].y||'':sug(x,dl(x).find(d=>d.i===i)):'')}else if(t.dataset.when){if(t.value)put(t.dataset.when,true,[...yrs(st(t.dataset.when)),t.value].sort((a,b)=>ykey(a)-ykey(b)).join(','))}else return;const a=t.dataset.dlc?'dlc':'when';redraw(s,`[data-${a}="${CSS.escape(t.dataset[a])}"]`)});
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#o_x,.xg'))return;if('next'in b.dataset){xlim+=60;return ex()}const s=b.closest('.xg'),g=s.dataset.g;
   if('tog'in b.dataset){xopen.has(g)&&b.getAttribute('aria-expanded')==='true'?xopen.delete(g):xopen.add(g);redraw(s,'[data-tog]')}
   else if(b.dataset.un){put(b.dataset.un,true,yrs(st(b.dataset.un)).filter(y=>y!==b.dataset.y).join(','));redraw(s,`[data-when="${CSS.escape(b.dataset.un)}"]`)}
+  else if(b.dataset.sk){plan(b.dataset.sk,!sk(b.dataset.sk));redraw(s,`[data-sk="${CSS.escape(b.dataset.sk)}"]`)}
+  else if('none'in b.dataset)noneOf(s)
   else if('own'in b.dataset){b.parentElement.insertAdjacentHTML('afterend','<form class="xo"><input maxlength="120" required aria-label="Nazwa dodatku" placeholder="Nazwa dodatku"><button class="btn">Dopisz</button></form>');b.hidden=true;s.querySelector('.xo input').focus()}});
-box.addEventListener('submit',e=>{e.preventDefault();const s=e.target.closest('.xg'),n=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!n)return;const x=X.find(x=>x.g===s.dataset.g),old=dl(x).find(d=>norm(d.n)===norm(n));if(old)put(old.i,true,'');else{PEN['nowy-'+Date.now()]={on:1,y:'',g:x.g,n};keep()}redraw(s,'[data-own]')});
+box.addEventListener('submit',e=>{e.preventDefault();const s=e.target.closest('.xg'),n=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!n)return;const x=X.find(x=>x.g===s.dataset.g),old=dl(x).find(d=>norm(d.n)===norm(n));if(old)put(old.i,true,st(old.i)?.y||sug(x,old));else{PEN['nowy-'+Date.now()]={on:1,y:sug(x),g:x.g,n};keep()}redraw(s,'[data-own]')});
 }
 let xt;$('xq').addEventListener('input',()=>{clearTimeout(xt);xt=setTimeout(()=>{xlim=60;ex()},120)});$('xs').onchange=()=>{xlim=60;ex()};
 // okno gry zakrywa stronę, więc pasek zapisu wędruje do okna i z powrotem
 for(const d of[$('dlg'),$('wz')])d.addEventListener('close',()=>{const o=$('dlg').open?$('dlg'):$('wz').open?$('wz'):document.body;o.append($('sv'))});
-$('svx').onclick=e=>{if(e.target.textContent==='Odrzuć'){e.target.textContent='Na pewno odrzucić?';return}PEN={};PO={};PT={};PC={};keep();ex();draw();ach();rank();rep($('ry').value);topDraw();years();if($('dlg').open)card(shown);if($('wz').open)wiz()};
-const rows=()=>Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim()).concat(Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()),Object.entries(PC).map(([k,v])=>`c ${v.d.split(',')[1]} ${k}`));
+$('svx').onclick=e=>{if(e.target.textContent==='Odrzuć'){e.target.textContent='Na pewno odrzucić?';return}PEN={};PK={};PO={};PT={};PC={};keep();ex();draw();ach();rank();rep($('ry').value);topDraw();years();if($('dlg').open)card(shown);if($('wz').open)wiz()};
+const rows=()=>Object.entries(PEN).map(([i,p])=>p.g?`* ${p.g} ${p.y||'-'} ${p.n}`:p.on?`+ ${i} ${p.y||'-'} ${XN[i]||'dodatek'}`:`- ${i} ${XN[i]||''}`.trim()).concat(Object.entries(PK).map(([i,v])=>`x${v?'':'-'} ${i} ${XN[i]||''}`.trim()),Object.entries(PO).map(([k,v])=>`o ${v||'-'} ${k}`),Object.entries(PT).map(([y,v])=>`t ${y} ${v.join('|')}`.trim()),Object.entries(PC).map(([k,v])=>`c ${v.d.split(',')[1]} ${k}`));
 const clip=s=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';$('sv').append(a);a.select();let o=false;try{o=document.execCommand('copy')}catch(e){}a.remove();if(!o)navigator.clipboard?.writeText(s).catch(()=>{})};
 $('svb').onclick=async()=>{const L=rows(),pic=Object.keys(PC).length>0,max=KEY||pic?60000:5500,len=l=>KEY||pic?l.length+1:encodeURIComponent(l+'\n').length;
   // zgłoszenie (i jego adres) ma limit długości, więc duże zmiany idą w częściach
@@ -478,7 +488,7 @@ let WL=[],W=[],wi=0,wm='d',wt;
 function wiz(){const x=W[wi],n=W.length;clearTimeout(wt);$('wn').textContent=x?`${wi+1} z ${n}`:'Koniec';$('wp').style.width=wi/n*100+'%';$('wl').disabled=!wi;$('wr').textContent=x?wi===n-1?'Zakończ →':'Następna →':'Zamknij';
   const u=x&&img(x.m);$('wg').style.backgroundImage=u?`url("${u.replace(/["\\\n]/g,'')}")`:'none';
   try{if(wm==='d')localStorage.setItem('iplay-krok',x?x.g:'')}catch(e){}
-  $('wb').innerHTML=x?`<div class="wc">${cvu(x.m)}<div><h3>${esc(x.t)}</h3><span style="color:var(--mute)">${esc(x.r.map(r=>`${ylab(r.y)} ${pname(r.p)}`).join(', '))}</span>${wm==='o'?wrate(x):`<section class="xg" data-b data-g="${esc(x.g)}">${xcard(x,1)}</section>`}</div></div>`:`<div class="we"><h3>To już wszystkie</h3><p>${$('sv').hidden?'Nie masz niezapisanych zmian.':'Zapisz zmiany przyciskiem na dole.'}</p></div>`;$('wb').scrollTop=0}
+  $('wb').innerHTML=x?`<div class="wc">${cvu(x.m)}<div><h3>${esc(x.t)}</h3><span style="color:var(--mute)">${esc(x.r.map(r=>`${ylab(r.y)} ${pname(r.p)}`).join(', '))}</span>${wm==='o'?wrate(x):`<section class="xg" data-b data-g="${esc(x.g)}">${xcard(x,1)}</section><p class="hint">Zaznaczony dodatek dostaje od razu lata, w których grałeś w podstawkę. Zagrane i nieplanowane nie wrócą przy następnym przeklikiwaniu. Na klawiaturze: N oznacza resztę jako nieplanowane, strzałki zmieniają grę.</p>`}</div></div>`:`<div class="we"><h3>To już wszystkie</h3><p>${$('sv').hidden?'Nie masz niezapisanych zmian.':'Zapisz zmiany przyciskiem na dole.'}</p></div>`;$('wb').scrollTop=0}
 const facts=r=>[r.i.r,r.i.dev,r.i.g].filter(Boolean).join(' · ');
 const wrate=x=>`<p style="margin:8px 0 0;color:var(--mute)">${esc(facts(x.m))}</p><section class="wo"><h4>Moja ocena${my(x.m)?`: ${nf(my(x.m))}/10`:''}</h4><div class="ra">${scale(my(x.m))}</div><p class="hint">Po wybraniu oceny pojawi się następna gra. Na klawiaturze: 1–9, a 0 to dziesiątka; z Shiftem połówki, np. Shift+8 to 8,5. Kliknij tę samą ocenę, żeby ją skasować.</p></section>`;
 const wset=v=>{const x=W[wi],r=x.m;v=my(r)===v?0:v;(NOTE[r.k]||0)===v?delete PO[r.k]:PO[r.k]=v;keep();pend();wiz();$('wr').focus();if(v)wt=setTimeout(()=>step(1),450)};
@@ -489,9 +499,10 @@ const so_=(a,b)=>{const so=$('ss').value;return so==='az'?a.t.localeCompare(b.t,
 function rateAll(L){wm='o';L=[...L].sort(so_).filter((r,i,a)=>a.findIndex(y=>y.k===r.k)===i);const u=L.filter(r=>!my(r));if(u.length)L=u;wopen(L.map(r=>({m:r,t:r.t,r:r.all})),0)}
 $('wz').addEventListener('close',()=>{clearTimeout(wt);if(wm==='o'){draw();ach();rank();rep($('ry').value);topDraw();years();pend()}else draw()});
 const step=d=>{if(d>0&&wi>=W.length)return $('wz').close();wi=Math.max(0,wi+d);wiz()};
-$('wo').onclick=()=>{wm='d';let g='';try{g=localStorage.getItem('iplay-krok')}catch(e){}wopen([...WL],WL.findIndex(x=>x.g===g))};
+$('wo').onclick=()=>{wm='d';let g='';try{g=localStorage.getItem('iplay-krok')}catch(e){}// gry, przy których wszystko jest już zagrane albo nieplanowane, nie wracają
+  const u=WL.filter(x=>left(x).length),L=u.length?u:[...WL],o=X.findIndex(x=>x.g===g);wopen(L,o<0?0:L.findIndex(x=>X.indexOf(x)>=o))};
 $('wl').onclick=()=>step(-1);$('wr').onclick=()=>step(1);
-$('wz').addEventListener('keydown',e=>{if($('cd').open||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.matches('input:not([type=checkbox])'))return;if(e.key==='ArrowRight'&&wi<W.length)step(1);else if(e.key==='ArrowLeft')step(-1);else if(wm==='o'&&W[wi]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const k=e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1]??(/^\d$/.test(e.key)?e.key:null);if(k===null)return;if(!e.shiftKey)wset(+k||10);else if(+k)wset(+k+.5)}});
+$('wz').addEventListener('keydown',e=>{if($('cd').open||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.matches('input:not([type=checkbox])'))return;if(e.key==='ArrowRight'&&wi<W.length)step(1);else if(e.key==='ArrowLeft')step(-1);else if(wm==='d'&&/^n$/i.test(e.key)&&W[wi]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&left(W[wi]).length)noneOf($('wb').querySelector('.xg'));else if(wm==='o'&&W[wi]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const k=e.code.match(/^(?:Digit|Numpad)(\d)$/)?.[1]??(/^\d$/.test(e.key)?e.key:null);if(k===null)return;if(!e.shiftKey)wset(+k||10);else if(+k)wset(+k+.5)}});
 
 // ---- własna okładka: plik z komputera, kadr 3:4 ----
 let ck='',ci=null,cx=0,cy=0,cq=1;const CW=330,CH=440;
@@ -605,7 +616,7 @@ $('yy').onchange=e=>{yr=e.target.value;draw()};$('ss').onchange=draw;
 $('rst').onclick=()=>{yr=serie='';plat.clear();$('q').value='';draw()};
 $('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
 const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),...['rozszerzenia','oceny','top','motywy','motywy-reguly'].map(f=>J(f+'.json').catch(()=>({})))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
+Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),...['rozszerzenia','oceny','top','motywy','motywy-reguly','nieplanowane'].map(f=>J(f+'.json').catch(()=>({})))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
 }
 </script>
 </body>
