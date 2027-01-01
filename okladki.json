@@ -30,5 +30,6 @@
  "Casual Birder": {"im": ["https://play.date/media/games/com.radstronomical.casualbirder/casual_birder_site_art.png"], "dev": "Diego Garcia", "r": 2022},
  "Reflections: Nightingale": {"im": ["https://play.date/media/games/212882/nightingale_Web_Feature-reflections.png"], "dev": "Kodiak Games", "r": 2023},
  "A ghost in the gallery: an art-o-ween tale": {"im": ["https://play.date/media/games/222692/ghostie-catalog-web-feature-bevel.png"], "dev": "Ledbetter Games", "r": 2023},
- "Chance's Luck Escape": {"im": ["https://play.date/media/games/389778/1600x960_Chance.png"], "dev": "Goloso Games, Julia Minamata", "r": 2025}
+ "Chance's Luck Escape": {"im": ["https://play.date/media/games/389778/1600x960_Chance.png"], "dev": "Goloso Games, Julia Minamata", "r": 2025},
+ "RoboCop: Rogue City - Unfinished Business": {"im": ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527760/library_600x900.jpg", "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527760/header.jpg"], "dev": "Teyon", "r": 2025}
 }

@@ -146,7 +146,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
 <div id="v_osiagniecia" class="band" hidden><div class="wrap" id="o_a"></div></div>
 <div id="v_rozszerzenia" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">Rozszerzenia <small id="xc"></small></h2><button class="btn hot" id="wo">Przeklikaj po kolei</button><select id="xs" aria-label="Które gry"><option value="d">Gry z dodatkami</option><option value="n">Jeszcze do oznaczenia</option><option value="z">Tylko z zagranymi dodatkami</option><option value="s">Z nieplanowanymi dodatkami</option><option value="b">Gry bez znalezionych dodatków</option></select></div>
   <div class="search" style="margin-bottom:22px"><input id="xq" type="search" autocomplete="off" placeholder="Szukaj gry albo dodatku" aria-label="Szukaj gry albo dodatku"></div><div class="exl" id="o_x"></div></div></div>
-<div id="v_top" class="band" hidden><div class="wrap"><h2>TOP <small id="tn"></small></h2><div class="fam" id="ty" role="group" aria-label="Który TOP" style="margin-top:0"></div>
+<div id="v_top" class="band" hidden><div class="wrap"><div class="bar"><h2 style="margin:0 auto 0 0">TOP <small id="tn"></small></h2><button class="btn line" id="ta">Ułóż z ocen</button></div><div class="fam" id="ty" role="group" aria-label="Który TOP" style="margin-top:0"></div>
   <ol class="tp" id="tl_"></ol><p class="lead" style="font-size:15px;margin-top:-20px">Przycisk „=” ustawia grę ex aequo z tą wyżej.</p><h2 id="th"></h2><div class="search" style="margin-bottom:22px"><input id="tq" type="search" autocomplete="off" placeholder="Szukaj gry do dodania" aria-label="Szukaj gry do dodania"></div><div id="tc"></div></div></div>
 <div id="v_podsumowania" class="band" hidden><div class="wrap"><h2>Podsumowania lat</h2><p class="lead">Każdy rok to osobna animacja z grami, klimatem i muzyką dobranymi do tego, w co wtedy grałeś. Nowy rok odblokowuje się 31 grudnia.</p><div class="ys" id="o_y"></div></div></div>
 <div id="v_oceny" class="band" hidden><div class="wrap" id="o_n"></div></div>
@@ -530,7 +530,15 @@ places=y=>{let p=0;return topRaw(y).map((x,i)=>x.e?p:p=i+1)},
 // przeniesiona gra traci remis, a upuszczona między remisujące do nich dołącza
 topMove=(L,i,j)=>{const[x]=L.splice(i,1);if(L[i]&&!x.e)L[i].e=false;if(j===null)return L;x.e=!!L[j]?.e;L.splice(j,0,x);return L},recOf=(k,y)=>BY[k].find(r=>r.y===y)||BY[k].find(img)||BY[k].at(-1);
 const setTop=(y,o)=>{const v=o.map((x,i)=>(i&&x.e?'=':'')+x.k);v.join('|')===(TOPS[y]||[]).join('|')?delete PT[y]:PT[y]=v;keep();topDraw();ach();pend();years()};
+// kolejność z ocen: pełne grupy tej samej oceny ex aequo; rok to ok. 10 gier, wszech czasów do 50
+function autoTop(y){const g={};Object.keys(BY).filter(k=>my(BY[k][0])&&(y==='all'||BY[k].some(r=>r.y===y))).forEach(k=>(g[my(BY[k][0])]??=[]).push(k));
+  const o=[],[min,max]=y==='all'?[50,50]:[10,15];
+  for(const v of Object.keys(g).sort((a,b)=>b-a)){if(o.length>=min||o.length>2&&(o.length+g[v].length>max||v<7))break;
+    g[v].sort((a,b)=>BY[b].length-BY[a].length||(mcOf(BY[b].at(-1))||0)-(mcOf(BY[a].at(-1))||0)||a.localeCompare(b)).forEach((k,i)=>o.push({k,e:i>0}))}
+  return o}
+$('ta').onclick=e=>{const b=e.target;if(topRaw(ty).length&&b.dataset.ok!==ty){b.dataset.ok=ty;b.textContent='Zastąpić obecną kolejność?';return}setTop(ty,autoTop(ty))};
 function topDraw(){
+  delete $('ta').dataset.ok;$('ta').textContent='Ułóż z ocen';$('ta').hidden=!autoTop(ty).length;
   const ys=['all',...[...P].reverse().filter(y=>D.some(r=>r.y===y))],L=topOf(ty),R=topRaw(ty),N=places(ty),nm=y=>y==='all'?'Wszech czasów':cap(ylab(y));
   $('ty').innerHTML=ys.map(y=>`<button data-t="${esc(y)}" aria-pressed="${y===ty}">${esc(nm(y))}${topOf(y).length?`<small>${topOf(y).length}</small>`:''}</button>`).join('');
   $('tn').textContent=ty==='all'?'wszech czasów':ylab(ty);

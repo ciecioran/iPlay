@@ -140,6 +140,12 @@ def update(titles=None, days=25):
         if (titles is None or r['t'] in titles) and (i.get('w') or i.get('steam')):
             games.setdefault(gid(r['t'], i), dict(name=i.get('n') or r['t'], w=i.get('w'), steam=i.get('steam')))
             games[gid(r['t'], i)]['steam'] = games[gid(r['t'], i)]['steam'] or i.get('steam')
+    # samodzielna gra z własną pozycją na liście (np. Dishonored: Death of the Outsider) nie jest dodatkiem do innej
+    own = {norm(r['t']) for r in load('gry.json')}
+    alone = lambda n, game: norm(n) in own or norm(game + ' ' + n) in own
+    for k, g in games.items():
+        if k in d:
+            d[k]['l'] = [x for x in d[k]['l'] if x['i'].startswith('m') or not alone(x['n'], g['name'])]
     todo = {k: g for k, g in games.items() if k not in d or d[k].get('v') != WERSJA or not d[k].get('t') or (date.today() - date.fromisoformat(d[k]['t'])).days >= days}
     q = qids([g['w'] for g in todo.values() if g['w']])
     wd = wikidata(sorted(set(q.values()))) if q else {}
@@ -156,6 +162,8 @@ def update(titles=None, days=25):
         L = tidy(d.get(k, {}).get('l', []), g['name'])
         for i, name, y in found:
             c = clean(name, g['name'])
+            if alone(c, g['name']) or alone(name, g['name']):
+                continue
             old = next((x for x in L if x['i'] == i or norm(x['n']) == norm(c)), None)
             if old:
                 if y and (i == old['i'] or old['i'] not in sure):
