@@ -261,7 +261,6 @@
 "road 96": {"w": "https://en.wikipedia.org/wiki/Road_96", "m": {"kryminal": 6, "cyberpunk": 3}, "s": ["1996", "fictional countries"]},
 "robin hood legenda sherwood": {"w": "https://en.wikipedia.org/wiki/Robin_Hood%3A_The_Legend_of_Sherwood", "m": {}, "s": []},
 "robocop rogue city": {"w": "https://en.wikipedia.org/wiki/RoboCop%3A_Rogue_City", "m": {"kryminal": 3, "cyberpunk": 3, "roboty": 3}, "s": ["Detroit"]},
-"robocop rogue city unfinished business": {"w": "https://en.wikipedia.org/wiki/RoboCop%3A_Rogue_City", "m": {"kryminal": 3, "cyberpunk": 3, "roboty": 3}, "s": ["Detroit"]},
 "samorost": {"w": "https://en.wikipedia.org/wiki/Samorost", "m": {"historie": 3}, "s": ["fictional planets"]},
 "sanitarium": {"w": "https://en.wikipedia.org/wiki/Sanitarium_%28video_game%29", "m": {"horror": 6}, "s": ["psychiatric hospitals"]},
 "scars above": {"w": "https://en.wikipedia.org/wiki/Scars_Above", "m": {}, "s": ["fictional planets"]},
