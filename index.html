@@ -18,7 +18,7 @@ header{background:var(--band);color:#fff;padding-bottom:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-h1{font:400 clamp(56px,8vw,84px)/.85 var(--px);margin:0}
+h1{font:400 clamp(56px,8vw,84px)/.85 var(--px);margin:0}#logo{color:inherit;text-decoration:none}
 .sub{margin:0 0 20px;color:#cfc7e2}
 .lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:20px 0 10px}
 .lvl b{grid-row:1/3;font:800 36px/1 Rubik,sans-serif;background:var(--hot);color:#1b1230;padding:10px 14px;min-width:72px;text-align:center;border-radius:6px;box-shadow:inset -4px -4px #d9a400,inset 4px 4px #fff0a8}
@@ -126,7 +126,7 @@ footer{color:var(--mute);font-size:14px}footer a{color:var(--ink);font-weight:50
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><h1>iPlay</h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
+  <div class="top"><h1><a href="#gry" id="logo" aria-label="iPlay, strona główna">iPlay</a></h1><div class="acts"><button class="btn hot" id="add">Dodaj grę</button></div></div>
   <div class="lvl" title="Każda pozycja na liście to 10 XP, a każde 100 XP to nowy poziom"><b id="lv">0</b><p>Poziom gracza <span id="xt"></span></p><div class="xp" id="xp"></div></div>
   <p class="sub" id="sub">Wczytuję listę…</p>
   <nav class="tabs" id="tabs" aria-label="Działy"><a href="#gry">Gry</a><a href="#rozszerzenia">Rozszerzenia</a><a href="#osiagniecia">Osiągnięcia</a><a href="#top">TOP</a><a href="#oceny">Oceny</a><a href="#rankingi">Rankingi</a><a href="#raporty">Raporty</a><a href="#podsumowania">Podsumowania</a></nav>
@@ -625,6 +625,8 @@ $('chart').addEventListener('pointerleave',()=>$('tip').hidden=true);
 $('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('new'in b.dataset){$('uf').reset();return $('ud').showModal()}const f=b.dataset.f;if(!f)plat.clear();else plat.has(f)?plat.delete(f):plat.add(f);draw()});
 $('q').addEventListener('input',draw);$('qt').onchange=draw;$('clr').onclick=()=>{$('q').value='';draw();$('q').focus()};
 $('yy').onchange=e=>{yr=e.target.value;draw()};$('ss').onchange=draw;
+// logo: lista gier od początku, bez filtrów, szukania i zmienionej kolejności
+$('logo').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();$('ss').value='new';show({})};
 $('rst').onclick=()=>{yr=serie='';plat.clear();$('q').value='';draw()};
 $('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
 const RAW={},LIVE=['gry','rozszerzenia','nieplanowane','oceny','top'].map(f=>f+'.json');
