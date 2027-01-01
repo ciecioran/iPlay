@@ -431,6 +431,8 @@ function exInit(dlc,done,skip){DONE=done;SKIP=skip||{};try{PK=JSON.parse(localSt
   X.forEach(x=>x.l.forEach(d=>XN[d.i]=d.n));
   // zmiany już zapisane na stronie znikają z poczekalni
   for(const[i,p]of Object.entries(PEN)){const g=p.g&&X.find(x=>x.g===p.g),own=g&&g.l.find(d=>norm(d.n)===norm(p.n));if(p.g?own&&DONE[own.i]&&same(DONE[own.i].y,p.y):p.on?DONE[i]&&same(DONE[i].y,p.y):!DONE[i])delete PEN[i]}
+  // dodatek, którego nie ma już na liście, nie może wisieć jako niezapisany
+  if(Object.keys(XN).length){for(const i in PEN)if(!PEN[i].g&&!XN[i])delete PEN[i];for(const i in PK)if(!XN[i])delete PK[i]}
   keep()}
 const keep=()=>{try{for(const[k,v]of[['dlc',PEN],['nieplan',PK],['oceny',PO],['top',PT],['okladki',PC]])localStorage.setItem('iplay-'+k,JSON.stringify(v))}catch(e){}};
 const st=i=>PEN[i]?(PEN[i].on?PEN[i]:null):DONE[i]||null;
@@ -481,7 +483,7 @@ $('svb').onclick=async()=>{const L=rows(),pic=Object.keys(PC).length>0,max=KEY||
     if(ok){SENT={s,t:Date.now()};try{localStorage.setItem('iplay-wyslane',JSON.stringify(SENT))}catch(e){}}return}
   // okładka nie mieści się w adresie strony, więc idzie przez schowek
   if(pic){clip(B[0].join('\n'));issue(`zmiany (${B[0].length})`,{Akcja:'zapis',Zmiany:'(kliknij pod tą linią i wklej: Ctrl+V)\n'})}else issue(`zmiany (${B[0].length})`,{Akcja:'zapis',Zmiany:B[0].join('\n')});
-  $('svt').textContent=(pic?'Okładka jest w schowku. W zgłoszeniu na GitHubie wklej ją pod podaną linią (Ctrl+V) i zatwierdź.':'Zatwierdź zgłoszenie na GitHubie.')+(B.length>1?` To ${B[0].length} z ${L.length} zmian: potem odśwież stronę po minucie i zapisz resztę.`:' Po odświeżeniu strony ten pasek zniknie.')};
+  $('svt').textContent=(pic?'Okładka jest w schowku. W zgłoszeniu na GitHubie wklej ją pod podaną linią (Ctrl+V) i zatwierdź.':'Zatwierdź zgłoszenie na GitHubie.')+(B.length>1?` To ${B[0].length} z ${L.length} zmian: po minucie lub dwóch ten pasek pokaże resztę, wtedy zapisz ponownie.`:' Ten pasek zniknie sam, zwykle po minucie lub dwóch.')};
 
 // ---- przeklikiwanie: jedna gra na całą stronę, wm: 'd' dodatki, 'o' oceny ----
 let WL=[],W=[],wi=0,wm='d',wt;
@@ -599,7 +601,7 @@ const labels=()=>{const s=KEY?'Zapisz':'Zapisz przez GitHuba';$('svb').textConte
 async function issue(title,o){const b=Object.entries(o).filter(x=>x[1]!=='').map(([k,v])=>`### ${k}\n${v}`).join('\n\n');
   if(!KEY)return void window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('iPlay: '+title)}&body=${encodeURIComponent(b)}`,'_blank','noopener');
   say('Zapisuję…',30000);let r;try{r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:'Bearer '+KEY,Accept:'application/vnd.github+json'},body:JSON.stringify({title:'iPlay: '+title,body:b})})}catch(e){return say('Brak połączenia z GitHubem. Zmiana nie została zapisana.')}
-  if(r.ok){say('Wysłane. Po odświeżeniu strony za około 2 minuty wszystko będzie na miejscu.');return true}
+  if(r.ok){say('Wysłane. Strona sama się odświeży za minutę lub dwie.');return true}
   if(r.status===401){setKey('');return say('Klucz wygasł albo jest błędny, więc go usunąłem. Zmiana nie została zapisana.')}
   say(r.status===403||r.status===404?'Klucz nie ma dostępu do iPlay z uprawnieniem Issues: Read and write. Zmiana nie została zapisana.':`GitHub odpowiedział błędem ${r.status}. Zmiana nie została zapisana.`)}
 $('kb').onclick=()=>{labels();$('k_t').value='';$('kd').showModal()};$('kx').onclick=()=>{setKey('');$('kd').close()};
@@ -623,7 +625,14 @@ $('q').addEventListener('input',draw);$('qt').onchange=draw;$('clr').onclick=()=
 $('yy').onchange=e=>{yr=e.target.value;draw()};$('ss').onchange=draw;
 $('rst').onclick=()=>{yr=serie='';plat.clear();$('q').value='';draw()};
 $('vv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('iplay-widok',view)}catch(x){}draw()}});
-const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const RAW={},LIVE=['gry','rozszerzenia','nieplanowane','oceny','top'].map(f=>f+'.json');
+const J=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{RAW[f]=t;return JSON.parse(t)});
+// otwarta karta sama dociąga zapisane zmiany (także z innego urządzenia): po powrocie do niej i co pół minuty, gdy coś czeka
+let chk=0;const busy=()=>document.querySelector('dialog[open]')||document.querySelector('.rk_')||document.activeElement?.matches('input:not([type=checkbox]),textarea,select');
+async function fresh(){if(document.hidden||busy()||performance.now()-chk<8000)return;chk=performance.now();
+  try{const T=await Promise.all(LIVE.map(f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.text():null)));if(T.some((t,i)=>t!==null&&RAW[LIVE[i]]!==undefined&&t!==RAW[LIVE[i]])&&!busy()){keep();location.reload()}}catch(e){}}
+document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});addEventListener('focus',fresh);
+setInterval(()=>{if([PEN,PK,PO,PT,PC].some(x=>Object.keys(x).length))fresh()},30000);
 Promise.all([J('gry.json'),J('info.json').catch(()=>({})),J('sprzety.json').catch(()=>[]),J('dlc.json').catch(()=>({})),...['rozszerzenia','oceny','top','motywy','motywy-reguly','nieplanowane'].map(f=>J(f+'.json').catch(()=>({})))]).then(a=>init(...a)).catch(()=>{$('sub').textContent='Nie udało się wczytać listy gier. Odśwież stronę.'});
 }
 </script>
